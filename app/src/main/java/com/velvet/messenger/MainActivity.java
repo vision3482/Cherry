@@ -321,7 +321,7 @@ public class MainActivity extends AppCompatActivity {
                 super.onPageFinished(view, url);
                 pageLoaded = true;
                 // 앱 최초 진입: PIN이 설정돼 있으면 잠금 화면 오버레이를 띄운다.
-                if (hasPin()) {
+                if (isPinSet()) {
                     notifyJsCallback("__onCherryRequireUnlock", null);
                 }
                 // 알림을 탭해 들어왔으면 해당 대화방을 연다.
