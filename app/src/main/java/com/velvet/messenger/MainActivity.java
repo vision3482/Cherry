@@ -1,14 +1,19 @@
 package com.velvet.messenger;
 
+import android.Manifest;
 import android.annotation.SuppressLint;
 import android.content.ActivityNotFoundException;
+import android.content.ContentResolver;
 import android.content.Intent;
 import android.content.pm.ApplicationInfo;
-import android.graphics.Color;
+import android.content.pm.PackageManager;
+import android.database.Cursor;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.provider.ContactsContract;
 import android.view.Window;
+import android.webkit.JavascriptInterface;
 import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
@@ -28,15 +33,30 @@ import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.core.view.WindowInsetsControllerCompat;
 
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.util.LinkedHashSet;
+import java.util.Set;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+
 /**
- * W Messenger — 와인빛 메신저의 Android WebView 껍데기.
+ * Cherry — 와인빛 메신저의 Android WebView 껍데기.
  *
- * <p>앱 화면은 {@code assets/index.html} 하나로 동작한다(오프라인, 인터넷 권한 없음).</p>
+ * <p>앱 화면은 {@code assets/index.html} 하나로 동작한다.
+ * 로그인·친구 매칭·실시간 채팅은 화면 안의 {@code CherryCloud} 모듈이
+ * Supabase(HTTPS)와 직접 통신한다.</p>
  * <ul>
  *   <li>버건디 상태 바(#6B1D2F) + 엣지투엣지 안전 인셋 처리</li>
  *   <li>사진 첨부: {@code onShowFileChooser} → 시스템 파일 선택기(ACTION_GET_CONTENT, image/*)</li>
  *   <li>뒤로가기: 열린 시트 → 채팅방 → WebView 히스토리 → 앱 종료 순서</li>
  *   <li>외부 http/https/tel/mailto 링크는 시스템 앱으로 위임</li>
+ *   <li>{@code window.CherryNative} 브리지: 연락처 권한 확인/요청 →
+ *       전화번호를 한국 번호로 정규화한 뒤 <b>SHA-256 해시로만</b> 변환해 JS로 전달.
+ *       평문 전화번호는 서버로도, WebView 밖으로도 내보내지 않는다.</li>
  * </ul>
  */
 public class MainActivity extends AppCompatActivity {
@@ -67,6 +87,8 @@ public class MainActivity extends AppCompatActivity {
     private WebView webView;
     private ValueCallback<Uri[]> pendingFileCallback;
     private ActivityResultLauncher<Intent> fileChooserLauncher;
+    private ActivityResultLauncher<String> contactsPermissionLauncher;
+    private ExecutorService ioExecutor;
 
     @SuppressLint("SetJavaScriptEnabled")
     @Override
@@ -96,6 +118,19 @@ public class MainActivity extends AppCompatActivity {
                         callback.onReceiveValue(uris);
                     }
                 });
+
+        // 연락처 권한: 허용되면 해시 목록을 JS로 넘기고, 거부되면 오류 콜백을 부른다.
+        contactsPermissionLauncher = registerForActivityResult(
+                new ActivityResultContracts.RequestPermission(),
+                granted -> {
+                    if (granted) {
+                        readContactsAndHash();
+                    } else {
+                        notifyContactsError("permission_denied");
+                    }
+                });
+
+        ioExecutor = Executors.newSingleThreadExecutor();
 
         if (savedInstanceState != null) {
             webView.restoreState(savedInstanceState);
@@ -166,7 +201,7 @@ public class MainActivity extends AppCompatActivity {
         webView.setOverScrollMode(WebView.OVER_SCROLL_NEVER);
 
         WebSettings s = webView.getSettings();
-        // 앱(index.html)이 localStorage / sessionStorage 로 대화를 저장한다.
+        // 앱(index.html)이 localStorage / sessionStorage 로 대화와 로그인 세션을 저장한다.
         s.setJavaScriptEnabled(true);
         s.setDomStorageEnabled(true);
         s.setDatabaseEnabled(true);
@@ -176,14 +211,19 @@ public class MainActivity extends AppCompatActivity {
         s.setAllowFileAccess(false);
         s.setAllowContentAccess(true);
         s.setAllowFileAccessFromFileURLs(false);
-        s.setAllowUniversalAccessFromFileURLs(false);
+        // file:// 페이지에서 Supabase(HTTPS)로 fetch 하려면 스킴 기반 출처가 필요하다.
+        // (기본값 false 면 file:// 요청이 막혀 로그인/채팅 통신이 실패할 수 있다.
+        //  앱 안에는 번들된 index.html 만 있고 외부 링크는 시스템 앱으로 넘기므로
+        //  이 컨텍스트에서 실행되는 스크립트는 우리 앱 페이지 하나뿐이다.)
+        s.setAllowUniversalAccessFromFileURLs(true);
 
         s.setLoadsImagesAutomatically(true);
         s.setSupportZoom(false);
         s.setBuiltInZoomControls(false);
         s.setDisplayZoomControls(false);
         s.setTextZoom(100);
-        s.setMediaPlaybackRequiresUserGesture(true);
+        // 새 메시지 수신 시 알림음(assets/sounds/*)이 사용자 터치 없이도 재생될 수 있게 한다.
+        s.setMediaPlaybackRequiresUserGesture(false);
         s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
         s.setCacheMode(WebSettings.LOAD_DEFAULT);
 
@@ -191,6 +231,9 @@ public class MainActivity extends AppCompatActivity {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             s.setAlgorithmicDarkeningAllowed(false);
         }
+
+        // Native 브리지: window.CherryNative.{hasContactsPermission, requestContactsSync}
+        webView.addJavascriptInterface(new CherryNativeBridge(), "CherryNative");
 
         // debug 빌드에서만 원격 디버깅 허용 (adb/chrome://inspect)
         boolean debuggable =
@@ -249,6 +292,173 @@ public class MainActivity extends AppCompatActivity {
                 return true;
             }
         });
+    }
+
+    // ============================================================
+    // window.CherryNative — 연락처 권한 + SHA-256 해시 전달
+    // ============================================================
+
+    /**
+     * JS({@code window.CherryNative})에서 호출하는 브리지.
+     * {@code @JavascriptInterface} 메서드는 JavaBridge 스레드에서 불리므로
+     * UI 작업은 모두 {@link #runOnUiThread(Runnable)}로 넘긴다.
+     */
+    private final class CherryNativeBridge {
+
+        /** READ_CONTACTS 권한이 이미 허용되어 있는지 돌려준다. */
+        @JavascriptInterface
+        public boolean hasContactsPermission() {
+            return ContextCompat.checkSelfPermission(
+                    MainActivity.this, Manifest.permission.READ_CONTACTS)
+                    == PackageManager.PERMISSION_GRANTED;
+        }
+
+        /**
+         * 연락처 동기화 요청. 권한이 없으면 런타임 권한을 요청하고,
+         * 허용되면 연락처를 해시로 바꿔 {@code window.__onCherryContactsHashed(jsonArray)}로 전달한다.
+         * 거부되면 {@code window.__onCherryContactsError("permission_denied")}를 호출한다.
+         */
+        @JavascriptInterface
+        public void requestContactsSync() {
+            runOnUiThread(() -> {
+                if (isFinishing() || isDestroyed()) {
+                    notifyContactsError("unavailable");
+                    return;
+                }
+                if (ContextCompat.checkSelfPermission(
+                        MainActivity.this, Manifest.permission.READ_CONTACTS)
+                        == PackageManager.PERMISSION_GRANTED) {
+                    readContactsAndHash();
+                } else {
+                    try {
+                        contactsPermissionLauncher.launch(Manifest.permission.READ_CONTACTS);
+                    } catch (Exception e) {
+                        notifyContactsError("permission_request_failed");
+                    }
+                }
+            });
+        }
+    }
+
+    /** 배경 스레드에서 연락처 전화번호를 읽어 정규화 → SHA-256 해시 배열로 JS에 전달한다. */
+    private void readContactsAndHash() {
+        ExecutorService executor = ioExecutor;
+        if (executor == null || executor.isShutdown()) {
+            notifyContactsError("unavailable");
+            return;
+        }
+        executor.execute(() -> {
+            String jsonArray;
+            try {
+                JSONArray out = new JSONArray();
+                Set<String> seen = new LinkedHashSet<>();
+                ContentResolver resolver = getContentResolver();
+                String[] projection = {ContactsContract.CommonDataKinds.Phone.NUMBER};
+                Cursor cursor = null;
+                try {
+                    cursor = resolver.query(
+                            ContactsContract.CommonDataKinds.Phone.CONTENT_URI,
+                            projection, null, null, null);
+                    if (cursor != null) {
+                        int col = cursor.getColumnIndex(ContactsContract.CommonDataKinds.Phone.NUMBER);
+                        if (col >= 0) {
+                            while (cursor.moveToNext()) {
+                                if (cursor.isNull(col)) {
+                                    continue;
+                                }
+                                String normalized = normalizeKoreanPhone(cursor.getString(col));
+                                if (normalized == null) {
+                                    continue;
+                                }
+                                String hash = sha256Hex(normalized);
+                                if (hash != null && seen.add(hash)) {
+                                    out.put(hash);
+                                }
+                            }
+                        }
+                    }
+                } finally {
+                    if (cursor != null) {
+                        cursor.close();
+                    }
+                }
+                jsonArray = out.toString();
+            } catch (SecurityException e) {
+                notifyContactsError("permission_denied");
+                return;
+            } catch (Exception e) {
+                notifyContactsError("contacts_failed");
+                return;
+            }
+
+            final String payload = jsonArray;
+            runOnUiThread(() -> {
+                if (webView == null) {
+                    return;
+                }
+                webView.evaluateJavascript(
+                        "window.__onCherryContactsHashed && window.__onCherryContactsHashed("
+                                + payload + ")", null);
+            });
+        });
+    }
+
+    private void notifyContactsError(String code) {
+        runOnUiThread(() -> {
+            if (webView == null) {
+                return;
+            }
+            webView.evaluateJavascript(
+                    "window.__onCherryContactsError && window.__onCherryContactsError("
+                            + JSONObject.quote(code) + ")", null);
+        });
+    }
+
+    /**
+     * 한국 전화번호 정규화: 숫자만 남기고 +82 / 82 / 0082 접두사를 0으로 통일한다.
+     * 예) "+82 10-1234-5678" → "01012345678", "010-1234-5678" → "01012345678"
+     *
+     * @return 정규화된 숫자 문자열, 휴대폰/한국 번호 형태가 아니면 null
+     */
+    private static String normalizeKoreanPhone(String raw) {
+        if (raw == null) {
+            return null;
+        }
+        String digits = raw.replaceAll("[^0-9]", "");
+        if (digits.isEmpty()) {
+            return null;
+        }
+        if (digits.startsWith("0082")) {
+            digits = digits.substring(4);
+        } else if (digits.startsWith("82") && digits.length() >= 11) {
+            digits = digits.substring(2);
+        }
+        if (digits.startsWith("10") && digits.length() == 10) {
+            digits = "0" + digits;
+        }
+        if (digits.length() < 9 || digits.length() > 11) {
+            return null;
+        }
+        if (!digits.startsWith("0")) {
+            return null;
+        }
+        return digits;
+    }
+
+    /** 문자열의 SHA-256을 소문자 16진수(64자)로 돌려준다. */
+    private static String sha256Hex(String value) {
+        try {
+            MessageDigest md = MessageDigest.getInstance("SHA-256");
+            byte[] digest = md.digest(value.getBytes(StandardCharsets.UTF_8));
+            StringBuilder sb = new StringBuilder(digest.length * 2);
+            for (byte b : digest) {
+                sb.append(Character.forDigit((b >> 4) & 0xF, 16));
+                sb.append(Character.forDigit(b & 0xF, 16));
+            }
+            return sb.toString();
+        } catch (Exception e) {
+            return null;
+        }
     }
 
     /**
@@ -310,12 +520,18 @@ public class MainActivity extends AppCompatActivity {
         super.onResume();
         if (webView != null) {
             webView.onResume();
+            // 실시간 폴링(열린 방 3초 · 대화 목록 6초)을 다시 시작하라고 알린다.
+            webView.evaluateJavascript(
+                    "window.__onCherryAppVisibility && window.__onCherryAppVisibility(true)", null);
         }
     }
 
     @Override
     protected void onPause() {
         if (webView != null) {
+            // 백그라운드에서는 폴링을 멈춘다.
+            webView.evaluateJavascript(
+                    "window.__onCherryAppVisibility && window.__onCherryAppVisibility(false)", null);
             webView.onPause();
         }
         super.onPause();
@@ -326,6 +542,10 @@ public class MainActivity extends AppCompatActivity {
         if (pendingFileCallback != null) {
             pendingFileCallback.onReceiveValue(null);
             pendingFileCallback = null;
+        }
+        if (ioExecutor != null) {
+            ioExecutor.shutdownNow();
+            ioExecutor = null;
         }
         if (webView != null) {
             webView.stopLoading();

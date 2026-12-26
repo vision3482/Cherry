@@ -1,7 +1,7 @@
-# W Messenger — Android WebView 앱
+# Cherry — Android WebView 앱
 
-정창유 님의 와인빛 메신저 **W Messenger**를 실제 설치 가능한 Android `.apk`로 빌드하는 WebView 프로젝트입니다.
-앱 화면은 `app/src/main/assets/index.html` 하나로 동작하며(오프라인, 인터넷 권한 없음), 나머지는 그 화면을 감싸는 얇은 Android 껍데기입니다.
+정창유 님의 와인빛 메신저 **Cherry**를 실제 설치 가능한 Android `.apk`로 빌드하는 WebView 프로젝트입니다.
+앱 화면은 `app/src/main/assets/index.html` 하나로 동작하며, 화면 안의 `CherryCloud` 모듈이 Supabase(서울 리전 프로젝트)와 직접 통신해 **회원가입 · 로그인 · 연락처 SHA-256 해시 친구 매칭 · 실시간 1:1 채팅**을 제공합니다. 로그인하지 않아도 기존의 오프라인 데모 대화는 그대로 동작합니다.
 
 > 이 폴더(`apps/velvet-android/`)의 **안을 그대로 저장소 루트**에 올리면 GitHub Actions가 바로 APK를 빌드합니다.
 > (`.github/workflows/build-apk.yml`이 저장소 루트의 `.github/`에 있어야 Actions가 인식합니다.)
@@ -10,9 +10,11 @@
 
 | 경로 | 역할 |
 | --- | --- |
-| `app/src/main/assets/index.html` | 앱 본체 (W Messenger 화면 전체, `apps/velvet-messenger/index.html` 최신 복사본) |
-| `app/src/main/java/com/velvet/messenger/MainActivity.java` | WebView 설정, 뒤로가기, 사진 첨부, 외부 링크 처리 |
-| `app/src/main/AndroidManifest.xml` | 앱 이름 `W Messenger`, 런처 액티비티, 권한 없음, 평문 통신 불허 |
+| `app/src/main/assets/index.html` | 앱 본체 (Cherry 화면 + `CherryCloud` Supabase 연동/폴링 코드 인라인) |
+| `app/src/main/assets/sounds/` | 알림음 3종 — `velvet-pop.wav`(벨벳 팝), `midnight-wine.wav`(미드나잇 와인), `cherry-voice.mp3`(체리! 보이스) |
+| `app/src/main/java/com/velvet/messenger/MainActivity.java` | WebView 설정, 뒤로가기, 사진 첨부, 외부 링크, `window.CherryNative` 연락처 해시 브리지 |
+| `app/src/main/AndroidManifest.xml` | 앱 이름 `Cherry`, 런처 액티비티, `INTERNET` + `READ_CONTACTS` 권한, 평문 통신 불허 |
+| `supabase/schema.sql` | Supabase SQL Editor에서 1회 실행하는 DB 스키마(테이블·RLS·RPC, 여러 번 실행해도 안전) |
 | `app/src/main/res/` | 버건디 테마·색·문자열, 적응형 벡터 아이콘 + PNG 런처 아이콘(48~192px) |
 | `app/build.gradle` | `applicationId com.velvet.messenger`, `versionCode 1` / `1.0.0`, SDK 24~34, Java 17 |
 | `settings.gradle`, `build.gradle`, `gradle.properties` | Gradle 8.9 + Android Gradle Plugin 8.7.3 (순수 Java, Kotlin 없음) |
@@ -44,7 +46,9 @@ debug 빌드는 Android 기본 debug 키로 서명되므로 별도 키 파일 �
 - **뒤로가기**: 열린 시트 → 열린 채팅방 → WebView 히스토리 → 앱 종료 순서로 처리.
 - **사진 첨부**: `<input type="file" accept="image/*">`를 누르면 `onShowFileChooser`가 시스템 파일 선택기(`ACTION_GET_CONTENT`, `image/*`)를 띄워 결과를 WebView에 돌려줍니다. 저장소 권한이 필요 없습니다(Android 7~15).
 - **외부 링크**: `http/https/tel/mailto/sms`는 시스템 브라우저·전화·메일 앱으로 엽니다.
-- **권한**: 인터넷·저장소·연락처 등 어떤 위험 권한도 요청하지 않습니다. 평문(HTTP) 통신 불허(`usesCleartextTraffic="false"`).
+- **권한**: `INTERNET`(Supabase HTTPS 통신), `READ_CONTACTS`(런타임 요청 — '연락처 불러오기' 시에만). 연락처 전화번호는 휴대폰 안에서 한국 번호로 정규화한 뒤 **SHA-256 해시로만** 변환해 전송하며, 평문 번호는 서버로 전송·저장하지 않습니다. 평문(HTTP) 통신 불허(`usesCleartextTraffic="false"`).
+- **실시간 수신**: 로그인 상태이고 앱이 화면에 보일 때만 열린 방은 3초, 대화 목록은 6초 폴링(백그라운드에서는 중지).
+- **알림음**: 더보기 → 알림음에서 벨벳 팝 · 미드나잇 와인 · 체리! 보이스 · 무음 중 선택(탭하면 미리듣기 + `velvet.v1.sound` 저장). 새 메시지 수신 시 선택한 알림음 재생.
 - **상태 바**: 버건디 `#6B1D2F`, 엣지투엣지 + 시스템 바/노치/키보드 인셋 안전 패딩.
 
 ## W Messenger 디자인
@@ -54,6 +58,12 @@ debug 빌드는 Android 기본 debug 키로 서명되므로 별도 키 파일 �
 - **런처 아이콘**: 버건디 그라데이션 바탕 위 흰 말풍선 + 버건디 **W** 모노그램 + 황동 점
   - Android 8.0+: 적응형 아이콘 (`drawable/ic_launcher_background.xml`, `ic_launcher_foreground.xml`, `mipmap-anydpi-v26/`)
   - Android 7.x: PNG (`mipmap-{mdpi..xxxhdpi}/ic_launcher.png`, `ic_launcher_round.png` — 48/72/96/144/192px)
+
+## Supabase 설정
+
+1. Supabase Dashboard → SQL Editor → `supabase/schema.sql` 전체 붙여넣고 **Run** (여러 번 실행해도 안전).
+2. Authentication → Sign In / Providers → Email: 무료 프로젝트는 확인 메일이 팀원 주소로만 발송되므로, 두 대의 폰으로 바로 테스트하려면 **Confirm email**을 끄는 것을 권장합니다(켜져 있어도 앱은 “확인 메일을 누른 뒤 로그인” 안내로 동작).
+3. 프로젝트 URL과 publishable key는 `index.html`의 `CLOUD_CONFIG`에 들어 있습니다.
 
 ## 라이선스/출처
 

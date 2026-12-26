@@ -703,6 +703,53 @@ textarea.field { resize: none; line-height: 1.5; }
 .spec-grid span { font-size: 11px; font-weight: 700; color: var(--text-3); }
 .spec-grid b { font-size: 12.5px; }
 
+/* ---------- cloud (Supabase) ---------- */
+.cloud-card {
+  margin: 4px 4px 10px; padding: 14px 14px 12px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 22px;
+  box-shadow: var(--shadow-card);
+}
+.cloud-head { display: flex; align-items: center; gap: 8px; }
+.cloud-dot {
+  width: 8px; height: 8px; border-radius: 50%; flex: none;
+  background: var(--line-strong);
+}
+.cloud-dot.on { background: #2E9E5B; box-shadow: 0 0 0 3px rgba(46, 158, 91, .16); }
+.cloud-title { font-size: 15px; font-weight: 800; letter-spacing: -.01em; color: var(--text); flex: 1; min-width: 0; }
+.cloud-status {
+  display: inline-flex; align-items: center; gap: 5px; flex: none;
+  font-size: 11.5px; font-weight: 700; color: var(--text-2);
+}
+.cloud-status .cloud-dot { width: 7px; height: 7px; }
+.cloud-sub { margin-top: 4px; font-size: 12px; line-height: 1.45; color: var(--text-2); }
+.cloud-fields { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+.cloud-fields .field { min-height: 46px; font-size: 14.5px; }
+.cloud-seg { display: flex; gap: 4px; padding: 4px; background: var(--surface-2); border-radius: 15px; margin-top: 10px; }
+.cloud-seg .seg-btn { min-height: 40px; font-size: 13px; }
+.cloud-actions { display: flex; gap: 8px; margin-top: 10px; }
+.cloud-actions .btn { min-height: 44px; font-size: 14px; }
+.cloud-me-main { margin-top: 6px; }
+.cloud-me-email { font-size: 14.5px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cloud-phone-row { display: flex; gap: 8px; margin-top: 8px; }
+.cloud-phone-row .field { flex: 1; min-width: 0; min-height: 44px; font-size: 13.5px; }
+.cloud-phone-row .btn { flex: none; min-height: 44px; padding: 0 16px; font-size: 13.5px; }
+.cloud-note { margin: 8px 2px 0; font-size: 11px; line-height: 1.5; color: var(--text-3); }
+.cloud-err { margin-top: 8px; font-size: 12px; line-height: 1.45; color: var(--danger); font-weight: 600; }
+.list-sec {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 8px 8px 4px; font-size: 12px; font-weight: 700; color: var(--text-3); letter-spacing: .01em;
+}
+.cherry-badge {
+  flex: none; display: inline-flex; align-items: center;
+  padding: 2px 7px; border-radius: 999px;
+  background: var(--ad-tag-bg); border: 1px solid var(--ad-tag-line); color: var(--ad-tag-ink);
+  font-size: 10px; font-weight: 700; letter-spacing: -.01em; white-space: nowrap;
+}
+.sheet-item.picked { background: var(--tint); color: var(--accent-ink); font-weight: 800; }
+.sheet-item.picked .ic { color: var(--accent-ink); }
+.sound-on { margin-left: auto; flex: none; font-size: 11px; font-weight: 700; color: var(--text-3); }
+.sheet-item.picked .sound-on { color: var(--accent-ink); }
+
 /* ---------- toast ---------- */
 .toast {
   position: absolute; left: 50%; bottom: calc(86px + env(safe-area-inset-bottom));
@@ -744,6 +791,7 @@ html[data-theme="dark"] .toast { background: #F1DDE2; color: #2A141A; }
   <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.6 9.7l5.8-.8z"/></symbol>
   <symbol id="i-star-f" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.6 9.7l5.8-.8z"/></symbol>
   <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 16H6c1-1.5 1.5-3 1.5-6a4.5 4.5 0 019 0c0 3 .5 4.5 1.5 6zM10 19a2 2 0 004 0"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5H4z"/><path d="M15.5 8.5a5 5 0 010 7M18 6a8.5 8.5 0 010 12"/></symbol>
   <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 019.5 4a8.5 8.5 0 1010.5 10.5z"/></symbol>
   <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6.5 7l1 13h9l1-13"/></symbol>
   <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
@@ -807,7 +855,7 @@ html[data-theme="dark"] .toast { background: #F1DDE2; color: #2A141A; }
             <button class="switch" type="button" role="switch" aria-checked="false" aria-label="자동 친구 추가" data-action="autofriend-toggle" data-af-switch><span></span></button>
           </div>
           <button class="sync-load-btn" type="button" data-action="contacts-load"><svg class="ic"><use href="#i-users"/></svg>연락처 불러오기</button>
-          <p class="sync-note">연락처는 암호화(해시)해서 매칭용으로만 사용해요 · 현재 데모에서는 시뮬레이션으로 동작합니다</p>
+          <p class="sync-note" id="friendSyncNote">연락처는 암호화(해시)해서 매칭용으로만 사용해요 · 현재 데모에서는 시뮬레이션으로 동작합니다</p>
         </section>
         <div class="search-wrap inner">
           <div class="search-box">
@@ -841,6 +889,7 @@ html[data-theme="dark"] .toast { background: #F1DDE2; color: #2A141A; }
     <section class="screen" id="screen-more">
       <header class="topbar"><h1 class="h1">더보기</h1></header>
       <div class="scroll">
+        <div id="cloudCard"></div>
         <button class="profile-card" type="button" data-action="profile-edit" aria-label="내 프로필 편집">
           <span class="avatar av-56" id="moreProfileAvatar" style="background:linear-gradient(135deg,#8F2D44,#4E1321)">정</span>
           <span class="profile-info">
@@ -867,6 +916,11 @@ html[data-theme="dark"] .toast { background: #F1DDE2; color: #2A141A; }
             <span class="set-main"><span class="set-name">알림</span><span class="set-desc">새 메시지 알림 받기</span></span>
             <button class="switch" id="notifySwitch" type="button" role="switch" aria-checked="true" aria-label="알림" data-action="notifytoggle"><span></span></button>
           </div>
+          <button class="setting-row as-btn" type="button" data-action="sound-pick">
+            <span class="set-ic"><svg class="ic"><use href="#i-sound"/></svg></span>
+            <span class="set-main"><span class="set-name">알림음</span><span class="set-desc" id="moreSoundDesc">벨벳 팝</span></span>
+            <svg class="ic chev"><use href="#i-chevron-right"/></svg>
+          </button>
         </div>
 
         <div class="sec-title"><span>친구</span></div>
@@ -1250,6 +1304,7 @@ html[data-theme="dark"] .toast { background: #F1DDE2; color: #2A141A; }
   function saveRoom(id) {
     var r = state.rooms[id];
     if (!r) return false;
+    if (r.cloud) return true; // 실시간 서버 방은 localStorage에 저장하지 않는다
     var copy = {};
     for (var k in r) if (Object.prototype.hasOwnProperty.call(r, k) && k !== 'id') copy[k] = r[k];
     return save('room.' + id, copy);
@@ -1322,6 +1377,7 @@ html[data-theme="dark"] .toast { background: #F1DDE2; color: #2A141A; }
         '<div class="room-top">' +
           (r.pinned ? '<span class="pin-chip" aria-label="고정됨"><svg class="ic"><use href="#i-pin-f"/></svg></span>' : '') +
           '<span class="room-name">' + esc(r.name) + '</span>' + cnt +
+          (r.cloud ? '<span class="cherry-badge">실시간</span>' : '') +
           '<span class="room-time">' + esc(time) + '</span>' +
         '</div>' +
         '<div class="room-bot">' +
@@ -1346,7 +1402,20 @@ html[data-theme="dark"] .toast { background: #F1DDE2; color: #2A141A; }
         (q ? '검색 결과가 없어요' : '아직 대화가 없어요. 오른쪽 위 + 로 시작해 보세요') + '</p></div>';
       return;
     }
-    listEl.innerHTML = rooms.map(roomRow).join('');
+    var cloudRooms = rooms.filter(function (r) { return !!r.cloud; });
+    var demoRooms = rooms.filter(function (r) { return !r.cloud; });
+    var html = '';
+    if (cloudRooms.length) {
+      html += '<div class="list-sec"><span>실시간 대화</span><span class="sec-n">' + cloudRooms.length + '</span></div>' +
+        cloudRooms.map(roomRow).join('');
+    }
+    if (demoRooms.length) {
+      if (cloudRooms.length || CLOUD.signedIn()) {
+        html += '<div class="list-sec"><span>데모 대화</span><span class="sec-n">' + demoRooms.length + '</span></div>';
+      }
+      html += demoRooms.map(roomRow).join('');
+    }
+    listEl.innerHTML = html;
   }
 
   /* ============================================================
@@ -1373,10 +1442,19 @@ html[data-theme="dark"] .toast { background: #F1DDE2; color: #2A141A; }
     if (fdesc) fdesc.textContent = on ? '찾은 연락처 친구를 바로 친구 목록에 추가해요' : '연락처에 새로 가입한 친구를 추천 친구로 보여드려요';
     var mdesc = $('#moreSyncDesc');
     if (mdesc) mdesc.textContent = on ? '켜짐 · 새로 가입한 연락처 친구를 자동 추가' : '꺼짐 · 연락처 친구를 추천받아 추가';
+    var note = $('#friendSyncNote');
+    if (note) {
+      note.textContent = CLOUD.signedIn()
+        ? '연락처는 휴대폰 안에서 SHA-256 해시로만 바뀌어 서버로 전송돼요 · 원본 번호는 전송·저장하지 않아요'
+        : '연락처는 암호화(해시)해서 매칭용으로만 사용해요 · 현재 데모에서는 시뮬레이션으로 동작합니다';
+    }
   }
   function toggleAutoFriend() {
     state.autoFriend = !state.autoFriend;
     save('autoFriend', state.autoFriend);
+    if (CLOUD.signedIn()) {
+      CLOUD.upsertProfile({ auto_friend: state.autoFriend }).catch(function () {});
+    }
     renderSyncUI();
     toast(state.autoFriend ? '자동 친구 추가를 켰어요' : '자동 친구 추가를 껐어요');
   }
@@ -1405,9 +1483,24 @@ html[data-theme="dark"] .toast { background: #F1DDE2; color: #2A141A; }
   }
   function openContactsSheet() {
     var on = !!state.autoFriend;
+    var live = CLOUD.signedIn();
+    var bridge = CLOUD.hasNativeBridge();
+    var sub;
+    if (live) {
+      if (bridge) {
+        var hasPerm = false;
+        try { hasPerm = !!window.CherryNative.hasContactsPermission(); } catch (e) {}
+        sub = '연락처는 휴대폰 안에서 SHA-256 해시로 바뀌어 매칭에만 쓰여요.<br>원본 전화번호는 서버로 전송·저장하지 않아요.' +
+          (hasPerm ? '' : '<br>‘불러오기’를 누르면 연락처 권한을 요청해요.');
+      } else {
+        sub = '이 환경에서는 기기 연락처에 접근할 수 없어요. Cherry Android 앱에서 실제 연락처 매칭을 사용할 수 있어요.';
+      }
+    } else {
+      sub = '연락처는 암호화(해시)해서 매칭용으로만 사용해요.<br>로그인하면 실제 연락처 친구를 찾을 수 있어요 · 지금은 데모 시뮬레이션으로 동작합니다.';
+    }
     openSheet(
       '<h2>연락처 불러오기</h2>' +
-      '<p class="sub">연락처는 암호화(해시)해서 매칭용으로만 사용해요.<br>현재 데모에서는 시뮬레이션으로 동작합니다.</p>' +
+      '<p class="sub">' + sub + '</p>' +
       '<div class="sync-sheet-row">' +
         '<span class="sync-sheet-main"><b>자동 친구 추가</b><span>연락처에 새로 가입한 친구를 찾으면 바로 친구로 추가해요</span></span>' +
         '<button class="switch' + (on ? ' on' : '') + '" type="button" role="switch" aria-checked="' + (on ? 'true' : 'false') + '" aria-label="자동 친구 추가" data-action="autofriend-toggle" data-af-switch><span></span></button>' +
@@ -1419,17 +1512,21 @@ html[data-theme="dark"] .toast { background: #F1DDE2; color: #2A141A; }
     );
   }
   function syncContacts() {
+    if (CLOUD.signedIn()) { cloudContactsSync(); return; }
     var rem = recRemaining();
     closeSheet();
-    if (!rem.length) { toast('연락처에서 새로운 Cherry 가입자를 찾지 못했어요'); return; }
+    if (!rem.length) {
+      toast('데모: 연락처에서 새로운 Cherry 가입자를 찾지 못했어요 · 로그인하면 실제 친구를 찾아요');
+      return;
+    }
     if (state.autoFriend) {
       rem.forEach(function (r) { addRecommendedFriend(r.id, true); });
       renderFriends();
       renderMore();
-      toast('연락처에서 Cherry 가입자 ' + rem.length + '명을 찾았어요!');
+      toast('데모: 연락처에서 Cherry 가입자 ' + rem.length + '명을 찾았어요! · 로그인하면 실제 친구를 찾아요');
     } else {
       renderFriends();
-      toast('연락처에서 Cherry 가입자 ' + rem.length + '명을 찾았어요');
+      toast('데모: 연락처에서 Cherry 가입자 ' + rem.length + '명을 찾았어요 · 로그인하면 실제 친구를 찾아요');
     }
   }
   function renderFriends() {
@@ -1447,18 +1544,31 @@ html[data-theme="dark"] .toast { background: #F1DDE2; color: #2A141A; }
       return state.addedFriends.indexOf(r.id) === -1 &&
         (!q || r.name.toLowerCase().indexOf(q) !== -1 || r.status.toLowerCase().indexOf(q) !== -1);
     });
-    if (!list.length && !recs.length) {
+    var cloudFriends = (CLOUD.signedIn() ? CLOUD.data.friends : []).filter(function (f) {
+      var nm = (f.display_name || '').toLowerCase(), st = (f.status_msg || '').toLowerCase();
+      return !q || nm.indexOf(q) !== -1 || st.indexOf(q) !== -1;
+    });
+    var cloudRecs = (CLOUD.signedIn() ? CLOUD.data.recs : []).filter(function (r) {
+      return !q || (r.name || '').toLowerCase().indexOf(q) !== -1 || (r.status || '').toLowerCase().indexOf(q) !== -1;
+    });
+    var recCount = recs.length + cloudRecs.length;
+    if (!list.length && !recCount && !cloudFriends.length) {
       listEl.innerHTML = '<div class="empty"><div class="empty-ic"><svg class="ic"><use href="#i-users"/></svg></div><p>검색 결과가 없어요</p></div>';
       return;
     }
     var html = '';
-    if (recs.length) {
-      html += '<div class="sec-title"><span>추천 친구</span><span class="sec-n">' + recs.length + '</span></div>' + recs.map(recRow).join('');
+    if (recCount) {
+      html += '<div class="sec-title"><span>추천 친구</span><span class="sec-n">' + recCount + '</span></div>' +
+        cloudRecs.map(cloudRecRow).join('') + recs.map(recRow).join('');
+    }
+    if (cloudFriends.length) {
+      html += '<div class="sec-title"><span>Cherry 친구</span><span class="sec-n">' + cloudFriends.length + '</span></div>' +
+        cloudFriends.map(cloudFriendRow).join('');
     }
     var favs = list.filter(function (f) { return state.favs[f.id]; });
     var rest = list.filter(function (f) { return !state.favs[f.id]; });
     if (favs.length) html += '<div class="sec-title"><span>즐겨찾기</span><span class="sec-n">' + favs.length + '</span></div>' + favs.map(friendRow).join('');
-    if (rest.length) html += '<div class="sec-title"><span>친구</span><span class="sec-n">' + rest.length + '</span></div>' + rest.map(friendRow).join('');
+    if (rest.length) html += '<div class="sec-title"><span>' + (cloudFriends.length ? '데모 친구' : '친구') + '</span><span class="sec-n">' + rest.length + '</span></div>' + rest.map(friendRow).join('');
     listEl.innerHTML = html;
   }
 
@@ -1533,8 +1643,11 @@ html[data-theme="dark"] .toast { background: #F1DDE2; color: #2A141A; }
   function renderMore() {
     renderMyAvatars();
     renderSyncUI();
+    renderCloudCard();
     var ms = $('#moreStatus');
     if (ms) ms.textContent = state.status;
+    var sd = $('#moreSoundDesc');
+    if (sd) sd.textContent = soundName(state.sound || 'velvet-pop');
     var sw = $('#notifySwitch');
     if (sw) {
       sw.classList.toggle('on', !!state.notify);
@@ -1765,10 +1878,22 @@ html[data-theme="dark"] .toast { background: #F1DDE2; color: #2A141A; }
     renderMessages({ bottom: true });
     updateBadges();
     renderChats();
+    if (r.cloud) {
+      CLOUD.markRoomSeen(r.serverId);
+      CLOUD.startOpenPolling(r.serverId);
+      CLOUD.refreshOpenRoom(true);
+    } else {
+      CLOUD.stopOpenPolling();
+    }
     requestAnimationFrame(scrollBottom);
   }
 
   function closeChat() {
+    var prevRoom = ui.openRoom ? state.rooms[ui.openRoom] : null;
+    if (prevRoom && prevRoom.cloud) {
+      CLOUD.stopOpenPolling();
+      CLOUD.markRoomSeen(prevRoom.serverId);
+    }
     ui.openRoom = null;
     sDrop('room');
     document.body.classList.remove('in-chat');
@@ -1901,7 +2026,8 @@ html[data-theme="dark"] .toast { background: #F1DDE2; color: #2A141A; }
   }
 
   function scheduleReply(roomId) {
-    if (!state.rooms[roomId]) return;
+    var rr = state.rooms[roomId];
+    if (!rr || rr.cloud) return;
     var tm = timers[roomId] || (timers[roomId] = {});
     clearTimeout(tm.read); clearTimeout(tm.typing); clearTimeout(tm.reply);
     tm.read = setTimeout(function () {
@@ -1920,6 +2046,7 @@ html[data-theme="dark"] .toast { background: #F1DDE2; color: #2A141A; }
       delete ui.typing[roomId];
       var reply = nextReply(r2);
       r2.messages.push(reply);
+      playIncomingSound();
       if (ui.openRoom !== roomId) r2.unread = (r2.unread || 0) + 1;
       saveRoom(roomId);
       if (ui.openRoom === roomId) renderMessages({ bottom: true });
@@ -1936,6 +2063,7 @@ html[data-theme="dark"] .toast { background: #F1DDE2; color: #2A141A; }
     var text = input.value.replace(/\s+$/, '');
     var hasPhoto = !!ui.pendingPhoto;
     if (!text && !hasPhoto) return;
+    if (r.cloud) { sendCloudCurrent(r, input, text, hasPhoto); return; }
     var now = Date.now();
     if (hasPhoto) {
       r.messages.push({ id: uid(), from: 'me', kind: 'image', img: ui.pendingPhoto, text: '', ts: now, read: false });
@@ -1957,12 +2085,67 @@ html[data-theme="dark"] .toast { background: #F1DDE2; color: #2A141A; }
     scheduleReply(r.id);
   }
 
+  /* 실시간(서버) 방으로 보내기 — 낙관적 표시 후 서버 확인으로 교체 */
+  function sendCloudCurrent(r, input, text, hasPhoto) {
+    var now = Date.now();
+    var chain = Promise.resolve();
+    CLOUD.setPending(true);
+    if (hasPhoto) {
+      var photo = ui.pendingPhoto;
+      ui.pendingPhoto = null;
+      renderPhotoPreview();
+      r.messages.push({ id: 'tmp-' + uid(), from: 'me', kind: 'image', img: photo, text: '', ts: now, read: true });
+      chain = chain.then(function () { return CLOUD.sendMessage(r.serverId, 'image', photo); });
+    }
+    if (text) {
+      var txt = text;
+      input.value = '';
+      autoGrow();
+      updateSendState();
+      r.messages.push({ id: 'tmp-' + uid(), from: 'me', text: txt, ts: now + (hasPhoto ? 1 : 0), read: true });
+      chain = chain.then(function () { return CLOUD.sendMessage(r.serverId, 'text', txt); });
+    }
+    ui.stickerOpen = false;
+    renderStickerTray();
+    renderMessages({ bottom: true });
+    renderChats();
+    updateBadges();
+    chain.then(function () {
+      CLOUD.setPending(false);
+      CLOUD.refreshOpenRoom(true);
+    }, function (err) {
+      CLOUD.setPending(false);
+      r.messages = r.messages.filter(function (m) { return String(m.id).indexOf('tmp-') !== 0; });
+      if (ui.openRoom === r.id) renderMessages({ bottom: true });
+      toast(CLOUD.friendlyError(err));
+      CLOUD.refreshOpenRoom(true);
+    });
+  }
+
   function sendSticker(sid) {
     var r = state.rooms[ui.openRoom];
     if (!r) return;
-    r.messages.push({ id: uid(), from: 'me', kind: 'sticker', sticker: sid, text: '', ts: Date.now(), read: false });
     ui.stickerOpen = false;
     renderStickerTray();
+    if (r.cloud) {
+      CLOUD.setPending(true);
+      var tmp = { id: 'tmp-' + uid(), from: 'me', kind: 'sticker', sticker: sid, text: '', ts: Date.now(), read: true };
+      r.messages.push(tmp);
+      renderMessages({ bottom: true });
+      renderChats();
+      updateBadges();
+      CLOUD.sendMessage(r.serverId, 'sticker', sid).then(function () {
+        CLOUD.setPending(false);
+        CLOUD.refreshOpenRoom(true);
+      }, function (err) {
+        CLOUD.setPending(false);
+        r.messages = r.messages.filter(function (m) { return m.id !== tmp.id; });
+        if (ui.openRoom === r.id) renderMessages({ bottom: true });
+        toast(CLOUD.friendlyError(err));
+      });
+      return;
+    }
+    r.messages.push({ id: uid(), from: 'me', kind: 'sticker', sticker: sid, text: '', ts: Date.now(), read: false });
     saveRoom(r.id);
     renderMessages({ bottom: true });
     renderChats();
@@ -2264,6 +2447,9 @@ html[data-theme="dark"] .toast { background: #F1DDE2; color: #2A141A; }
     cropProfilePhoto(f).then(function (dataUrl) {
       if (!save('profile.photo', dataUrl)) return;
       state.profilePhoto = dataUrl;
+      if (CLOUD.signedIn()) {
+        CLOUD.upsertProfile({ avatar_url: dataUrl }).catch(function () {});
+      }
       renderFriends();
       renderMore();
       if (sheetOpen) openProfileSheet();
@@ -2275,6 +2461,9 @@ html[data-theme="dark"] .toast { background: #F1DDE2; color: #2A141A; }
   function clearProfilePhoto() {
     drop('profile.photo');
     state.profilePhoto = null;
+    if (CLOUD.signedIn()) {
+      CLOUD.upsertProfile({ avatar_url: null }).catch(function () {});
+    }
     renderFriends();
     renderMore();
     if (sheetOpen) openProfileSheet();
@@ -2286,6 +2475,9 @@ html[data-theme="dark"] .toast { background: #F1DDE2; color: #2A141A; }
     var v = ta.value.replace(/\s+/g, ' ').trim().slice(0, 40);
     state.status = v || '상태메시지가 없어요';
     save('profile.status', state.status);
+    if (CLOUD.signedIn()) {
+      CLOUD.upsertProfile({ status_msg: state.status }).catch(function () {});
+    }
     closeSheet();
     renderFriends();
     renderMore();
@@ -2342,8 +2534,1188 @@ html[data-theme="dark"] .toast { background: #F1DDE2; color: #2A141A; }
     $('#chatRoom').setAttribute('aria-hidden', 'true');
     closeSheet();
     renderAll();
+    if (CLOUD.signedIn()) {
+      CLOUD.refreshRooms(true).catch(function () {});
+    }
     toast('대화를 처음 상태로 되돌렸어요');
   }
+
+  /* ============================================================
+     notification sounds — Cherry 공식 알림음 3종 (assets/sounds/)
+     ============================================================ */
+  var SOUNDS = [
+    { id: 'velvet-pop', name: '벨벳 팝', file: 'sounds/velvet-pop.wav' },
+    { id: 'midnight-wine', name: '미드나잇 와인', file: 'sounds/midnight-wine.wav' },
+    { id: 'cherry-voice', name: '체리! 보이스', file: 'sounds/cherry-voice.mp3' }
+  ];
+  var SOUND_SILENT = 'silent';
+  function soundById(id) {
+    for (var i = 0; i < SOUNDS.length; i++) if (SOUNDS[i].id === id) return SOUNDS[i];
+    return null;
+  }
+  function soundName(id) {
+    if (id === SOUND_SILENT) return '무음';
+    var s = soundById(id);
+    return s ? s.name : SOUNDS[0].name;
+  }
+  function playSound(id) {
+    if (id === SOUND_SILENT) return;
+    var s = soundById(id);
+    if (!s) return;
+    try {
+      var a = new Audio(s.file);
+      var p = a.play();
+      if (p && typeof p.catch === 'function') p.catch(function () {});
+    } catch (e) {}
+  }
+  function playIncomingSound() {
+    if (!state || !state.notify || !state.sound) return;
+    playSound(state.sound);
+  }
+  function openSoundSheet() {
+    var cur = state.sound || 'velvet-pop';
+    var rows = SOUNDS.map(function (s) {
+      var on = cur === s.id;
+      return '<button class="sheet-item' + (on ? ' picked' : '') + '" type="button" data-sound-pick="' + s.id + '" aria-pressed="' + on + '">' +
+        '<svg class="ic"><use href="#i-sound"/></svg>' + esc(s.name) +
+        '<span class="sound-on">' + (on ? '사용 중' : '미리듣기') + '</span></button>';
+    }).join('');
+    var silentOn = cur === SOUND_SILENT;
+    rows += '<button class="sheet-item' + (silentOn ? ' picked' : '') + '" type="button" data-sound-pick="' + SOUND_SILENT + '" aria-pressed="' + silentOn + '">' +
+      '<svg class="ic"><use href="#i-bell"/></svg>무음' +
+      '<span class="sound-on">' + (silentOn ? '사용 중' : '') + '</span></button>';
+    openSheet(
+      '<h2>알림음</h2>' +
+      '<p class="sub">새 메시지가 오면 고른 알림음이 울려요. 항목을 누르면 저장되고 바로 미리 들려드려요.</p>' +
+      '<div class="sheet-list">' + rows + '</div>' +
+      '<div class="sheet-actions"><button class="btn btn-ghost" type="button" data-sheet-close>닫기</button></div>'
+    );
+  }
+  function pickSound(id) {
+    if (id !== SOUND_SILENT && !soundById(id)) return;
+    state.sound = id;
+    save('sound', id);
+    if (id !== SOUND_SILENT) playSound(id);
+    renderMore();
+    openSoundSheet();
+    toast('알림음을 ' + soundName(id) + '으로 설정했어요');
+  }
+
+  /* ============================================================
+     CherryCloud — Supabase Auth / REST / 실시간 폴링
+     · 외부 CDN 없음 (순수 fetch, 인라인 코드)
+     · 평문 전화번호는 절대 서버로 보내지 않는다 → SHA-256 해시만 전송
+     · 실시간 수신: 로그인 + 앱이 화면에 보일 때만
+         열린 방 3초 폴링 · 대화 목록 6초 폴링
+     ============================================================ */
+  var CLOUD_CONFIG = {
+    url: 'https://jzpjzdsxjmauuerdjvtl.supabase.co',
+    key: 'sb_publishable_JuDyPRidoGZB0kJaMvfsNw_XdJL3y-V',
+    sessionKey: 'cherry.cloud.session',
+    pendingKey: 'cherry.cloud.pending',
+    seenKey: 'cherry.cloud.seen',
+    openPollMs: 3000,
+    roomsPollMs: 6000
+  };
+
+  var SHA256_K = [
+    0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+    0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+    0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+    0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+    0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+    0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+    0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+    0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
+  ];
+
+  function cloudRotr(x, n) { return ((x >>> n) | (x << (32 - n))) >>> 0; }
+
+  /** UTF-8 문자열의 SHA-256 hex — 순수 JS fallback (crypto.subtle 없을 때) */
+  function sha256PureHex(str) {
+    var bytes = [];
+    for (var i = 0; i < str.length; i++) {
+      var code = str.charCodeAt(i);
+      if (code < 0x80) bytes.push(code);
+      else if (code < 0x800) bytes.push(0xC0 | (code >> 6), 0x80 | (code & 63));
+      else if (code >= 0xD800 && code <= 0xDBFF && i + 1 < str.length) {
+        var next = str.charCodeAt(++i);
+        var cp = 0x10000 + ((code - 0xD800) << 10) + (next - 0xDC00);
+        bytes.push(0xF0 | (cp >> 18), 0x80 | ((cp >> 12) & 63), 0x80 | ((cp >> 6) & 63), 0x80 | (cp & 63));
+      } else {
+        bytes.push(0xE0 | (code >> 12), 0x80 | ((code >> 6) & 63), 0x80 | (code & 63));
+      }
+    }
+    var len = bytes.length;
+    bytes.push(0x80);
+    while (bytes.length % 64 !== 56) bytes.push(0);
+    var hi = Math.floor(len / 0x20000000) >>> 0;
+    var lo = (len << 3) >>> 0;
+    bytes.push((hi >>> 24) & 255, (hi >>> 16) & 255, (hi >>> 8) & 255, hi & 255);
+    bytes.push((lo >>> 24) & 255, (lo >>> 16) & 255, (lo >>> 8) & 255, lo & 255);
+    var H = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19];
+    var w = new Array(64);
+    for (var off = 0; off < bytes.length; off += 64) {
+      var t;
+      for (t = 0; t < 16; t++) {
+        w[t] = ((bytes[off + t * 4] << 24) | (bytes[off + t * 4 + 1] << 16) | (bytes[off + t * 4 + 2] << 8) | bytes[off + t * 4 + 3]) >>> 0;
+      }
+      for (t = 16; t < 64; t++) {
+        var s0 = cloudRotr(w[t - 15], 7) ^ cloudRotr(w[t - 15], 18) ^ (w[t - 15] >>> 3);
+        var s1 = cloudRotr(w[t - 2], 17) ^ cloudRotr(w[t - 2], 19) ^ (w[t - 2] >>> 10);
+        w[t] = (w[t - 16] + s0 + w[t - 7] + s1) >>> 0;
+      }
+      var a = H[0], b = H[1], c = H[2], d = H[3], e = H[4], f = H[5], g = H[6], h = H[7];
+      for (t = 0; t < 64; t++) {
+        var S1 = cloudRotr(e, 6) ^ cloudRotr(e, 11) ^ cloudRotr(e, 25);
+        var ch = (e & f) ^ ((~e) & g);
+        var t1 = (h + S1 + ch + SHA256_K[t] + w[t]) >>> 0;
+        var S0 = cloudRotr(a, 2) ^ cloudRotr(a, 13) ^ cloudRotr(a, 22);
+        var maj = (a & b) ^ (a & c) ^ (b & c);
+        var t2 = (S0 + maj) >>> 0;
+        h = g; g = f; f = e; e = (d + t1) >>> 0;
+        d = c; c = b; b = a; a = (t1 + t2) >>> 0;
+      }
+      H[0] = (H[0] + a) >>> 0; H[1] = (H[1] + b) >>> 0; H[2] = (H[2] + c) >>> 0; H[3] = (H[3] + d) >>> 0;
+      H[4] = (H[4] + e) >>> 0; H[5] = (H[5] + f) >>> 0; H[6] = (H[6] + g) >>> 0; H[7] = (H[7] + h) >>> 0;
+    }
+    var hex = '';
+    for (i = 0; i < 8; i++) hex += ('00000000' + H[i].toString(16)).slice(-8);
+    return hex;
+  }
+
+  /** UTF-8 문자열 SHA-256 hex — crypto.subtle 우선, 실패 시 pure JS 로 fallback */
+  function cloudSha256Hex(str) {
+    try {
+      if (window.crypto && window.crypto.subtle && window.crypto.subtle.digest && typeof TextEncoder !== 'undefined') {
+        var data = new TextEncoder().encode(str);
+        return window.crypto.subtle.digest('SHA-256', data).then(function (buf) {
+          var arr = new Uint8Array(buf), out = '';
+          for (var i = 0; i < arr.length; i++) out += ('0' + arr[i].toString(16)).slice(-2);
+          return out;
+        }, function () { return sha256PureHex(str); });
+      }
+    } catch (e) {}
+    return Promise.resolve(sha256PureHex(str));
+  }
+
+  /** 한국 전화번호 정규화 — MainActivity.normalizeKoreanPhone 과 같은 규칙 */
+  function normalizePhone(raw) {
+    var d = String(raw == null ? '' : raw).replace(/[^0-9]/g, '');
+    if (!d) return '';
+    if (d.indexOf('0082') === 0) d = d.slice(4);
+    else if (d.indexOf('82') === 0 && d.length >= 11) d = d.slice(2);
+    if (d.indexOf('10') === 0 && d.length === 10) d = '0' + d;
+    if (d.length < 9 || d.length > 11) return '';
+    if (d.charAt(0) !== '0') return '';
+    return d;
+  }
+
+  var CLOUD = (function () {
+    var cf = CLOUD_CONFIG;
+    var m = {
+      session: null, profile: null, friends: [], recs: [], seen: {}, profCache: {}, soundSeen: {},
+      mode: 'login', busy: false, err: '', appVisible: true, contactsBusy: false,
+      roomsTimer: null, openTimer: null, busyRooms: false, busyOpen: false, refreshPromise: null, pending: false
+    };
+
+    function lsGet(key) {
+      try { var raw = localStorage.getItem(key); return raw == null ? null : JSON.parse(raw); }
+      catch (e) { return null; }
+    }
+    function lsSet(key, val) {
+      try { localStorage.setItem(key, JSON.stringify(val)); return true; } catch (e) { return false; }
+    }
+    function lsDel(key) { try { localStorage.removeItem(key); } catch (e) {} }
+
+    function signedIn() { return !!(m.session && m.session.access_token && m.session.user && m.session.user.id); }
+    function userId() { return m.session && m.session.user ? m.session.user.id : null; }
+    function userEmail() { return m.session && m.session.user ? (m.session.user.email || '') : ''; }
+    function normEmail(v) { return String(v == null ? '' : v).trim().toLowerCase(); }
+    function hasNativeBridge() {
+      return !!(window.CherryNative && typeof window.CherryNative.requestContactsSync === 'function');
+    }
+
+    function normalizeSession(res) {
+      if (!res || !res.access_token) return null;
+      return {
+        access_token: res.access_token,
+        refresh_token: res.refresh_token || '',
+        token_type: res.token_type || 'bearer',
+        expires_at: res.expires_at || (Math.floor(Date.now() / 1000) + (res.expires_in || 3600)),
+        user: res.user || null
+      };
+    }
+    function setSession(sess) {
+      m.session = sess;
+      lsSet(cf.sessionKey, sess);
+    }
+
+    function readError(res, data, text) {
+      var msg = '';
+      if (data && typeof data === 'object') {
+        msg = data.error_description || data.msg || data.message || data.error || '';
+        if (typeof msg !== 'string') msg = String(msg);
+      }
+      if (!msg && text) msg = String(text).slice(0, 200);
+      var err = new Error(msg || ('HTTP ' + res.status));
+      err.status = res.status;
+      err.code = (data && typeof data === 'object') ? (data.code || data.error_code || data.error || '') : '';
+      return err;
+    }
+
+    function friendlyError(e) {
+      var raw = String(e && e.message ? e.message : (e || ''));
+      var low = raw.toLowerCase();
+      var code = String(e && e.code ? e.code : '');
+      var status = e && e.status ? e.status : 0;
+      if (code === 'NOT_SIGNED_IN') return '로그인이 필요해요';
+      if (low.indexOf('failed to fetch') !== -1 || low.indexOf('networkerror') !== -1 || low.indexOf('load failed') !== -1 || low.indexOf('network request failed') !== -1 || low.indexOf('fetch failed') !== -1) {
+        return '서버에 연결할 수 없어요. 인터넷 연결을 확인해 주세요';
+      }
+      if (low.indexOf('invalid login credentials') !== -1) return '이메일 또는 비밀번호가 올바르지 않아요';
+      if (low.indexOf('email not confirmed') !== -1) return '이메일 확인이 아직 안 됐어요. 받은 메일의 확인 링크를 눌러 주세요';
+      if (low.indexOf('user already registered') !== -1) return '이미 가입된 이메일이에요. 로그인해 주세요';
+      if (low.indexOf('password should be at least') !== -1 || low.indexOf('password is too short') !== -1) return '비밀번호는 6자 이상이어야 해요';
+      if (low.indexOf('unable to validate email') !== -1 || low.indexOf('invalid email') !== -1) return '이메일 형식을 확인해 주세요';
+      if (low.indexOf('email rate limit') !== -1 || low.indexOf('over_email_send_rate_limit') !== -1) return '메일 발송 한도에 걸렸어요. 잠시 후 다시 시도해 주세요';
+      if (low.indexOf('signups not allowed') !== -1) return '지금 이 프로젝트는 회원가입이 닫혀 있어요';
+      if (/[가-힣]/.test(raw)) return raw;
+      if (code === 'PGRST205' || low.indexOf('could not find the table') !== -1 || low.indexOf('schema cache') !== -1 || low.indexOf('does not exist') !== -1 || status === 404) {
+        return '서버 DB가 아직 준비되지 않았어요. Supabase SQL Editor에서 schema.sql을 실행해 주세요';
+      }
+      if (code === '42P17' || low.indexOf('infinite recursion') !== -1 || code === '42501' || low.indexOf('permission denied') !== -1 || low.indexOf('row-level security') !== -1) {
+        return '서버 권한 설정에 문제가 있어요. Supabase에서 schema.sql을 다시 실행해 주세요';
+      }
+      if (status === 429) return '요청이 너무 많아요. 잠시 후 다시 시도해 주세요';
+      return '요청을 처리하지 못했어요' + (raw ? ' (' + raw.slice(0, 80) + ')' : '');
+    }
+
+    function authFetch(method, path, body, token) {
+      var headers = {
+        'apikey': cf.key,
+        'Authorization': 'Bearer ' + (token || cf.key),
+        'Accept': 'application/json'
+      };
+      if (body !== undefined) headers['Content-Type'] = 'application/json';
+      return fetch(cf.url + path, {
+        method: method,
+        headers: headers,
+        body: body !== undefined ? JSON.stringify(body) : undefined
+      }).then(function (res) {
+        return res.text().then(function (txt) {
+          var data = null;
+          if (txt) { try { data = JSON.parse(txt); } catch (e) { data = txt; } }
+          if (!res.ok) throw readError(res, data, txt);
+          return data;
+        });
+      });
+    }
+
+    function ensureSession() {
+      if (!m.session) return Promise.resolve(null);
+      var now = Math.floor(Date.now() / 1000);
+      if (m.session.expires_at && (m.session.expires_at - 45) > now) return Promise.resolve(m.session);
+      if (!m.session.refresh_token) return Promise.resolve(m.session);
+      if (m.refreshPromise) return m.refreshPromise;
+      m.refreshPromise = authFetch('POST', '/auth/v1/token?grant_type=refresh_token', { refresh_token: m.session.refresh_token })
+        .then(function (res) {
+          var ns = normalizeSession(res);
+          if (!ns) throw new Error('세션을 갱신하지 못했어요');
+          if (!ns.user && m.session) ns.user = m.session.user;
+          setSession(ns);
+          m.refreshPromise = null;
+          return ns;
+        })
+        .catch(function () {
+          m.refreshPromise = null;
+          clearSessionState('로그인이 만료됐어요. 다시 로그인해 주세요');
+          return null;
+        });
+      return m.refreshPromise;
+    }
+
+    function rest(method, path, body, prefer) {
+      return ensureSession().then(function (sess) {
+        if (!sess) {
+          var ne = new Error('로그인이 필요해요');
+          ne.code = 'NOT_SIGNED_IN';
+          throw ne;
+        }
+        var headers = {
+          'apikey': cf.key,
+          'Authorization': 'Bearer ' + sess.access_token,
+          'Accept': 'application/json'
+        };
+        if (body !== undefined) headers['Content-Type'] = 'application/json';
+        if (prefer) headers['Prefer'] = prefer;
+        return fetch(cf.url + path, {
+          method: method,
+          headers: headers,
+          body: body !== undefined ? JSON.stringify(body) : undefined
+        }).then(function (res) {
+          return res.text().then(function (txt) {
+            var data = null;
+            if (txt) { try { data = JSON.parse(txt); } catch (e) { data = txt; } }
+            if (!res.ok) throw readError(res, data, txt);
+            return data;
+          });
+        });
+      });
+    }
+
+    /* ---------- profile ---------- */
+    function loadProfile() {
+      if (!signedIn()) { m.profile = null; return Promise.resolve(null); }
+      return rest('GET', '/rest/v1/profiles?id=eq.' + userId() + '&select=id,display_name,status_msg,avatar_url,auto_friend,created_at,updated_at')
+        .then(function (rows) {
+          m.profile = rows && rows[0] ? rows[0] : null;
+          return m.profile;
+        });
+    }
+
+    function upsertProfile(patch) {
+      if (!signedIn()) return Promise.resolve(null);
+      var id = userId();
+      var base = m.profile || {};
+      var body = {};
+      if (base.display_name) body.display_name = base.display_name;
+      ['status_msg', 'avatar_url', 'phone_hash', 'auto_friend'].forEach(function (k) {
+        if (base[k] !== undefined) body[k] = base[k];
+      });
+      if (patch) {
+        Object.keys(patch).forEach(function (k) {
+          if (patch[k] !== undefined) body[k] = patch[k];
+        });
+      }
+      if (!body.display_name) {
+        body.display_name = (patch && patch.display_name) || (userEmail() ? userEmail().split('@')[0] : 'Cherry 사용자');
+      }
+      body.updated_at = new Date().toISOString();
+      var has = !!m.profile;
+      var onPhoneConflict = function (err) {
+        var msg = String(err && err.message ? err.message : '');
+        if (/duplicate key|unique/i.test(msg) && /phone/i.test(msg)) {
+          throw new Error('이 전화번호는 이미 다른 계정에 등록되어 있어요');
+        }
+        throw err;
+      };
+      var write = has
+        ? rest('PATCH', '/rest/v1/profiles?id=eq.' + id, body, 'return=minimal')
+        : rest('POST', '/rest/v1/profiles', Object.assign({ id: id }, body), 'return=minimal').catch(function (err) {
+            if (err && (err.status === 409 || /duplicate key/i.test(String(err.message)))) {
+              return rest('PATCH', '/rest/v1/profiles?id=eq.' + id, body, 'return=minimal');
+            }
+            onPhoneConflict(err);
+          });
+      return write.then(function () {
+        m.profile = Object.assign({ id: id }, base, body);
+        return m.profile;
+      }, onPhoneConflict);
+    }
+
+    function afterLogin() {
+      return loadProfile().then(function (prof) {
+        if (!prof) {
+          var pending = lsGet(cf.pendingKey) || {};
+          var em = userEmail();
+          var pm = pending.email && normEmail(pending.email) === normEmail(em);
+          var push = {
+            display_name: (pm && pending.display_name) || (em ? em.split('@')[0] : 'Cherry 사용자'),
+            auto_friend: !!state.autoFriend
+          };
+          if (pm && pending.phone_hash) push.phone_hash = pending.phone_hash;
+          return upsertProfile(push).then(function () { lsDel(cf.pendingKey); renderCloudCard(); });
+        }
+        var p2 = lsGet(cf.pendingKey);
+        if (p2 && p2.email && normEmail(p2.email) === normEmail(userEmail())) {
+          var patch = {};
+          if (!prof.phone_hash && p2.phone_hash) patch.phone_hash = p2.phone_hash;
+          if (!prof.display_name && p2.display_name) patch.display_name = p2.display_name;
+          if (Object.keys(patch).length) return upsertProfile(patch).then(function () { lsDel(cf.pendingKey); });
+          lsDel(cf.pendingKey);
+        }
+      }).then(function () {
+        return Promise.all([loadFriends(), refreshRooms(true)]);
+      }).then(function () {
+        startRoomsPolling();
+        if (ui.openRoom && state.rooms[ui.openRoom] && state.rooms[ui.openRoom].cloud) {
+          startOpenPolling(state.rooms[ui.openRoom].serverId);
+          refreshOpenRoom(true);
+        }
+        m.err = '';
+        renderCloudCard();
+        renderFriends();
+        renderChats();
+        updateBadges();
+      }, function (err) {
+        m.err = friendlyError(err);
+        renderCloudCard();
+        throw err;
+      });
+    }
+
+    /* ---------- auth ---------- */
+    function signUp(emailInput, password, displayName, phone) {
+      var em = normEmail(emailInput);
+      var name = String(displayName || '').trim() || (em ? em.split('@')[0] : '');
+      if (!em || em.indexOf('@') === -1) return Promise.reject(new Error('이메일 형식을 확인해 주세요'));
+      if (!password || String(password).length < 6) return Promise.reject(new Error('비밀번호는 6자 이상이어야 해요'));
+      if (!name) return Promise.reject(new Error('이름을 입력해 주세요'));
+      return cloudPhoneHash(phone).then(function (phoneHash) {
+        return authFetch('POST', '/auth/v1/signup', {
+          email: em, password: password, data: { display_name: name }
+        }).then(function (res) {
+          var sess = normalizeSession(res);
+          var user = (res && res.user) || (res && res.id ? res : null);
+          if (sess && user) {
+            if (!sess.user) sess.user = user;
+            setSession(sess);
+            return upsertProfile({
+              display_name: name,
+              phone_hash: phoneHash || undefined,
+              auto_friend: !!state.autoFriend
+            }).then(function () {
+              return afterLogin().then(function () { return { status: 'signed_in' }; });
+            });
+          }
+          // 이메일 확인(Confirm email)이 켜져 있으면 세션 대신 확인 메일 발송
+          lsSet(cf.pendingKey, { email: em, display_name: name, phone_hash: phoneHash || null });
+          return { status: 'confirm_email', email: em };
+        });
+      });
+    }
+
+    function signIn(emailInput, password) {
+      var em = normEmail(emailInput);
+      if (!em || !password) return Promise.reject(new Error('이메일과 비밀번호를 입력해 주세요'));
+      return authFetch('POST', '/auth/v1/token?grant_type=password', { email: em, password: password })
+        .then(function (res) {
+          var sess = normalizeSession(res);
+          if (!sess) throw new Error('로그인 응답을 읽지 못했어요');
+          setSession(sess);
+          return afterLogin().then(function () { return { status: 'signed_in' }; });
+        });
+    }
+
+    function signOut() {
+      var token = m.session && m.session.access_token;
+      stopAllPolling();
+      var p = token
+        ? authFetch('POST', '/auth/v1/logout', undefined, token).catch(function () {})
+        : Promise.resolve();
+      return p.then(function () {
+        clearSessionState('로그아웃했어요');
+      });
+    }
+
+    function clearSessionState(toastMsg) {
+      stopAllPolling();
+      m.session = null;
+      m.profile = null;
+      m.friends = [];
+      m.recs = [];
+      m.seen = {};
+      m.profCache = {};
+      m.soundSeen = {};
+      m.err = '';
+      m.pending = false;
+      lsDel(cf.sessionKey);
+      lsDel(cf.seenKey);
+      Object.keys(state.rooms).forEach(function (id) {
+        if (state.rooms[id] && state.rooms[id].cloud) {
+          if (ui.openRoom === id) closeChat();
+          delete state.rooms[id];
+        }
+      });
+      renderAll();
+      renderCloudCard();
+      if (toastMsg) toast(toastMsg);
+    }
+
+    /* ---------- friends & contact hash matching ---------- */
+    function loadFriends() {
+      if (!signedIn()) { m.friends = []; return Promise.resolve([]); }
+      var me = userId();
+      return rest('GET', '/rest/v1/friendships?user_id=eq.' + me + '&select=friend_id,source,created_at&order=created_at.desc')
+        .then(function (rows) {
+          if (!rows || !rows.length) { m.friends = []; m.recs = []; return []; }
+          var ids = rows.map(function (r) { return r.friend_id; });
+          return rest('GET', '/rest/v1/profiles?id=in.(' + ids.join(',') + ')&select=id,display_name,status_msg,avatar_url')
+            .then(function (profs) {
+              var map = {};
+              (profs || []).forEach(function (p) { map[p.id] = p; m.profCache[p.id] = p; });
+              m.friends = rows.map(function (r) {
+                var p = map[r.friend_id] || { id: r.friend_id, display_name: '친구', status_msg: '', avatar_url: null };
+                return {
+                  id: r.friend_id,
+                  display_name: p.display_name || '친구',
+                  status_msg: p.status_msg || '',
+                  avatar_url: p.avatar_url || null,
+                  source: r.source || 'manual',
+                  addedAt: Date.parse(r.created_at) || 0
+                };
+              });
+              var friendIds = {};
+              m.friends.forEach(function (f) { friendIds[f.id] = true; });
+              m.recs = m.recs.filter(function (r) { return !friendIds[r.id]; });
+              return m.friends;
+            });
+        });
+    }
+
+    function syncContacts(hashes) {
+      if (!signedIn()) return Promise.reject(new Error('로그인이 필요해요'));
+      var me = userId();
+      var clean = (hashes || []).filter(function (h) {
+        return typeof h === 'string' && /^[0-9a-f]{64}$/i.test(h);
+      }).map(function (h) { return h.toLowerCase(); });
+      if (!clean.length) return Promise.resolve({ matched: 0, auto: false, added: 0 });
+      return rest('POST', '/rest/v1/rpc/match_contact_hashes', { hashes: clean })
+        .then(function (rows) {
+          var existing = {};
+          m.friends.forEach(function (f) { existing[f.id] = true; });
+          var matches = (rows || []).filter(function (r) { return r && r.id && r.id !== me && !existing[r.id]; });
+          (matches || []).forEach(function (r) {
+            m.profCache[r.id] = { id: r.id, display_name: r.display_name, status_msg: r.status_msg, avatar_url: r.avatar_url };
+          });
+          if (state.autoFriend && matches.length) {
+            var payload = matches.map(function (r) {
+              return { user_id: me, friend_id: r.id, source: 'contact_auto' };
+            });
+            return rest('POST', '/rest/v1/friendships?on_conflict=user_id,friend_id', payload,
+              'resolution=ignore-duplicates,return=minimal')
+              .then(function () { return loadFriends(); })
+              .then(function () { m.recs = []; return { matched: matches.length, auto: true, added: matches.length }; });
+          }
+          m.recs = matches.map(function (r) {
+            return {
+              id: r.id,
+              name: r.display_name || '친구',
+              status: r.status_msg || 'Cherry 가입자',
+              letter: letterOf(r.display_name || '친구'),
+              grad: gradOf(r.id)
+            };
+          });
+          return { matched: matches.length, auto: false, added: 0 };
+        });
+    }
+
+    function addFriend(friendId, source) {
+      var me = userId();
+      return rest('POST', '/rest/v1/friendships?on_conflict=user_id,friend_id',
+        { user_id: me, friend_id: friendId, source: source || 'contact_recommended' },
+        'resolution=ignore-duplicates,return=minimal')
+        .then(function () {
+          m.recs = m.recs.filter(function (r) { return r.id !== friendId; });
+          return loadFriends();
+        });
+    }
+
+    /* ---------- rooms & messages ---------- */
+    function getOrCreateDm(targetId) {
+      return rest('POST', '/rest/v1/rpc/get_or_create_dm', { target_user_id: targetId })
+        .then(function (res) { return typeof res === 'string' ? res : (res && res[0]) || res; });
+    }
+
+    function sendMessage(roomId, kind, body) {
+      return rest('POST', '/rest/v1/messages', {
+        room_id: roomId,
+        sender_id: userId(),
+        kind: kind || 'text',
+        body: body == null ? '' : String(body)
+      }, 'return=representation');
+    }
+
+    function fetchMessages(roomId) {
+      return rest('GET', '/rest/v1/messages?room_id=eq.' + roomId + '&order=created_at.desc&limit=200&select=id,room_id,sender_id,kind,body,created_at')
+        .then(function (rows) { return (rows || []).slice().reverse(); });
+    }
+
+    function mapServerMessage(mm, profMap, me) {
+      var mine = mm.sender_id === me;
+      var prof = profMap[mm.sender_id];
+      var out = { id: mm.id, from: mine ? 'me' : 'them', ts: Date.parse(mm.created_at) || Date.now(), read: true };
+      if (!mine) out.who = prof ? (prof.display_name || '친구') : '친구';
+      if (mm.kind === 'image') { out.kind = 'image'; out.img = mm.body || ''; out.text = ''; }
+      else if (mm.kind === 'sticker') { out.kind = 'sticker'; out.sticker = mm.body || 'heart'; out.text = ''; }
+      else { out.text = mm.body || ''; }
+      return out;
+    }
+
+    function sigOf(msgs) {
+      return (msgs || []).map(function (x) { return x.id; }).join(',');
+    }
+
+    function markSoundSeen(msgs) {
+      (msgs || []).forEach(function (x) { m.soundSeen[x.id] = true; });
+    }
+
+    function noteIncoming(prevMsgs, newMsgs) {
+      var prevIds = {};
+      (prevMsgs || []).forEach(function (x) { prevIds[x.id] = true; });
+      var fresh = false;
+      (newMsgs || []).forEach(function (x) {
+        if (x.from !== 'them') return;
+        if (prevIds[x.id]) { m.soundSeen[x.id] = true; return; }
+        if (m.soundSeen[x.id]) return;
+        m.soundSeen[x.id] = true;
+        fresh = true;
+      });
+      return fresh;
+    }
+
+    function buildRoomModels(myRooms, members, rooms, msgs, profMap, me) {
+      var roomMap = {};
+      (rooms || []).forEach(function (r) { roomMap[r.id] = r; });
+      var membersByRoom = {};
+      (members || []).forEach(function (mm) {
+        if (!membersByRoom[mm.room_id]) membersByRoom[mm.room_id] = [];
+        membersByRoom[mm.room_id].push(mm.user_id);
+      });
+      var msgsByRoom = {};
+      (msgs || []).forEach(function (mm) {
+        if (!msgsByRoom[mm.room_id]) msgsByRoom[mm.room_id] = [];
+        msgsByRoom[mm.room_id].push(mm);
+      });
+      var out = [];
+      myRooms.forEach(function (roomId) {
+        var info = roomMap[roomId];
+        if (!info) return;
+        var uids = membersByRoom[roomId] || [];
+        var peers = uids.filter(function (u) { return u !== me; }).map(function (u) {
+          var p = profMap[u] || { id: u, display_name: '친구', status_msg: '', avatar_url: null };
+          m.profCache[u] = p;
+          return p;
+        });
+        var isGroup = !!info.is_group;
+        var nm, sub, peerId = null;
+        if (!isGroup) {
+          var peer = peers[0] || null;
+          nm = peer ? (peer.display_name || '친구') : '1:1 대화';
+          sub = peer ? (peer.status_msg || '실시간 대화') : '실시간 대화';
+          peerId = peer ? peer.id : null;
+        } else {
+          var names = peers.map(function (p) { return p.display_name || '친구'; });
+          nm = (info.name && String(info.name).trim()) || (names.length ? names.join(', ') : '그룹 대화');
+          sub = names.length ? names.join(' · ') : '그룹 대화';
+        }
+        var list = (msgsByRoom[roomId] || []).slice().reverse().map(function (mm) {
+          return mapServerMessage(mm, m.profCache, me);
+        });
+        out.push({
+          id: roomId, name: nm, isGroup: isGroup, subtitle: sub,
+          members: peers.map(function (p) { return p.display_name || '친구'; }),
+          friendId: peerId, letter: letterOf(nm), grad: gradOf(roomId),
+          createdAt: info.created_at ? Date.parse(info.created_at) : Date.now(),
+          messages: list
+        });
+      });
+      return out;
+    }
+
+    function applyRooms(models) {
+      var modelIds = {};
+      models.forEach(function (rm) { modelIds[rm.id] = true; });
+      Object.keys(state.rooms).forEach(function (id) {
+        var r = state.rooms[id];
+        if (r && r.cloud && !modelIds[r.serverId]) {
+          if (ui.openRoom === id) closeChat();
+          delete state.rooms[id];
+        }
+      });
+      var freshIncoming = false;
+      models.forEach(function (rm) {
+        var rid = 'cl:' + rm.id;
+        var prev = state.rooms[rid];
+        var isOpen = ui.openRoom === rid;
+        var room = {
+          id: rid, cloud: true, serverId: rm.id,
+          name: rm.name, type: rm.isGroup ? 'group' : 'dm',
+          letter: rm.letter, grad: rm.grad,
+          subtitle: rm.subtitle, members: rm.members,
+          friendId: rm.friendId || null,
+          pinned: prev ? !!prev.pinned : false,
+          unread: 0,
+          createdAt: rm.createdAt, messages: []
+        };
+        var prevMsgs = prev ? prev.messages : null;
+        if (isOpen && prevMsgs && prevMsgs.length) {
+          var prevLast = prevMsgs[prevMsgs.length - 1].id;
+          var modelLast = rm.messages.length ? rm.messages[rm.messages.length - 1].id : '';
+          room.messages = (m.pending || !modelLast || modelLast === prevLast) ? prevMsgs : rm.messages;
+        } else {
+          room.messages = rm.messages;
+        }
+        if (!prevMsgs) {
+          markSoundSeen(room.messages);
+        } else if (noteIncoming(prevMsgs, room.messages)) {
+          freshIncoming = true;
+        }
+        var seenTs = m.seen[rm.id];
+        if (seenTs === undefined) {
+          seenTs = room.messages.length ? room.messages[room.messages.length - 1].ts : Date.now();
+          m.seen[rm.id] = seenTs;
+        }
+        if (isOpen) {
+          room.unread = 0;
+        } else {
+          var u = 0;
+          room.messages.forEach(function (mm) { if (mm.from === 'them' && mm.ts > seenTs) u++; });
+          room.unread = u;
+        }
+        state.rooms[rid] = room;
+      });
+      lsSet(cf.seenKey, m.seen);
+      if (freshIncoming) playIncomingSound();
+      renderChats();
+      updateBadges();
+    }
+
+    function refreshRooms(force) {
+      if (!signedIn()) return Promise.resolve();
+      if (m.busyRooms) return Promise.resolve();
+      m.busyRooms = true;
+      var me = userId();
+      var myRooms = [];
+      return rest('GET', '/rest/v1/room_members?user_id=eq.' + me + '&select=room_id')
+        .then(function (mem) {
+          if (!mem || !mem.length) return [];
+          myRooms = mem.map(function (x) { return x.room_id; });
+          var inIds = '(' + myRooms.join(',') + ')';
+          return Promise.all([
+            rest('GET', '/rest/v1/room_members?room_id=in.' + inIds + '&select=room_id,user_id'),
+            rest('GET', '/rest/v1/rooms?id=in.' + inIds + '&select=id,name,is_group,created_at,created_by'),
+            rest('GET', '/rest/v1/messages?room_id=in.' + inIds + '&order=created_at.desc&limit=200&select=id,room_id,sender_id,kind,body,created_at')
+          ]);
+        })
+        .then(function (parts) {
+          if (!parts || parts.length !== 3) { applyRooms([]); return; }
+          var members = parts[0] || [], rooms = parts[1] || [], msgs = parts[2] || [];
+          var userIds = {};
+          (members || []).forEach(function (x) { userIds[x.user_id] = true; });
+          var idList = Object.keys(userIds);
+          var p = idList.length
+            ? rest('GET', '/rest/v1/profiles?id=in.(' + idList.join(',') + ')&select=id,display_name,status_msg,avatar_url')
+            : Promise.resolve([]);
+          return p.then(function (profs) {
+            var profMap = {};
+            (profs || []).forEach(function (x) { profMap[x.id] = x; m.profCache[x.id] = x; });
+            applyRooms(buildRoomModels(myRooms, members, rooms, msgs, profMap, me));
+          });
+        })
+        .then(function () { m.busyRooms = false; }, function (err) {
+          m.busyRooms = false;
+          throw err;
+        });
+    }
+
+    function refreshOpenRoom(bottom) {
+      if (!signedIn()) return Promise.resolve();
+      var rid = ui.openRoom;
+      var room = rid ? state.rooms[rid] : null;
+      if (!room || !room.cloud || m.pending) return Promise.resolve();
+      if (m.busyOpen) return Promise.resolve();
+      m.busyOpen = true;
+      var serverId = room.serverId;
+      var me = userId();
+      return fetchMessages(serverId)
+        .then(function (rows) {
+          var cur = state.rooms['cl:' + serverId];
+          if (!cur) return;
+          var mapped = (rows || []).map(function (mm) { return mapServerMessage(mm, m.profCache, me); });
+          if (sigOf(cur.messages) !== sigOf(mapped)) {
+            if (noteIncoming(cur.messages, mapped)) playIncomingSound();
+            cur.messages = mapped;
+            if (ui.openRoom === 'cl:' + serverId) renderMessages({ bottom: !!bottom });
+            renderChats();
+          }
+          if (ui.openRoom === 'cl:' + serverId) {
+            cur.unread = 0;
+            markRoomSeen(serverId);
+            updateBadges();
+          }
+        })
+        .then(function () { m.busyOpen = false; }, function () { m.busyOpen = false; });
+    }
+
+    function markRoomSeen(serverId) {
+      if (!serverId) return;
+      m.seen[serverId] = Date.now();
+      lsSet(cf.seenKey, m.seen);
+    }
+
+    /* ---------- polling (로그인 + 화면에 보일 때만) ---------- */
+    function canPoll() {
+      if (!signedIn() || !m.appVisible) return false;
+      if (typeof document !== 'undefined' && document.visibilityState && document.visibilityState !== 'visible') return false;
+      return true;
+    }
+    function stopRoomsPolling() { if (m.roomsTimer) { clearInterval(m.roomsTimer); m.roomsTimer = null; } }
+    function stopOpenPolling() { if (m.openTimer) { clearInterval(m.openTimer); m.openTimer = null; } }
+    function stopAllPolling() { stopRoomsPolling(); stopOpenPolling(); }
+
+    function startRoomsPolling() {
+      if (m.roomsTimer) return;
+      m.roomsTimer = setInterval(function () {
+        if (!canPoll()) return;
+        refreshRooms().catch(function () {});
+      }, cf.roomsPollMs);
+    }
+    function startOpenPolling(serverId) {
+      stopOpenPolling();
+      if (!signedIn()) return;
+      var sid = serverId;
+      m.openTimer = setInterval(function () {
+        if (!canPoll()) return;
+        if (ui.openRoom !== 'cl:' + sid) { stopOpenPolling(); return; }
+        refreshOpenRoom(false);
+      }, cf.openPollMs);
+    }
+
+    function setAppVisible(v) {
+      m.appVisible = !!v;
+      if (!signedIn()) { stopAllPolling(); return; }
+      if (m.appVisible) {
+        startRoomsPolling();
+        if (ui.openRoom && state.rooms[ui.openRoom] && state.rooms[ui.openRoom].cloud) {
+          startOpenPolling(state.rooms[ui.openRoom].serverId);
+          refreshOpenRoom(false);
+        }
+        refreshRooms().catch(function () {});
+      } else {
+        stopAllPolling();
+      }
+    }
+
+    function setPending(v) { m.pending = !!v; }
+
+    function init() {
+      var saved = lsGet(cf.sessionKey);
+      if (saved && saved.access_token && saved.user && saved.user.id) m.session = saved;
+      var seen = lsGet(cf.seenKey);
+      if (seen && typeof seen === 'object') m.seen = seen;
+      if (typeof document !== 'undefined' && document.addEventListener) {
+        document.addEventListener('visibilitychange', function () {
+          var vis = (typeof document.visibilityState === 'undefined') || document.visibilityState === 'visible';
+          setAppVisible(vis);
+        });
+      }
+      renderCloudCard();
+      if (signedIn()) {
+        afterLogin().catch(function (err) {
+          m.err = friendlyError(err);
+          renderCloudCard();
+        });
+      }
+    }
+
+    return {
+      data: m,
+      init: init,
+      signedIn: signedIn,
+      userId: userId,
+      userEmail: userEmail,
+      normalizePhone: normalizePhone,
+      phoneHash: cloudPhoneHash,
+      friendlyError: friendlyError,
+      hasNativeBridge: hasNativeBridge,
+      signUp: signUp,
+      signIn: signIn,
+      signOut: signOut,
+      loadFriends: loadFriends,
+      syncContacts: syncContacts,
+      addFriend: addFriend,
+      upsertProfile: upsertProfile,
+      getOrCreateDm: getOrCreateDm,
+      sendMessage: sendMessage,
+      refreshRooms: refreshRooms,
+      refreshOpenRoom: refreshOpenRoom,
+      startOpenPolling: startOpenPolling,
+      stopOpenPolling: stopOpenPolling,
+      markRoomSeen: markRoomSeen,
+      setPending: setPending,
+      setAppVisible: setAppVisible
+    };
+  })();
+
+  /* ---------- cloud UI helpers ---------- */
+  var GRAD_LIST = [];
+  (function () {
+    Object.keys(GRADS).forEach(function (k) { GRAD_LIST.push(GRADS[k]); });
+  })();
+  function letterOf(name) {
+    var s = String(name == null ? '' : name).trim();
+    return s ? s.charAt(0) : '?';
+  }
+  function gradOf(key) {
+    var s = String(key == null ? '' : key), h = 0;
+    for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
+    return GRAD_LIST[h % GRAD_LIST.length];
+  }
+
+  function renderCloudCard() {
+    var host = document.getElementById('cloudCard');
+    if (!host) return;
+    if (CLOUD.signedIn()) {
+      var prof = CLOUD.data.profile || {};
+      var em = CLOUD.userEmail();
+      var nm = prof.display_name || (em ? em.split('@')[0] : '내 계정');
+      var hasPhone = !!prof.phone_hash;
+      host.innerHTML =
+        '<section class="cloud-card" aria-label="Cherry 클라우드 계정">' +
+          '<div class="cloud-head">' +
+            '<span class="cloud-dot on"></span>' +
+            '<span class="cloud-title">Cherry 클라우드</span>' +
+            '<span class="cloud-status"><span class="cloud-dot on"></span>실시간 연결됨</span>' +
+          '</div>' +
+          '<div class="cloud-me-main">' +
+            '<div class="cloud-me-email">' + esc(em) + '</div>' +
+            '<div class="cloud-sub">' + esc(nm) + ' · 전화번호 매칭 ' + (hasPhone ? '등록됨' : '미등록') + '</div>' +
+          '</div>' +
+          '<div class="cloud-phone-row">' +
+            '<input class="field" id="cloudPhoneSave" type="tel" inputmode="tel" maxlength="20" placeholder="' +
+              (hasPhone ? '전화번호 변경 (해시 매칭용)' : '전화번호 등록 (해시 매칭용, 선택)') + '" autocomplete="off">' +
+            '<button class="btn btn-primary" type="button" data-action="cloud-phone-save">저장</button>' +
+          '</div>' +
+          '<p class="cloud-note">전화번호는 앱 안에서 SHA-256 해시로만 바꿔 저장해요. 원본 번호는 서버에 전송·저장되지 않아요.</p>' +
+          (CLOUD.data.err ? '<div class="cloud-err">' + esc(CLOUD.data.err) + '</div>' : '') +
+          '<div class="cloud-actions">' +
+            '<button class="btn btn-ghost" type="button" data-action="cloud-signout">로그아웃</button>' +
+          '</div>' +
+        '</section>';
+      return;
+    }
+    var login = CLOUD.data.mode !== 'signup';
+    host.innerHTML =
+      '<section class="cloud-card" aria-label="Cherry 클라우드 로그인 및 회원가입">' +
+        '<div class="cloud-head">' +
+          '<span class="cloud-dot"></span>' +
+          '<span class="cloud-title">클라우드 로그인 / 회원가입</span>' +
+        '</div>' +
+        '<div class="cloud-sub">로그인하면 실제 연락처 해시 친구 매칭과 실시간 1:1 채팅을 쓸 수 있어요.</div>' +
+        '<div class="cloud-seg" role="tablist" aria-label="로그인 또는 회원가입">' +
+          '<button class="seg-btn' + (login ? ' on' : '') + '" type="button" role="tab" aria-selected="' + login + '" data-action="cloud-mode" data-mode="login">로그인</button>' +
+          '<button class="seg-btn' + (!login ? ' on' : '') + '" type="button" role="tab" aria-selected="' + !login + '" data-action="cloud-mode" data-mode="signup">회원가입</button>' +
+        '</div>' +
+        '<div class="cloud-fields">' +
+          (login ? '' : '<input class="field" id="cloudName" type="text" maxlength="24" placeholder="이름 (친구에게 보여질 이름)" autocomplete="name">') +
+          '<input class="field" id="cloudEmail" type="email" inputmode="email" placeholder="이메일" autocomplete="email" autocapitalize="none" spellcheck="false">' +
+          '<input class="field" id="cloudPassword" type="password" placeholder="비밀번호 (6자 이상)" autocomplete="' + (login ? 'current-password' : 'new-password') + '">' +
+          (login ? '' : '<input class="field" id="cloudPhone" type="tel" inputmode="tel" maxlength="20" placeholder="전화번호 (선택 · 해시 매칭용)" autocomplete="tel">') +
+        '</div>' +
+        '<div class="cloud-err" id="cloudErr"' + (CLOUD.data.err ? '' : ' hidden') + '>' + esc(CLOUD.data.err || '') + '</div>' +
+        '<div class="cloud-actions">' +
+          '<button class="btn btn-primary" type="button" id="cloudSubmit" data-action="cloud-submit">' + (login ? '로그인' : '회원가입') + '</button>' +
+        '</div>' +
+        '<p class="cloud-note">' + (login
+          ? '가입할 때 확인 메일을 받았다면 메일의 링크를 누른 뒤 로그인해 주세요.'
+          : '가입 후 확인 메일이 발송돼요. 전화번호는 해시(SHA-256)로만 저장되고 원본은 전송하지 않아요.') + '</p>' +
+      '</section>';
+  }
+
+  function handleCloudMode(mode) {
+    CLOUD.data.mode = mode === 'signup' ? 'signup' : 'login';
+    CLOUD.data.err = '';
+    renderCloudCard();
+  }
+
+  function submitCloudForm() {
+    var data = CLOUD.data;
+    if (data.busy) return;
+    var errEl = document.getElementById('cloudErr');
+    function showErr(msg) {
+      data.err = msg || '';
+      if (errEl) { errEl.textContent = msg || ''; errEl.hidden = !msg; }
+    }
+    var emailEl = document.getElementById('cloudEmail');
+    var passEl = document.getElementById('cloudPassword');
+    var nameEl = document.getElementById('cloudName');
+    var phoneEl = document.getElementById('cloudPhone');
+    var email = emailEl ? emailEl.value.trim() : '';
+    var pass = passEl ? passEl.value : '';
+    var nm = nameEl ? nameEl.value.trim() : '';
+    var phone = phoneEl ? phoneEl.value.trim() : '';
+    var login = data.mode !== 'signup';
+    if (!email) { showErr('이메일을 입력해 주세요'); return; }
+    if (!pass) { showErr('비밀번호를 입력해 주세요'); return; }
+    if (!login && !nm) { showErr('이름을 입력해 주세요'); return; }
+    if (!login && phone && !normalizePhone(phone)) { showErr('전화번호 형식을 확인해 주세요 (예: 010-1234-5678)'); return; }
+    showErr('');
+    data.busy = true;
+    var btn = document.getElementById('cloudSubmit');
+    if (btn) { btn.disabled = true; btn.textContent = '처리 중…'; }
+    var p = login ? CLOUD.signIn(email, pass) : CLOUD.signUp(email, pass, nm, phone);
+    p.then(function (res) {
+      data.busy = false;
+      data.err = '';
+      if (res && res.status === 'confirm_email') {
+        data.mode = 'login';
+        renderCloudCard();
+        var el = document.getElementById('cloudErr');
+        if (el) {
+          el.hidden = false;
+          el.textContent = '가입 확인 메일을 보냈어요. 메일의 확인 링크를 누른 뒤 로그인해 주세요.';
+        }
+        toast('가입 확인 메일을 보냈어요');
+        return;
+      }
+      renderCloudCard();
+      renderAll();
+      toast(login ? '로그인했어요 · 실시간 연결됨' : '회원가입 완료 · 로그인했어요');
+    }, function (err) {
+      data.busy = false;
+      var msg = CLOUD.friendlyError(err);
+      if (CLOUD.signedIn()) {
+        data.err = msg;
+        renderCloudCard();
+        renderAll();
+      } else {
+        showErr(msg);
+        if (btn) { btn.disabled = false; btn.textContent = login ? '로그인' : '회원가입'; }
+      }
+    });
+  }
+
+  function cloudPhoneSave() {
+    if (!CLOUD.signedIn()) return;
+    var inp = document.getElementById('cloudPhoneSave');
+    var raw = inp ? inp.value.trim() : '';
+    if (!normalizePhone(raw)) { toast('전화번호 형식을 확인해 주세요 (예: 010-1234-5678)'); return; }
+    toast('전화번호를 해시로 저장하는 중…');
+    CLOUD.phoneHash(raw).then(function (hash) {
+      return CLOUD.upsertProfile({ phone_hash: hash }).then(function () {
+        CLOUD.data.err = '';
+        renderCloudCard();
+        toast('전화번호 해시를 저장했어요');
+      });
+    }).catch(function (err) { toast(CLOUD.friendlyError(err)); });
+  }
+
+  function cloudContactsSync() {
+    if (!CLOUD.signedIn()) return;
+    closeSheet();
+    if (!CLOUD.hasNativeBridge()) {
+      toast('기기 연락처는 Cherry Android 앱에서 불러올 수 있어요');
+      return;
+    }
+    CLOUD.data.contactsBusy = true;
+    toast('연락처 권한을 확인하는 중…');
+    try {
+      window.CherryNative.requestContactsSync();
+    } catch (e) {
+      CLOUD.data.contactsBusy = false;
+      toast('연락처를 요청하지 못했어요');
+    }
+  }
+
+  function cloudFriendById(uid) {
+    var d = CLOUD.data;
+    for (var i = 0; i < d.friends.length; i++) if (d.friends[i].id === uid) return d.friends[i];
+    for (var j = 0; j < d.recs.length; j++) if (d.recs[j].id === uid) return d.recs[j];
+    return null;
+  }
+
+  function openCloudFriendSheet(uid) {
+    var f = cloudFriendById(uid);
+    if (!f) return;
+    var nm = f.display_name || f.name || '친구';
+    openSheet(
+      '<div class="friend-hero">' +
+        avatarHtml(letterOf(nm), gradOf(uid), 'av-76', nm) +
+        '<div class="friend-hero-name">' + esc(nm) + '</div>' +
+        '<div class="friend-hero-status">' + esc(f.status_msg || f.status || 'Cherry 친구') + '</div>' +
+      '</div>' +
+      '<div class="sheet-actions">' +
+        '<button class="btn btn-ghost" type="button" data-sheet-close>닫기</button>' +
+        '<button class="btn btn-primary" type="button" data-cloudchat="' + esc(uid) + '"><svg class="ic"><use href="#i-chat"/></svg>1:1 대화</button>' +
+      '</div>'
+    );
+  }
+
+  function openCloudRoomWhenReady(roomId, tries) {
+    var rid = 'cl:' + roomId;
+    if (state.rooms[rid]) { openRoom(rid); return; }
+    if ((tries || 0) >= 4) { toast('대화방을 열지 못했어요. 잠시 후 다시 시도해 주세요'); return; }
+    CLOUD.refreshRooms(true).then(function () {
+      setTimeout(function () { openCloudRoomWhenReady(roomId, (tries || 0) + 1); }, 450);
+    }, function (err) { toast(CLOUD.friendlyError(err)); });
+  }
+
+  function startCloudDm(uid) {
+    closeSheet();
+    if (!CLOUD.signedIn()) { toast('먼저 클라우드에 로그인해 주세요'); return; }
+    toast('1:1 대화방을 여는 중…');
+    CLOUD.getOrCreateDm(uid).then(function (roomId) {
+      if (!roomId) throw new Error('대화방을 만들지 못했어요');
+      return CLOUD.refreshRooms(true).then(function () { openCloudRoomWhenReady(String(roomId), 0); });
+    }).catch(function (err) { toast(CLOUD.friendlyError(err)); });
+  }
+
+  function addCloudFriendAction(uid) {
+    if (!CLOUD.signedIn()) return;
+    var f = cloudFriendById(uid);
+    var nm = f ? (f.name || '친구') : '친구';
+    CLOUD.addFriend(uid, 'contact_recommended').then(function () {
+      renderFriends();
+      renderMore();
+      toast(nm + ' 님을 친구로 추가했어요');
+    }, function (err) { toast(CLOUD.friendlyError(err)); });
+  }
+
+  function cloudFriendRow(f) {
+    var nm = f.display_name || '친구';
+    return '<div class="friend" role="button" tabindex="0" data-cloudfriend="' + esc(f.id) + '">' +
+      avatarHtml(letterOf(nm), gradOf(f.id), 'av-46', nm) +
+      '<div class="friend-main">' +
+        '<div class="friend-name">' + esc(nm) + '<span class="cherry-badge">Cherry</span></div>' +
+        '<div class="friend-status">' + esc(f.status_msg || 'Cherry 친구') + '</div>' +
+      '</div>' +
+    '</div>';
+  }
+
+  function cloudRecRow(r) {
+    var nm = r.name || '친구';
+    return '<div class="rec-row">' +
+      avatarHtml(r.letter, r.grad, 'av-46', nm) +
+      '<div class="rec-main">' +
+        '<div class="rec-name-row"><span class="rec-name">' + esc(nm) + '</span>' +
+          '<span class="rec-badge">연락처에 있는 친구</span></div>' +
+        '<div class="rec-status">' + esc(r.status || 'Cherry 가입자') + '</div>' +
+      '</div>' +
+      '<button class="rec-add" type="button" data-addcloudfriend="' + esc(r.id) + '" aria-label="' + esc(nm) + ' 친구 추가">추가</button>' +
+    '</div>';
+  }
+
+  /* Native(Java) → JS 콜백 */
+  window.__onCherryContactsHashed = function (hashesArg) {
+    CLOUD.data.contactsBusy = false;
+    var hashes = hashesArg;
+    if (typeof hashes === 'string') { try { hashes = JSON.parse(hashes); } catch (e) { hashes = []; } }
+    if (!Array.isArray(hashes)) hashes = [];
+    if (!CLOUD.signedIn()) { toast('로그인 후 연락처 매칭을 사용할 수 있어요'); return; }
+    if (!hashes.length) { toast('연락처에 비교할 전화번호가 없어요'); return; }
+    toast('연락처 ' + hashes.length + '개 번호를 해시로 비교하는 중…');
+    CLOUD.syncContacts(hashes).then(function (res) {
+      renderFriends();
+      renderMore();
+      if (!res.matched) toast('연락처에서 Cherry 가입자를 찾지 못했어요');
+      else if (res.auto) toast('연락처에서 Cherry 가입자 ' + res.matched + '명을 찾아 친구로 추가했어요');
+      else toast('연락처에서 Cherry 가입자 ' + res.matched + '명을 찾았어요');
+    }, function (err) {
+      toast(CLOUD.friendlyError(err));
+    });
+  };
+  window.__onCherryContactsError = function (code) {
+    CLOUD.data.contactsBusy = false;
+    if (code === 'permission_denied') toast('연락처 권한이 필요해요. 설정에서 권한을 허용해 주세요');
+    else if (code === 'contacts_failed') toast('연락처를 불러오지 못했어요');
+    else toast('연락처를 불러올 수 없어요');
+  };
+  window.__onCherryAppVisibility = function (visible) {
+    CLOUD.setAppVisible(visible);
+  };
+
 
   /* ============================================================
      actions
@@ -2451,6 +3823,21 @@ html[data-theme="dark"] .toast { background: #F1DDE2; color: #2A141A; }
           '<div class="sheet-actions"><button class="btn btn-primary" type="button" data-sheet-close>확인</button></div>'
         );
         break;
+      case 'cloud-mode':
+        handleCloudMode(el.getAttribute('data-mode'));
+        break;
+      case 'cloud-submit':
+        submitCloudForm();
+        break;
+      case 'cloud-signout':
+        CLOUD.signOut();
+        break;
+      case 'cloud-phone-save':
+        cloudPhoneSave();
+        break;
+      case 'sound-pick':
+        openSoundSheet();
+        break;
       case 'create-room':
         createRoomFromSheet();
         break;
@@ -2498,6 +3885,18 @@ html[data-theme="dark"] .toast { background: #F1DDE2; color: #2A141A; }
     var addRec = target.closest('[data-addfriend]');
     if (addRec) { addRecommendedFriend(addRec.getAttribute('data-addfriend')); return; }
 
+    var addCf = target.closest('[data-addcloudfriend]');
+    if (addCf) { addCloudFriendAction(addCf.getAttribute('data-addcloudfriend')); return; }
+
+    var cfr = target.closest('[data-cloudfriend]');
+    if (cfr) { openCloudFriendSheet(cfr.getAttribute('data-cloudfriend')); return; }
+
+    var cchat = target.closest('[data-cloudchat]');
+    if (cchat) { startCloudDm(cchat.getAttribute('data-cloudchat')); return; }
+
+    var spick = target.closest('[data-sound-pick]');
+    if (spick) { pickSound(spick.getAttribute('data-sound-pick')); return; }
+
     var act = target.closest('[data-action]');
     if (act) { handleAction(act); return; }
 
@@ -2506,7 +3905,10 @@ html[data-theme="dark"] .toast { background: #F1DDE2; color: #2A141A; }
 
   function clickTarget(el) {
     if (el.classList.contains('room')) openRoom(el.getAttribute('data-roomid'));
-    else if (el.classList.contains('friend')) openFriendSheet(el.getAttribute('data-friend'));
+    else if (el.classList.contains('friend')) {
+      if (el.getAttribute('data-cloudfriend')) openCloudFriendSheet(el.getAttribute('data-cloudfriend'));
+      else openFriendSheet(el.getAttribute('data-friend'));
+    }
   }
 
   function toggleChatListSearch() {
@@ -2534,6 +3936,7 @@ html[data-theme="dark"] .toast { background: #F1DDE2; color: #2A141A; }
       var room = state.rooms['hajumi'];
       var msg = { id: uid(), from: 'them', who: '하주미', text: '아 맞다! 토요일 3시 어디서 볼지도 정하자ㅋㅋ', ts: Date.now(), read: true };
       room.messages.push(msg);
+      playIncomingSound();
       if (ui.openRoom !== 'hajumi') {
         room.unread = (room.unread || 0) + 1;
         toast('하주미 님의 새 메시지가 왔어요');
@@ -2649,6 +4052,8 @@ html[data-theme="dark"] .toast { background: #F1DDE2; color: #2A141A; }
     state.profilePhoto = (typeof savedPhoto === 'string' && savedPhoto.indexOf('data:image/') === 0) ? savedPhoto : null;
     state.notify = load('notify', true) !== false;
     state.autoFriend = load('autoFriend', false) === true;
+    var savedSound = load('sound', 'velvet-pop');
+    state.sound = (savedSound === SOUND_SILENT || soundById(savedSound)) ? savedSound : 'velvet-pop';
     var savedAdded = load('addedFriends', []);
     if (!Array.isArray(savedAdded)) savedAdded = [];
     state.addedFriends = savedAdded.filter(function (id, idx, arr) {
@@ -2677,6 +4082,7 @@ html[data-theme="dark"] .toast { background: #F1DDE2; color: #2A141A; }
     }
 
     scheduleDemoIncoming();
+    CLOUD.init();
   }
 
   boot();
