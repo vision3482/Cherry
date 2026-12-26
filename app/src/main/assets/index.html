@@ -1090,7 +1090,169 @@ html[data-theme="dark"] .lock-screen {
 .keypad.disabled { opacity: .38; pointer-events: none; }
 .lock-foot { position: relative; z-index: 1; margin-top: 6px; font-size: 11px; color: rgba(255, 255, 255, .45); }
 body.pin-locked .toast { z-index: 95; }
+
+/* ============================================================
+   CHERRY v1.2 — 파일 전송 · 1:1 음성/영상통화 · 권한 온보딩
+   ============================================================ */
+.chat-actions .icon-btn.call-btn { width: 38px; height: 38px; border-radius: 12px; }
+.chat-actions .icon-btn.call-btn .ic { width: 19px; height: 19px; }
+.chat-actions .icon-btn { width: 38px; height: 38px; }
+.comp-ic { width: 38px; height: 38px; }
+.comp-ic .ic { width: 21px; height: 21px; }
+.composer { gap: 2px; }
+
+/* ---------- file bubble ---------- */
+.bubble.file { padding: 5px !important; overflow: visible; }
+.file-card {
+  display: flex; align-items: center; gap: 10px; min-width: 196px; max-width: 248px;
+  padding: 8px 9px; border-radius: 15px; text-align: left;
+}
+.msg.me .file-card { background: rgba(255, 255, 255, .13); color: #fff; }
+.msg.them .file-card { background: var(--surface-2); color: var(--text); border: 1px solid var(--hairline); }
+.file-ico {
+  position: relative; width: 42px; height: 42px; border-radius: 12px; flex: none;
+  display: grid; place-items: center; background: rgba(255, 255, 255, .2); color: #fff;
+}
+.msg.them .file-card .file-ico { background: var(--surface); color: var(--accent-ink); border: 1px solid var(--hairline); }
+.file-ico .ic { width: 21px; height: 21px; }
+.file-ext {
+  position: absolute; left: 3px; right: 3px; bottom: 3px; padding: 1px 0; border-radius: 5px;
+  background: var(--primary); color: #fff; font-size: 7.5px; font-weight: 800; letter-spacing: .02em;
+  line-height: 1.25; text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.msg.them .file-card .file-ext { background: var(--accent); }
+.file-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.file-name { font-size: 13px; font-weight: 700; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.file-sub { font-size: 11px; font-weight: 600; opacity: .78; }
+.file-open {
+  flex: none; width: 36px; height: 36px; border-radius: 50%; border: 0; padding: 0;
+  display: grid; place-items: center; cursor: pointer; background: rgba(255, 255, 255, .22); color: inherit;
+  transition: transform .12s, background .15s;
+}
+.file-open:active { transform: scale(.93); }
+.msg.them .file-open { background: var(--primary); color: #fff; }
+.file-open .ic { width: 17px; height: 17px; }
+.file-card.uploading { opacity: .82; }
+
+/* ---------- permission onboarding (알림 · 연락처) ---------- */
+.onboard { position: absolute; inset: 0; z-index: 88; display: flex; align-items: flex-end; }
+.onboard[hidden] { display: none !important; }
+.onboard-backdrop { position: absolute; inset: 0; background: rgba(26, 8, 14, .56); animation: fade .2s ease; }
+.onboard-sheet {
+  position: relative; width: 100%; max-height: 94%; overflow-y: auto; scrollbar-width: none;
+  background: var(--surface); border-radius: 28px 28px 0 0;
+  box-shadow: 0 -18px 50px -10px rgba(0, 0, 0, .38);
+  animation: sheetUp .28s cubic-bezier(.22, .8, .3, 1);
+}
+.onboard-sheet::-webkit-scrollbar { display: none; }
+.onboard-hero {
+  padding: 22px 20px 18px; color: #fff; border-radius: 28px 28px 0 0;
+  background: radial-gradient(130% 130% at 100% 0%, #8C2B43 0%, #6B1D2F 42%, #4E1321 74%, #320C17 100%);
+  display: flex; flex-direction: column; gap: 8px;
+}
+html[data-theme="dark"] .onboard-hero { background: radial-gradient(130% 130% at 100% 0%, #5E182B 0%, #4E1321 44%, #2A0E17 76%, #17080D 100%); }
+.onboard-badge {
+  display: inline-flex; width: fit-content; padding: 3px 9px; border-radius: 999px;
+  background: rgba(255, 255, 255, .14); border: 1px solid rgba(255, 255, 255, .22);
+  font-size: 10px; font-weight: 800; letter-spacing: .1em; color: rgba(255, 255, 255, .9);
+}
+.onboard-title { font-size: 20px; font-weight: 800; letter-spacing: -.03em; line-height: 1.3; }
+.onboard-sub { margin: 0; font-size: 12.5px; line-height: 1.55; color: rgba(255, 255, 255, .86); }
+.onboard-body { padding: 14px 16px calc(18px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 10px; }
+.ob-row {
+  display: flex; align-items: center; gap: 11px; padding: 12px; border-radius: 18px;
+  background: linear-gradient(180deg, var(--tint) 0%, var(--surface) 100%); border: 1px solid var(--hairline);
+}
+.ob-ic {
+  width: 40px; height: 40px; border-radius: 13px; flex: none; display: grid; place-items: center;
+  background: var(--surface); color: var(--accent-ink); border: 1px solid var(--hairline);
+  box-shadow: 0 4px 10px -4px rgba(78, 19, 33, .28);
+}
+.ob-ic .ic { width: 20px; height: 20px; }
+.ob-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.ob-name { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; font-size: 14.5px; font-weight: 800; letter-spacing: -.015em; }
+.ob-desc { font-size: 12px; line-height: 1.4; color: var(--text-2); }
+.ob-btn {
+  flex: none; min-height: 38px; padding: 0 13px; border-radius: 12px; border: 1px solid var(--primary);
+  background: var(--primary); color: #fff; font-size: 12.5px; font-weight: 800; cursor: pointer; white-space: nowrap;
+  transition: transform .12s, background .15s, opacity .15s;
+}
+.ob-btn:not(:disabled):active { transform: scale(.96); background: var(--primary-deep); }
+.ob-btn.done, .ob-btn:disabled { background: var(--ok-soft); color: var(--ok); border-color: transparent; opacity: 1; }
+.ob-actions { display: flex; gap: 8px; margin-top: 4px; }
+.ob-actions .btn { min-height: 48px; }
+.ob-actions .btn:disabled { opacity: .55; }
+.ob-note { margin: 2px 2px 0; font-size: 11px; line-height: 1.5; color: var(--text-3); text-align: center; }
+body.onboarding .toast { z-index: 96; }
+
+/* ---------- 1:1 call overlay ---------- */
+.call-screen {
+  position: absolute; inset: 0; z-index: 86; display: flex; flex-direction: column; align-items: stretch;
+  padding: calc(26px + env(safe-area-inset-top)) 18px calc(18px + env(safe-area-inset-bottom));
+  color: #fff; overflow: hidden;
+  background: radial-gradient(120% 72% at 50% 0%, #7A2138 0%, #4E1321 46%, #1F0810 100%);
+  animation: fade .2s ease;
+}
+html[data-theme="dark"] .call-screen { background: radial-gradient(120% 72% at 50% 0%, #5E182B 0%, #2A0E17 51%, #100509 100%); }
+.call-screen[hidden] { display: none !important; }
+.call-screen::before {
+  content: ""; position: absolute; top: -130px; right: -120px; width: 320px; height: 320px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, .1), transparent 64%); pointer-events: none;
+}
+.call-screen::after {
+  content: ""; position: absolute; bottom: -150px; left: -130px; width: 340px; height: 340px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(182, 147, 91, .2), transparent 66%); pointer-events: none;
+}
+.call-head { display: flex; flex-direction: column; align-items: center; gap: 3px; position: relative; z-index: 1; text-align: center; }
+.call-word { font-family: "Bodoni Moda", "Times New Roman", Georgia, serif; font-weight: 700; letter-spacing: .16em; font-size: 12px; color: rgba(255, 255, 255, .62); }
+.call-name { font-size: 23px; font-weight: 800; letter-spacing: -.025em; line-height: 1.25; }
+.call-state { font-size: 13.5px; font-weight: 600; color: #F6C1CD; min-height: 19px; }
+.call-stage {
+  position: relative; flex: 1; min-height: 0; border-radius: 26px; overflow: hidden; margin: 14px 0 12px;
+  background: rgba(0, 0, 0, .24); border: 1px solid rgba(255, 255, 255, .1);
+  display: flex; align-items: center; justify-content: center; z-index: 1;
+}
+.call-remote-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #12070B; }
+.call-audio-face { display: flex; flex-direction: column; align-items: center; gap: 14px; position: relative; z-index: 1; }
+.call-avatar-big { width: 116px !important; height: 116px !important; font-size: 44px !important; border-radius: 38% !important; box-shadow: 0 18px 40px rgba(0, 0, 0, .45), 0 0 0 6px rgba(255, 255, 255, .08); }
+.call-local-video {
+  position: absolute; right: 10px; bottom: 10px; width: 104px; height: 150px; object-fit: cover;
+  border-radius: 16px; border: 1.5px solid rgba(255, 255, 255, .5); background: #12070B;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, .45); z-index: 2;
+}
+.call-controls { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 2px 0 10px; position: relative; z-index: 1; }
+.call-ctl {
+  width: 56px; height: 56px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .18);
+  background: rgba(255, 255, 255, .1); color: #fff; display: grid; place-items: center; cursor: pointer; padding: 0;
+  transition: transform .12s, background .15s, color .15s;
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+}
+.call-ctl[hidden] { display: none !important; }
+.call-ctl .ic { width: 23px; height: 23px; }
+.call-ctl:active { transform: scale(.93); }
+.call-ctl.on { background: #fff; color: #4E1321; }
+.call-ctl.end { width: 66px; height: 66px; background: #C62F3C; border-color: transparent; box-shadow: 0 12px 26px -8px rgba(198, 47, 60, .7); }
+.call-ctl.end .ic { width: 27px; height: 27px; }
+.call-ctl.accept { width: 66px; height: 66px; background: #2E9E5B; border-color: transparent; box-shadow: 0 12px 26px -8px rgba(46, 158, 91, .7); }
+.call-incoming-actions { display: flex; align-items: flex-start; justify-content: space-around; gap: 20px; padding: 2px 18px 12px; position: relative; z-index: 1; }
+.call-incoming-actions[hidden] { display: none !important; }
+.call-incoming-actions .call-ctl { width: 66px; height: 66px; }
+.call-act-wrap { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 700; color: rgba(255, 255, 255, .82); }
+.call-note { margin: 6px 4px 0; font-size: 10.5px; line-height: 1.5; color: rgba(255, 255, 255, .58); text-align: center; position: relative; z-index: 1; }
+body.call-active .toast { z-index: 96; }
+
+/* ---------- v1.2 실시간 · 낙관적 전송 UI ---------- */
+.msending { font-size: 10px; font-weight: 600; color: var(--text-3); }
+.msg-retry {
+  align-self: flex-end; flex: none; margin-bottom: 4px; padding: 5px 9px; border-radius: 999px;
+  border: 1px solid rgba(242, 104, 94, .45); background: var(--danger-soft); color: var(--danger);
+  font-size: 11px; font-weight: 800; cursor: pointer; white-space: nowrap;
+}
+.msg-retry:active { transform: scale(.95); }
+.bubble.failed { opacity: .5; }
+.bubble.image .img-ph { display: grid; place-items: center; width: 160px; height: 110px; font-size: 12px; opacity: .7; }
 </style>
+
 </head>
 <body>
 
@@ -1125,6 +1287,17 @@ body.pin-locked .toast { z-index: 95; }
   <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2.5"/><path d="M8 10.5V8a4 4 0 018 0v2.5"/><circle cx="12" cy="15.2" r="1.3" fill="currentColor" stroke="none"/></symbol>
   <symbol id="i-lock-f" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 10.5h14A2.5 2.5 0 0121.5 13v4.5A2.5 2.5 0 0119 20H5a2.5 2.5 0 01-2.5-2.5V13A2.5 2.5 0 015 10.5zm3-2.5a4 4 0 018 0v2.5H8z"/></symbol>
   <symbol id="i-keypad-del" viewBox="0 0 24 24"><path d="M9 5h10v14H9L3 12z"/><path d="M12.5 9.5l4 5M16.5 9.5l-4 5"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.6 4h2.9l1.5 3.9-2 1.5a11.4 11.4 0 005.6 5.6l1.5-2L20 14.5v2.9a1.8 1.8 0 01-1.9 1.8C11 18.7 5.3 13 4.8 5.9A1.8 1.8 0 016.6 4z"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="6.5" width="12.5" height="11" rx="2.8"/><path d="M15.5 10.4l5.5-2.9v9l-5.5-2.9"/></symbol>
+  <symbol id="i-clip" viewBox="0 0 24 24"><path d="M20 11.6l-7.9 7.9a4.2 4.2 0 01-5.9-5.9l8.1-8.1a2.8 2.8 0 014 4l-8 8a1.4 1.4 0 01-2-2l7.3-7.3"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0013 0M12 18v3"/></symbol>
+  <symbol id="i-mic-off" viewBox="0 0 24 24"><path d="M9 9v2a3 3 0 006 0V6a3 3 0 00-5.2-2.1M5.5 11.5a6.5 6.5 0 0010.6 5M18.5 11.5a6.5 6.5 0 01-.4 2.2M12 18v3M4 4l16 16"/></symbol>
+  <symbol id="i-cam" viewBox="0 0 24 24"><rect x="3" y="7" width="12" height="10" rx="2.5"/><path d="M15 10.5l5-2.5v8l-5-2.5"/></symbol>
+  <symbol id="i-cam-off" viewBox="0 0 24 24"><path d="M15 9.5V9.5a2.5 2.5 0 00-2.5-2.5H7M3.4 7.4A2.5 2.5 0 003 9v6a2.5 2.5 0 002.5 2.5h7A2.5 2.5 0 0015 15M15 10.5l5-2.5v8l-2.5-1.3M4 4l16 16"/></symbol>
+  <symbol id="i-speaker" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5H4z"/><path d="M15.5 8.5a5 5 0 010 7M18 6a8.5 8.5 0 010 12"/></symbol>
+  <symbol id="i-hangup" viewBox="0 0 24 24"><path d="M3.2 15.2c5.6-3.3 12-3.3 17.6 0 .5.3.7.9.6 1.5l-.5 2.2c-.1.7-.8 1.1-1.5.9-1.5-.4-2.9-.6-4.4-.6v-2.4c-2-.4-4-.4-6 0v2.4c-1.5 0-2.9.2-4.4.6-.7.2-1.4-.2-1.5-.9l-.5-2.2c-.1-.6.1-1.2.6-1.5z"/></symbol>
 </svg>
 
 <div class="app" id="app">
@@ -1175,9 +1348,9 @@ body.pin-locked .toast { z-index: 95; }
           <div class="sync-row">
             <div class="sync-main">
               <div class="sync-title">자동 친구 추가</div>
-              <div class="sync-desc" id="friendSyncDesc">연락처에 새로 가입한 친구를 추천 친구로 보여드려요</div>
+              <div class="sync-desc" id="friendSyncDesc">찾은 연락처 친구를 바로 친구 목록에 추가해요</div>
             </div>
-            <button class="switch" type="button" role="switch" aria-checked="false" aria-label="자동 친구 추가" data-action="autofriend-toggle" data-af-switch><span></span></button>
+            <button class="switch on" type="button" role="switch" aria-checked="true" aria-label="자동 친구 추가" data-action="autofriend-toggle" data-af-switch><span></span></button>
           </div>
           <button class="sync-load-btn" type="button" data-action="contacts-load"><svg class="ic"><use href="#i-users"/></svg>연락처 불러오기</button>
           <p class="sync-note" id="friendSyncNote">연락처는 휴대폰 안에서 SHA-256 해시로만 바뀌어 매칭에만 쓰여요 · 원본 번호는 서버로 전송·저장하지 않아요</p>
@@ -1268,7 +1441,16 @@ body.pin-locked .toast { z-index: 95; }
         <div class="card">
           <button class="setting-row as-btn" type="button" data-action="contacts-load">
             <span class="set-ic"><svg class="ic"><use href="#i-users"/></svg></span>
-            <span class="set-main"><span class="set-name">연락처 동기화 · 자동 친구 추가</span><span class="set-desc" id="moreSyncDesc">꺼짐 · 연락처 친구를 추천받아 추가해요</span></span>
+            <span class="set-main"><span class="set-name">연락처 동기화 · 자동 친구 추가</span><span class="set-desc" id="moreSyncDesc">켜짐 · 새로 가입한 연락처 친구를 자동 추가</span></span>
+            <svg class="ic chev"><use href="#i-chevron-right"/></svg>
+          </button>
+        </div>
+
+        <div class="sec-title"><span>권한</span></div>
+        <div class="card">
+          <button class="setting-row as-btn" type="button" data-action="perm-open">
+            <span class="set-ic"><svg class="ic"><use href="#i-shield"/></svg></span>
+            <span class="set-main"><span class="set-name">권한 관리 · 알림 · 연락처</span><span class="set-desc" id="permManageDesc">알림 · 연락처 권한을 확인하고 허용해요</span></span>
             <svg class="ic chev"><use href="#i-chevron-right"/></svg>
           </button>
         </div>
@@ -1281,7 +1463,7 @@ body.pin-locked .toast { z-index: 95; }
             <svg class="ic chev"><use href="#i-chevron-right"/></svg>
           </button>
         </div>
-        <p class="footnote"><span class="foot-brand">Cherry</span> v1.1<br>만든 사람 몽이</p>
+        <p class="footnote"><span class="foot-brand">Cherry</span> v1.2<br>만든 사람 몽이</p>
       </div>
     </section>
 
@@ -1303,12 +1485,75 @@ body.pin-locked .toast { z-index: 95; }
       <div class="photo-preview" id="photoPreview" hidden></div>
       <div class="sticker-tray" id="stickerTray"><div class="sticker-grid" id="stickerGrid"></div></div>
       <form class="composer" id="composer" autocomplete="off">
+        <button class="icon-btn comp-ic" type="button" data-action="pick-file" aria-label="파일 첨부" title="파일 첨부 (최대 25MB)"><svg class="ic"><use href="#i-clip"/></svg></button>
         <button class="icon-btn comp-ic" type="button" data-action="pick-photo" aria-label="사진 첨부"><svg class="ic"><use href="#i-image"/></svg></button>
         <input type="file" id="fileInput" accept="image/*" hidden>
+        <input type="file" id="docFileInput" accept="*/*" hidden>
         <div class="input-box"><textarea id="msgInput" rows="1" placeholder="메시지 입력" enterkeyhint="send"></textarea></div>
         <button class="icon-btn comp-ic" type="button" id="btnSticker" aria-label="스티커"><svg class="ic"><use href="#i-sticker"/></svg></button>
         <button class="btn-send" type="submit" id="btnSend" aria-label="보내기" disabled><svg class="ic"><use href="#i-send"/></svg></button>
       </form>
+    </div>
+  </section>
+
+  <!-- ===== 1:1 음성 / 영상 통화 (WebRTC + Supabase Realtime Broadcast) ===== -->
+  <section class="call-screen" id="callScreen" hidden aria-label="음성·영상 통화">
+    <div class="call-head">
+      <div class="call-word">CHERRY CALL</div>
+      <div class="call-name" id="callName">친구</div>
+      <div class="call-state" id="callState">발신 중…</div>
+    </div>
+    <div class="call-stage" id="callStage">
+      <video class="call-remote-video" id="callRemoteVideo" autoplay playsinline hidden></video>
+      <div class="call-audio-face" id="callAudioFace"><span class="avatar call-avatar-big" id="callAvatar" style="background:linear-gradient(135deg,#8F2D44,#4E1321)">친</span></div>
+      <video class="call-local-video" id="callLocalVideo" autoplay playsinline muted hidden></video>
+      <audio id="callRemoteAudio" autoplay></audio>
+    </div>
+    <div class="call-incoming-actions" id="callIncomingActions" hidden>
+      <div class="call-act-wrap"><button class="call-ctl end" type="button" data-call-action="decline" aria-label="전화 거절"><svg class="ic"><use href="#i-hangup"/></svg></button><span>거절</span></div>
+      <div class="call-act-wrap"><button class="call-ctl accept" type="button" data-call-action="accept" aria-label="전화 받기"><svg class="ic"><use href="#i-phone"/></svg></button><span>수락</span></div>
+    </div>
+    <div class="call-controls" id="callControls">
+      <button class="call-ctl" type="button" data-call-action="mute" id="callMuteBtn" aria-label="음소거"><svg class="ic"><use href="#i-mic"/></svg></button>
+      <button class="call-ctl" type="button" data-call-action="camera" id="callCamBtn" aria-label="카메라 끄기"><svg class="ic"><use href="#i-cam"/></svg></button>
+      <button class="call-ctl on" type="button" data-call-action="speaker" id="callSpeakerBtn" aria-label="스피커"><svg class="ic"><use href="#i-speaker"/></svg></button>
+      <button class="call-ctl end" type="button" data-call-action="end" id="callEndBtn" aria-label="통화 종료"><svg class="ic"><use href="#i-hangup"/></svg></button>
+    </div>
+    <p class="call-note">동일 네트워크/일반 망은 P2P 무료 통화로 작동 · 일부 제한된 모바일 망(대칭형 NAT)에선 추후 TURN/LiveKit 연동 필요</p>
+  </section>
+
+  <!-- ===== 권한 온보딩 (알림 · 연락처) ===== -->
+  <section class="onboard" id="onboard" hidden aria-label="알림 · 연락처 권한 안내">
+    <div class="onboard-backdrop" data-ob-action="later"></div>
+    <div class="onboard-sheet" role="dialog" aria-modal="true" aria-labelledby="onboardTitle">
+      <div class="onboard-hero">
+        <span class="onboard-badge">WELCOME TO CHERRY</span>
+        <div class="onboard-title" id="onboardTitle">알림과 친구 찾기를 켜 주세요</div>
+        <p class="onboard-sub">알림을 허용하면 새 메시지를 바로 받고, 연락처를 허용하면 휴대폰 안에서 전화번호를 SHA-256 해시로만 바꿔 Cherry를 쓰는 친구를 자동으로 찾아 추가해요. 원본 번호는 서버로 보내지 않아요.</p>
+      </div>
+      <div class="onboard-body">
+        <div class="ob-row" data-ob-row="notif">
+          <span class="ob-ic"><svg class="ic"><use href="#i-bell"/></svg></span>
+          <span class="ob-main">
+            <span class="ob-name">알림 권한 <span class="perm-pill na" id="obNotifPill">확인 중</span></span>
+            <span class="ob-desc">새 메시지가 오면 상단 알림·소리로 알려줘요</span>
+          </span>
+          <button class="ob-btn" type="button" data-ob-action="allow-notif" id="obNotifBtn">허용</button>
+        </div>
+        <div class="ob-row" data-ob-row="contacts">
+          <span class="ob-ic"><svg class="ic"><use href="#i-users"/></svg></span>
+          <span class="ob-main">
+            <span class="ob-name">연락처 · 자동 친구 추가 <span class="perm-pill na" id="obContactsPill">확인 중</span></span>
+            <span class="ob-desc">전화번호 해시로 Cherry 가입자를 찾아 바로 친구로 추가해요</span>
+          </span>
+          <button class="ob-btn" type="button" data-ob-action="allow-contacts" id="obContactsBtn">허용</button>
+        </div>
+        <div class="ob-actions">
+          <button class="btn btn-ghost" type="button" data-ob-action="later" id="obLaterBtn">나중에 하기</button>
+          <button class="btn btn-primary" type="button" data-ob-action="allow-all" id="obAllBtn">한 번에 허용</button>
+        </div>
+        <p class="ob-note" id="obNote">더보기 › 권한 관리에서 언제든 다시 허용할 수 있어요</p>
+      </div>
     </div>
   </section>
 
@@ -1663,6 +1908,7 @@ body.pin-locked .toast { z-index: 95; }
     var prefix = m.from === 'me' ? '나: ' : '';
     if (m.kind === 'sticker') return prefix + '스티커';
     if (m.kind === 'image') return prefix + '사진';
+    if (m.kind === 'file') return prefix + '파일 · ' + ((m.file && m.file.name) || '첨부파일');
     return prefix + (m.text || '');
   }
   function roomMatches(r, q) {
@@ -1743,6 +1989,7 @@ body.pin-locked .toast { z-index: 95; }
     }
     renderSyncUI();
     toast(state.autoFriend ? '자동 친구 추가를 켰어요' : '자동 친구 추가를 껐어요');
+    if (state.autoFriend) setTimeout(function () { autoContactsSync(true); }, 150);
   }
   function openContactsSheet() {
     var on = !!state.autoFriend;
@@ -1855,6 +2102,8 @@ body.pin-locked .toast { z-index: 95; }
     if (psd) psd.textContent = pinOn ? '켜짐 · 앱을 열거나 돌아오면 PIN으로 잠가요' : '꺼짐 · 앱을 열 때 PIN으로 잠가요';
     var lnd = $('#lockNowDesc');
     if (lnd) lnd.textContent = pinOn ? '누르면 지금 바로 잠금 화면으로 전환해요' : 'PIN을 설정하면 바로 잠글 수 있어요';
+    var pmd = $('#permManageDesc');
+    if (pmd) pmd.textContent = permSummary();
   }
   function setTheme(t, skipSave) {
     t = t === 'dark' ? 'dark' : 'light';
@@ -1896,6 +2145,10 @@ body.pin-locked .toast { z-index: 95; }
         '<div class="chat-sub">' + esc(sub) + '</div>' +
       '</div>' +
       '<div class="chat-actions">' +
+        (r.cloud && r.type === 'dm'
+          ? '<button class="icon-btn call-btn" type="button" data-action="call-audio" aria-label="음성 통화" title="음성 통화"><svg class="ic"><use href="#i-phone"/></svg></button>' +
+            '<button class="icon-btn call-btn" type="button" data-action="call-video" aria-label="영상 통화" title="영상 통화"><svg class="ic"><use href="#i-video"/></svg></button>'
+          : '') +
         '<button class="icon-btn' + (ui.chatSearchOpen ? ' on-soft' : '') + '" type="button" data-action="chatsearch" aria-label="대화 검색"><svg class="ic"><use href="#i-search"/></svg></button>' +
         '<button class="icon-btn" type="button" data-action="roommenu" aria-label="대화 메뉴"><svg class="ic"><use href="#i-more"/></svg></button>' +
       '</div>';
@@ -1915,18 +2168,32 @@ body.pin-locked .toast { z-index: 95; }
       return '<div class="sticker-msg">' + (STICKERS[m.sticker] || STICKERS.heart) + '</div>';
     }
     if (m.kind === 'image') {
-      return '<img src="' + m.img + '" alt="첨부한 사진">';
+      if (m.img) return '<img src="' + m.img + '" alt="첨부한 사진">';
+      if (m.file && m.file.path) return '<img data-img-path="' + esc(m.file.path) + '" alt="첨부한 사진">';
+      return '<span class="img-ph">사진</span>';
+    }
+    if (m.kind === 'file') {
+      return fileCardHtml(m);
     }
     return highlight(m.text, q);
   }
 
   function msgHtml(m, room, q) {
-    var cls = 'bubble' + (m.kind ? ' ' + m.kind : '');
+    var cls = 'bubble' + (m.kind ? ' ' + m.kind : '') + (m.failed ? ' failed' : '');
     if (m.from === 'me') {
-      return '<div class="msg me" data-mid="' + m.id + '">' +
+      var meTail;
+      if (m.failed) {
+        meTail = '<button class="msg-retry" type="button" data-action="retry-msg" data-mid="' + esc(m.id) + '" aria-label="메시지 다시 보내기">재전송</button>';
+      } else {
+        meTail = '<div class="meta"><span class="mtime">' + fmtTime(m.ts) + '</span>' +
+          (m.pending
+            ? '<span class="msending">전송 중…</span>'
+            : '<span class="mread' + (m.read ? '' : ' unread') + '">' + (m.read ? '읽음' : '<svg class="mread-star" viewBox="0 0 24 24" role="img" aria-label="안 읽음"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-.9z" fill="#F5C518" stroke="#C89B00" stroke-width="1.3" stroke-linejoin="round"/></svg>') + '</span>') +
+          '</div>';
+      }
+      return '<div class="msg me' + (m.failed ? ' failed' : '') + '" data-mid="' + esc(m.id) + '">' +
         '<div class="msg-col"><div class="bubble-row">' +
-          '<div class="meta"><span class="mtime">' + fmtTime(m.ts) + '</span>' +
-            '<span class="mread' + (m.read ? '' : ' unread') + '">' + (m.read ? '읽음' : '<svg class="mread-star" viewBox="0 0 24 24" role="img" aria-label="안 읽음"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-.9z" fill="#F5C518" stroke="#C89B00" stroke-width="1.3" stroke-linejoin="round"/></svg>') + '</span></div>' +
+          meTail +
           '<div class="' + cls + '">' + bubbleInner(m, q) + '</div>' +
         '</div></div>' +
       '</div>';
@@ -1976,6 +2243,12 @@ body.pin-locked .toast { z-index: 95; }
       html = '<div class="empty-chat"><div class="empty-ic"><svg class="ic"><use href="#i-chat"/></svg></div><p>첫 메시지를 보내 대화를 시작해 보세요</p></div>';
     }
     box.innerHTML = html;
+    // Storage 사진([CHERRY_IMG])은 서명 URL로 비동기 표시한다 (경량 페이로드 유지)
+    $$('img[data-img-path]', box).forEach(function (img) {
+      var ip = img.getAttribute('data-img-path');
+      if (!ip) return;
+      CLOUD.cachedFileUrl(ip).then(function (url) { img.src = url; }, function () {});
+    });
 
     var countEl = $('#chatSearchCount');
     if (countEl) countEl.textContent = q ? (matches ? matches + '개' : '없음') : '';
@@ -2061,6 +2334,7 @@ body.pin-locked .toast { z-index: 95; }
       CLOUD.markRoomSeen(r.serverId);
       CLOUD.startOpenPolling(r.serverId);
       CLOUD.refreshOpenRoom(true);
+      if (CALL && CALL.subscribe) CALL.subscribe(r.serverId);
     } else {
       CLOUD.stopOpenPolling();
     }
@@ -2097,41 +2371,113 @@ body.pin-locked .toast { z-index: 95; }
     sendCloudCurrent(r, input, text, hasPhoto);
   }
 
-  /* 실시간(서버) 방으로 보내기 — 낙관적 표시 후 서버 확인으로 교체 */
+  /* ============================================================
+     실시간 전송 — Optimistic UI (누르는 즉시 0ms 말풍선) + WebSocket 즉시 푸시
+     · 서버 응답(return=representation)의 server id 로 임시 말풍선만 교체한다.
+     · 전체 메시지(200건) 재조회 없음. 실패한 말풍선에만 빨간 '재전송' 버튼.
+     ============================================================ */
   function sendCloudCurrent(r, input, text, hasPhoto) {
     var now = Date.now();
-    var chain = Promise.resolve();
-    CLOUD.setPending(true);
     if (hasPhoto) {
       var photo = ui.pendingPhoto;
       ui.pendingPhoto = null;
       renderPhotoPreview();
-      r.messages.push({ id: 'tmp-' + uid(), from: 'me', kind: 'image', img: photo, text: '', ts: now, read: true });
-      chain = chain.then(function () { return CLOUD.sendMessage(r.serverId, 'image', photo); });
+      sendPhotoOptimistic(r, photo, now);
     }
     if (text) {
-      var txt = text;
       input.value = '';
       autoGrow();
       updateSendState();
-      r.messages.push({ id: 'tmp-' + uid(), from: 'me', text: txt, ts: now + (hasPhoto ? 1 : 0), read: true });
-      chain = chain.then(function () { return CLOUD.sendMessage(r.serverId, 'text', txt); });
+      sendTextOptimistic(r, text, now + (hasPhoto ? 1 : 0));
     }
     ui.stickerOpen = false;
     renderStickerTray();
-    renderMessages({ bottom: true });
     renderChats();
     updateBadges();
-    chain.then(function () {
+  }
+
+  function replaceOptimistic(r, tmp, row) {
+    var mapped = null;
+    try { mapped = CLOUD.mapRow(row); } catch (e) {}
+    var idx = r.messages.indexOf(tmp);
+    if (idx === -1) return;
+    if (!mapped) { tmp.pending = false; tmp.failed = false; if (ui.openRoom === r.id) renderMessages(); return; }
+    if (tmp.kind === 'image' && tmp.img) mapped.img = tmp.img; // 내 화면은 dataURL 미리보기 유지
+    mapped.read = true;
+    for (var i = r.messages.length - 1; i >= 0; i--) {
+      if (r.messages[i] !== tmp && r.messages[i].id === mapped.id) {
+        r.messages.splice(idx, 1); // 같은 server id 가 이미 있으면 중복으로 남기지 않는다
+        if (ui.openRoom === r.id) renderMessages();
+        renderChats();
+        return;
+      }
+    }
+    r.messages[idx] = mapped;
+    if (ui.openRoom === r.id) renderMessages();
+    renderChats();
+  }
+
+  function sendTextOptimistic(r, text, ts) {
+    var tmp = { id: 'tmp-' + uid(), from: 'me', text: text, ts: ts || Date.now(), read: true, pending: true };
+    r.messages.push(tmp);
+    if (ui.openRoom === r.id) renderMessages({ bottom: true });
+    renderChats();
+    CLOUD.setPending(true);
+    CLOUD.sendMessage(r.serverId, 'text', text).then(function (row) {
       CLOUD.setPending(false);
-      CLOUD.refreshOpenRoom(true);
+      replaceOptimistic(r, tmp, row);
     }, function (err) {
       CLOUD.setPending(false);
-      r.messages = r.messages.filter(function (m) { return String(m.id).indexOf('tmp-') !== 0; });
-      if (ui.openRoom === r.id) renderMessages({ bottom: true });
+      tmp.pending = false; tmp.failed = true;
+      if (ui.openRoom === r.id) renderMessages();
+      renderChats();
       toast(CLOUD.friendlyError(err));
-      CLOUD.refreshOpenRoom(true);
     });
+    return tmp;
+  }
+
+  function dataUrlToBlob(dataUrl) {
+    var parts = String(dataUrl || '').split(',');
+    var mime = (parts[0].match(/:(.*?);/) || [])[1] || 'image/jpeg';
+    var bin = atob(parts[1] || '');
+    var len = bin.length, arr = new Uint8Array(len);
+    for (var i = 0; i < len; i++) arr[i] = bin.charCodeAt(i);
+    return new Blob([arr], { type: mime });
+  }
+
+  /* 사진: 경량 JPEG(dataURL) → chat-files Storage 업로드 → [CHERRY_IMG] 메타만 messages 에 저장 */
+  function sendPhotoOptimistic(r, dataUrl, ts) {
+    var tmp = { id: 'tmp-' + uid(), from: 'me', kind: 'image', img: dataUrl, text: '', ts: ts || Date.now(), read: true, pending: true };
+    r.messages.push(tmp);
+    if (ui.openRoom === r.id) renderMessages({ bottom: true });
+    renderChats();
+    CLOUD.setPending(true);
+    var blob;
+    try { blob = dataUrlToBlob(dataUrl); } catch (e) { blob = null; }
+    if (!blob || !blob.size) {
+      CLOUD.setPending(false);
+      tmp.pending = false; tmp.failed = true;
+      if (ui.openRoom === r.id) renderMessages();
+      toast('사진을 준비하지 못했어요');
+      return tmp;
+    }
+    var path = r.serverId + '/' + Date.now() + '_photo.jpg';
+    var meta = { name: 'photo.jpg', size: blob.size, mime: blob.type || 'image/jpeg', path: path };
+    CLOUD.uploadFile(r.serverId, blob, path).then(function () {
+      tmp.file = meta;
+      tmp._uploaded = true;
+      return CLOUD.sendMessage(r.serverId, 'image', CHERRY_IMG_PREFIX + JSON.stringify(meta));
+    }).then(function (row) {
+      CLOUD.setPending(false);
+      replaceOptimistic(r, tmp, row);
+    }, function (err) {
+      CLOUD.setPending(false);
+      tmp.pending = false; tmp.failed = true;
+      if (ui.openRoom === r.id) renderMessages();
+      renderChats();
+      toast(CLOUD.friendlyError(err));
+    });
+    return tmp;
   }
 
   function sendSticker(sid) {
@@ -2140,18 +2486,70 @@ body.pin-locked .toast { z-index: 95; }
     ui.stickerOpen = false;
     renderStickerTray();
     CLOUD.setPending(true);
-    var tmp = { id: 'tmp-' + uid(), from: 'me', kind: 'sticker', sticker: sid, text: '', ts: Date.now(), read: true };
+    var tmp = { id: 'tmp-' + uid(), from: 'me', kind: 'sticker', sticker: sid, text: '', ts: Date.now(), read: true, pending: true };
     r.messages.push(tmp);
     renderMessages({ bottom: true });
     renderChats();
     updateBadges();
-    CLOUD.sendMessage(r.serverId, 'sticker', sid).then(function () {
+    CLOUD.sendMessage(r.serverId, 'sticker', sid).then(function (row) {
       CLOUD.setPending(false);
-      CLOUD.refreshOpenRoom(true);
+      replaceOptimistic(r, tmp, row);
     }, function (err) {
       CLOUD.setPending(false);
-      r.messages = r.messages.filter(function (m) { return m.id !== tmp.id; });
-      if (ui.openRoom === r.id) renderMessages({ bottom: true });
+      tmp.pending = false; tmp.failed = true;
+      if (ui.openRoom === r.id) renderMessages();
+      renderChats();
+      toast(CLOUD.friendlyError(err));
+    });
+  }
+
+  /* 실패한 말풍선 재전송 (텍스트 · 스티커 · 파일 · 사진) */
+  function resendMessage(r, msg) {
+    if (!msg || !msg.failed) return;
+    msg.failed = false;
+    msg.pending = true;
+    if (msg.kind === 'file') msg.uploading = true;
+    if (ui.openRoom === r.id) renderMessages();
+    CLOUD.setPending(true);
+    var work;
+    if (msg.kind === 'sticker') {
+      work = CLOUD.sendMessage(r.serverId, 'sticker', msg.sticker);
+    } else if (msg.kind === 'file') {
+      work = (msg._uploaded ? Promise.resolve() : CLOUD.uploadFile(r.serverId, msg._file, msg.file.path))
+        .then(function () {
+          msg._uploaded = true;
+          msg.uploading = false;
+          return CLOUD.sendMessage(r.serverId, 'text', CHERRY_FILE_PREFIX + JSON.stringify({
+            name: msg.file.name, size: msg.file.size, mime: msg.file.mime, path: msg.file.path
+          }));
+        });
+    } else if (msg.kind === 'image') {
+      if (msg.file && msg.file.path && msg._uploaded) {
+        work = CLOUD.sendMessage(r.serverId, 'image', CHERRY_IMG_PREFIX + JSON.stringify({
+          name: msg.file.name, size: msg.file.size, mime: msg.file.mime, path: msg.file.path
+        }));
+      } else {
+        var blob = dataUrlToBlob(msg.img || '');
+        var ipath = r.serverId + '/' + Date.now() + '_photo.jpg';
+        var imeta = { name: 'photo.jpg', size: blob.size, mime: blob.type || 'image/jpeg', path: ipath };
+        work = CLOUD.uploadFile(r.serverId, blob, ipath).then(function () {
+          msg.file = imeta;
+          msg._uploaded = true;
+          return CLOUD.sendMessage(r.serverId, 'image', CHERRY_IMG_PREFIX + JSON.stringify(imeta));
+        });
+      }
+    } else {
+      work = CLOUD.sendMessage(r.serverId, 'text', msg.text || '');
+    }
+    work.then(function (row) {
+      CLOUD.setPending(false);
+      msg.uploading = false;
+      replaceOptimistic(r, msg, row);
+    }, function (err) {
+      CLOUD.setPending(false);
+      msg.uploading = false; msg.pending = false; msg.failed = true;
+      if (ui.openRoom === r.id) renderMessages();
+      renderChats();
       toast(CLOUD.friendlyError(err));
     });
   }
@@ -2196,6 +2594,98 @@ body.pin-locked .toast { z-index: 95; }
     }, function () {
       toast('사진을 불러오지 못했어요');
     });
+  }
+
+  /* ---------- 일반 파일 전송 (Supabase Storage chat-files · 최대 25MB) ---------- */
+  var FILE_MAX_BYTES = 25 * 1024 * 1024;
+  function fmtBytes(n) {
+    n = Number(n) || 0;
+    if (n < 1024) return n + ' B';
+    if (n < 1024 * 1024) return (n / 1024).toFixed(n < 10240 ? 1 : 0) + ' KB';
+    return (n / 1024 / 1024).toFixed(n < 10 * 1024 * 1024 ? 1 : 0) + ' MB';
+  }
+  function fileExtOf(name) {
+    var t = String(name || ''), i = t.lastIndexOf('.');
+    if (i <= 0 || i === t.length - 1) return 'FILE';
+    return t.slice(i + 1).toUpperCase().slice(0, 4);
+  }
+  function fileCardHtml(m) {
+    var f = m.file || {};
+    var nm = f.name || '첨부파일';
+    var up = !!m.uploading;
+    return '<div class="file-card' + (up ? ' uploading' : '') + '" data-file-path="' + esc(f.path || '') + '" data-file-name="' + esc(nm) + '">' +
+      '<span class="file-ico"><svg class="ic"><use href="#i-file"/></svg><span class="file-ext">' + esc(fileExtOf(nm)) + '</span></span>' +
+      '<span class="file-main"><span class="file-name">' + esc(nm) + '</span><span class="file-sub">' + esc(up ? '업로드 중…' : fmtBytes(f.size || 0)) + '</span></span>' +
+      (up ? '' : '<button class="file-open" type="button" data-file-open="1" aria-label="파일 열기"><svg class="ic"><use href="#i-download"/></svg></button>') +
+    '</div>';
+  }
+  function safeUploadName(name) {
+    var t = String(name || 'file');
+    var i = t.lastIndexOf('.');
+    var base = i > 0 ? t.slice(0, i) : t;
+    var ext = i > 0 ? t.slice(i + 1) : '';
+    base = base.replace(/[^A-Za-z0-9_-]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 40) || 'file';
+    ext = ext.replace(/[^A-Za-z0-9]+/g, '').slice(0, 8).toLowerCase();
+    return ext ? (base + '.' + ext) : base;
+  }
+  function onDocFilePick(e) {
+    var f = e.target.files && e.target.files[0];
+    e.target.value = '';
+    if (!f) return;
+    var r = state.rooms[ui.openRoom];
+    if (!r || !r.cloud) { toast('실시간 대화에서만 파일을 보낼 수 있어요'); return; }
+    if (f.size > FILE_MAX_BYTES) { toast('파일은 최대 25MB까지 보낼 수 있어요 (' + fmtBytes(f.size) + ')'); return; }
+    if (!f.size) { toast('빈 파일은 보낼 수 없어요'); return; }
+    sendCloudFile(r, f);
+  }
+  function sendCloudFile(r, file) {
+    var now = Date.now();
+    var path = r.serverId + '/' + now + '_' + safeUploadName(file.name);
+    var meta = { name: file.name || '첨부파일', size: file.size || 0, mime: file.type || '', path: path };
+    var tmp = {
+      id: 'tmp-' + uid(), from: 'me', kind: 'file', uploading: true, pending: true, text: '', ts: now, read: true,
+      file: meta, _file: file
+    };
+    ui.stickerOpen = false;
+    renderStickerTray();
+    r.messages.push(tmp);
+    renderMessages({ bottom: true });
+    renderChats();
+    CLOUD.setPending(true);
+    toast('파일을 올리는 중…');
+    CLOUD.uploadFile(r.serverId, file, path).then(function () {
+      tmp._uploaded = true;
+      tmp.uploading = false;
+      return CLOUD.sendMessage(r.serverId, 'text', CHERRY_FILE_PREFIX + JSON.stringify(meta));
+    }).then(function (row) {
+      CLOUD.setPending(false);
+      replaceOptimistic(r, tmp, row);
+      toast('파일을 보냈어요');
+    }, function (err) {
+      CLOUD.setPending(false);
+      tmp.uploading = false; tmp.pending = false; tmp.failed = true;
+      if (ui.openRoom === r.id) renderMessages();
+      renderChats();
+      toast(CLOUD.friendlyError(err));
+    });
+  }
+  function openFileMessage(path, name) {
+    if (!path) return;
+    toast('파일을 여는 중…');
+    CLOUD.cachedFileUrl(path).then(function (url) {
+      var b = null;
+      try { b = window.CherryNative || null; } catch (e) {}
+      if (b && typeof b.openFile === 'function') {
+        var ok = false;
+        try { ok = !!b.openFile(url); } catch (e) {}
+        if (ok) return;
+      }
+      try {
+        var a = document.createElement('a');
+        a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      } catch (e2) { toast('파일을 열지 못했어요'); }
+    }, function (err) { toast(CLOUD.friendlyError(err)); });
   }
 
   /* ============================================================
@@ -2492,9 +2982,14 @@ body.pin-locked .toast { z-index: 95; }
     sessionKey: 'cherry.cloud.session',
     pendingKey: 'cherry.cloud.pending',
     seenKey: 'cherry.cloud.seen',
-    openPollMs: 3000,
-    roomsPollMs: 6000
+    openPollMs: 1200,
+    roomsPollMs: 3000
   };
+
+  /** 일반 파일 메시지 본문 접두사 — 기존 messages.body(text) 만으로 호환된다. */
+  var CHERRY_FILE_PREFIX = '[CHERRY_FILE]';
+  /** 사진 메시지(Storage 경량 업로드) 본문 접두사 — kind='image', body=접두사+JSON(경로·용량) */
+  var CHERRY_IMG_PREFIX = '[CHERRY_IMG]';
 
   var SHA256_K = [
     0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
@@ -2676,6 +3171,8 @@ body.pin-locked .toast { z-index: 95; }
         return '서버 권한 설정에 문제가 있어요. Supabase에서 schema.sql을 다시 실행해 주세요';
       }
       if (status === 429) return '요청이 너무 많아요. 잠시 후 다시 시도해 주세요';
+      if (low.indexOf('payload too large') !== -1 || low.indexOf('exceeded the maximum allowed size') !== -1) return '파일은 최대 25MB까지 보낼 수 있어요';
+      if (low.indexOf('bucket not found') !== -1) return '파일 저장소(chat-files)가 아직 준비되지 않았어요';
       return '요청을 처리하지 못했어요' + (raw ? ' (' + raw.slice(0, 80) + ')' : '');
     }
 
@@ -2837,6 +3334,8 @@ body.pin-locked .toast { z-index: 95; }
         renderFriends();
         renderChats();
         updateBadges();
+        ONBOARD.maybeShow();
+        autoContactsSync(false);
       }, function (err) {
         m.err = friendlyError(err);
         renderCloudCard();
@@ -2918,6 +3417,10 @@ body.pin-locked .toast { z-index: 95; }
         }
       });
       m.mode = 'login';
+      if (ONBOARD && ONBOARD.isActive && ONBOARD.isActive()) ONBOARD.hide(false);
+      if (CALL && CALL.isActive && CALL.isActive()) CALL.end('local');
+      if (CALL && CALL.disconnectAll) CALL.disconnectAll();
+      if (typeof RT !== 'undefined' && RT && RT.closeAll) RT.closeAll();
       renderAll();
       renderCloudCard();
       updateAuthVisibility();
@@ -3009,13 +3512,27 @@ body.pin-locked .toast { z-index: 95; }
         .then(function (res) { return typeof res === 'string' ? res : (res && res[0]) || res; });
     }
 
+    /** 새 메시지를 같은 Realtime WebSocket으로 즉시 푸시 (같은 방 구독자에게 0.1~0.3초 내 도달). */
+    function broadcastNewMessage(row) {
+      if (!row || !row.id || !row.room_id) return;
+      try {
+        RT.broadcast(msgTopic(row.room_id), 'new_message', {
+          type: 'new_message', room_id: row.room_id, message: row, sender_name: myDisplayName()
+        });
+      } catch (e) {}
+    }
+
     function sendMessage(roomId, kind, body) {
       return rest('POST', '/rest/v1/messages', {
         room_id: roomId,
         sender_id: userId(),
         kind: kind || 'text',
         body: body == null ? '' : String(body)
-      }, 'return=representation');
+      }, 'return=representation').then(function (rows) {
+        var row = (rows && rows[0]) ? rows[0] : ((rows && rows.id) ? rows : null);
+        if (row) broadcastNewMessage(row);
+        return row;
+      });
     }
 
     function fetchMessages(roomId) {
@@ -3023,12 +3540,58 @@ body.pin-locked .toast { z-index: 95; }
         .then(function (rows) { return (rows || []).slice().reverse(); });
     }
 
+    /** 증분 조회 — 마지막으로 받은 메시지 시각 이후만 가져와 200건 풀 다운로드를 없앤다. */
+    function fetchMessagesSince(roomId, sinceIso) {
+      return rest('GET', '/rest/v1/messages?room_id=eq.' + roomId + '&created_at=gte.' + encodeURIComponent(sinceIso) +
+        '&order=created_at.asc&limit=200&select=id,room_id,sender_id,kind,body,created_at')
+        .then(function (rows) { return rows || []; });
+    }
+
+    function mapRow(row) {
+      if (!row || !row.id) return null;
+      return mapServerMessage(row, m.profCache, userId());
+    }
+
     function mapServerMessage(mm, profMap, me) {
       var mine = mm.sender_id === me;
       var prof = profMap[mm.sender_id];
-      var out = { id: mm.id, from: mine ? 'me' : 'them', ts: Date.parse(mm.created_at) || Date.now(), read: true };
+      var out = { id: mm.id, from: mine ? 'me' : 'them', ts: Date.parse(mm.created_at) || Date.now(), read: true, _at: mm.created_at || '' };
       if (!mine) out.who = prof ? (prof.display_name || '친구') : '친구';
-      if (mm.kind === 'image') { out.kind = 'image'; out.img = mm.body || ''; out.text = ''; }
+      var rawBody = mm.body || '';
+      if (rawBody.indexOf(CHERRY_IMG_PREFIX) === 0) {
+        try {
+          var imeta = JSON.parse(rawBody.slice(CHERRY_IMG_PREFIX.length));
+          if (imeta && imeta.path) {
+            out.kind = 'image';
+            out.img = '';
+            out.file = {
+              name: String(imeta.name || 'photo.jpg'),
+              size: Number(imeta.size) || 0,
+              mime: String(imeta.mime || 'image/jpeg'),
+              path: String(imeta.path)
+            };
+            out.text = '';
+            return out;
+          }
+        } catch (e) {}
+      }
+      if (rawBody.indexOf(CHERRY_FILE_PREFIX) === 0) {
+        try {
+          var fmeta = JSON.parse(rawBody.slice(CHERRY_FILE_PREFIX.length));
+          if (fmeta && fmeta.path) {
+            out.kind = 'file';
+            out.file = {
+              name: String(fmeta.name || '첨부파일'),
+              size: Number(fmeta.size) || 0,
+              mime: String(fmeta.mime || ''),
+              path: String(fmeta.path)
+            };
+            out.text = '';
+            return out;
+          }
+        } catch (e) {}
+      }
+      if (mm.kind === 'image') { out.kind = 'image'; out.img = rawBody; out.text = ''; }
       else if (mm.kind === 'sticker') { out.kind = 'sticker'; out.sticker = mm.body || 'heart'; out.text = ''; }
       else { out.text = mm.body || ''; }
       return out;
@@ -3168,6 +3731,10 @@ body.pin-locked .toast { z-index: 95; }
       });
       lsSet(cf.seenKey, m.seen);
       if (freshIncoming && notifiedCount === 0) playIncomingSound();
+      if (CALL && CALL.syncRooms) {
+        CALL.syncRooms(models.filter(function (rm) { return !rm.isGroup; }).map(function (rm) { return rm.id; }));
+      }
+      syncMsgTopics(models);
       renderChats();
       updateBadges();
     }
@@ -3219,19 +3786,43 @@ body.pin-locked .toast { z-index: 95; }
       m.busyOpen = true;
       var serverId = room.serverId;
       var me = userId();
-      return fetchMessages(serverId)
+      var lastAt = '';
+      for (var li = room.messages.length - 1; li >= 0; li--) {
+        var lm = room.messages[li];
+        if (lm && lm._at && !lm.pending && !lm.failed) { lastAt = lm._at; break; }
+      }
+      var full = !room.messages.length || !lastAt;
+      var req = full ? fetchMessages(serverId) : fetchMessagesSince(serverId, lastAt);
+      return req
         .then(function (rows) {
           var cur = state.rooms['cl:' + serverId];
           if (!cur) return;
           var mapped = (rows || []).map(function (mm) { return mapServerMessage(mm, m.profCache, me); });
-          if (sigOf(cur.messages) !== sigOf(mapped)) {
-            var freshOpen = noteIncoming(cur.messages, mapped);
-            if (freshOpen.length) {
-              if (!notifyIncomingForRoom(cur, freshOpen)) playIncomingSound();
+          if (full) {
+            if (sigOf(cur.messages) !== sigOf(mapped)) {
+              var freshOpen = noteIncoming(cur.messages, mapped);
+              if (freshOpen.length) {
+                if (!notifyIncomingForRoom(cur, freshOpen)) playIncomingSound();
+              }
+              cur.messages = mapped;
+              if (ui.openRoom === 'cl:' + serverId) renderMessages({ bottom: !!bottom });
+              renderChats();
             }
-            cur.messages = mapped;
-            if (ui.openRoom === 'cl:' + serverId) renderMessages({ bottom: !!bottom });
-            renderChats();
+          } else {
+            var added = [];
+            mapped.forEach(function (nm) {
+              for (var i = 0; i < cur.messages.length; i++) if (cur.messages[i].id === nm.id) return; // 이미 있음(중복 방지)
+              cur.messages.push(nm);
+              added.push(nm);
+            });
+            if (added.length) {
+              var fresh = noteIncoming([], added);
+              if (fresh.length) {
+                if (!notifyIncomingForRoom(cur, fresh)) playIncomingSound();
+              }
+              if (ui.openRoom === 'cl:' + serverId) renderMessages({ bottom: !!bottom });
+              renderChats();
+            }
           }
           if (ui.openRoom === 'cl:' + serverId) {
             cur.unread = 0;
@@ -3307,6 +3898,81 @@ body.pin-locked .toast { z-index: 95; }
 
     function setPending(v) { m.pending = !!v; }
 
+    /* ---------- Storage: chat-files 버킷 (파일 최대 25MB · 로그인 사용자만) ---------- */
+    function uploadFile(roomId, file, path) {
+      return ensureSession().then(function (sess) {
+        if (!sess) {
+          var ne = new Error('로그인이 필요해요');
+          ne.code = 'NOT_SIGNED_IN';
+          throw ne;
+        }
+        var headers = {
+          'apikey': cf.key,
+          'Authorization': 'Bearer ' + sess.access_token,
+          'Content-Type': (file && file.type) ? file.type : 'application/octet-stream',
+          'cache-control': '3600',
+          'x-upsert': 'false'
+        };
+        return fetch(cf.url + '/storage/v1/object/chat-files/' + path, {
+          method: 'POST',
+          headers: headers,
+          body: file
+        }).then(function (res) {
+          return res.text().then(function (txt) {
+            var data = null;
+            if (txt) { try { data = JSON.parse(txt); } catch (e) { data = txt; } }
+            if (!res.ok) throw readError(res, data, txt);
+            return { path: path };
+          });
+        });
+      });
+    }
+
+    function fileSignedUrl(path) {
+      return ensureSession().then(function (sess) {
+        if (!sess) {
+          var ne = new Error('로그인이 필요해요');
+          ne.code = 'NOT_SIGNED_IN';
+          throw ne;
+        }
+        return fetch(cf.url + '/storage/v1/object/sign/chat-files/' + path, {
+          method: 'POST',
+          headers: {
+            'apikey': cf.key,
+            'Authorization': 'Bearer ' + sess.access_token,
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify({ expiresIn: 3600 })
+        }).then(function (res) {
+          return res.text().then(function (txt) {
+            var data = null;
+            if (txt) { try { data = JSON.parse(txt); } catch (e) { data = txt; } }
+            if (!res.ok) throw readError(res, data, txt);
+            var su = data && (data.signedURL || data.signedUrl || data.signed_url);
+            if (!su) throw new Error('파일 주소를 받지 못했어요');
+            if (/^https?:\/\//i.test(su)) return su;
+            if (su.indexOf('/storage/v1/') === 0) return cf.url + su;
+            if (su.charAt(0) !== '/') su = '/' + su;
+            return cf.url + '/storage/v1' + su;
+          });
+        });
+      });
+    }
+
+    function token() { return m.session ? m.session.access_token : null; }
+
+    /* 서명 URL 캐시 (같은 파일을 반복 서명하지 않는다 · 만료 1시간) */
+    var signCache = {};
+    function cachedFileUrl(path) {
+      var c = signCache[path];
+      if (c && c.exp > Date.now() + 60000) return Promise.resolve(c.url);
+      return fileSignedUrl(path).then(function (url) {
+        signCache[path] = { url: url, exp: Date.now() + 3600000 };
+        return url;
+      });
+    }
+
     function init() {
       var saved = lsGet(cf.sessionKey);
       if (saved && saved.access_token && saved.user && saved.user.id) m.session = saved;
@@ -3353,7 +4019,12 @@ body.pin-locked .toast { z-index: 95; }
       stopOpenPolling: stopOpenPolling,
       markRoomSeen: markRoomSeen,
       setPending: setPending,
-      setAppVisible: setAppVisible
+      setAppVisible: setAppVisible,
+      uploadFile: uploadFile,
+      fileSignedUrl: fileSignedUrl,
+      cachedFileUrl: cachedFileUrl,
+      mapRow: mapRow,
+      token: token
     };
   })();
 
@@ -3650,20 +4321,28 @@ body.pin-locked .toast { z-index: 95; }
     if (typeof hashes === 'string') { try { hashes = JSON.parse(hashes); } catch (e) { hashes = []; } }
     if (!Array.isArray(hashes)) hashes = [];
     if (!CLOUD.signedIn()) { toast('로그인 후 연락처 매칭을 사용할 수 있어요'); return; }
-    if (!hashes.length) { toast('연락처에 비교할 전화번호가 없어요'); return; }
+    if (!hashes.length) {
+      toast('연락처에 비교할 전화번호가 없어요');
+      if (ONBOARD.isActive()) ONBOARD.onContactsResult(true);
+      return;
+    }
     toast('연락처 ' + hashes.length + '개 번호를 해시로 비교하는 중…');
     CLOUD.syncContacts(hashes).then(function (res) {
       renderFriends();
       renderMore();
+      renderSyncUI();
+      if (ONBOARD.isActive()) ONBOARD.onContactsResult(true);
       if (!res.matched) toast('연락처에서 Cherry 가입자를 찾지 못했어요');
       else if (res.auto) toast('연락처에서 Cherry 가입자 ' + res.matched + '명을 찾아 친구로 추가했어요');
       else toast('연락처에서 Cherry 가입자 ' + res.matched + '명을 찾았어요');
     }, function (err) {
+      if (ONBOARD.isActive()) ONBOARD.onContactsResult(false);
       toast(CLOUD.friendlyError(err));
     });
   };
   window.__onCherryContactsError = function (code) {
     CLOUD.data.contactsBusy = false;
+    if (ONBOARD.isActive()) ONBOARD.onContactsResult(false);
     if (code === 'permission_denied') toast('연락처 권한이 필요해요. 설정에서 권한을 허용해 주세요');
     else if (code === 'contacts_failed') toast('연락처를 불러오지 못했어요');
     else toast('연락처를 불러올 수 없어요');
@@ -3673,6 +4352,7 @@ body.pin-locked .toast { z-index: 95; }
   };
   window.__onCherryNotificationPermission = function (granted) {
     renderMore();
+    if (ONBOARD.isActive()) ONBOARD.onNotifResult(!!granted);
     if (granted) toast('알림 권한이 허용됐어요');
     else toast('알림 권한이 필요해요 · 설정에서 알림을 허용해 주세요');
   };
@@ -4061,6 +4741,837 @@ body.pin-locked .toast { z-index: 95; }
     }, 60);
   }
 
+
+  /* ============================================================
+     권한 온보딩 — 로그인 직후 최초 1회, 알림 → 연락처 순서로 안내
+     ============================================================ */
+  var ONBOARD = (function () {
+    var active = false, busy = false, manage = false;
+    var notifOk = false, contactsOk = false;
+
+    function nb() {
+      try { return window.CherryNative || null; } catch (e) { return null; }
+    }
+    function readState() {
+      var b = nb();
+      try { notifOk = !!(b && typeof b.hasNotificationPermission === 'function' && b.hasNotificationPermission()); } catch (e) { notifOk = false; }
+      try { contactsOk = !!(b && typeof b.hasContactsPermission === 'function' && b.hasContactsPermission()); } catch (e) { contactsOk = false; }
+    }
+    function setPill(id, ok, unknown) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      el.classList.remove('on', 'off', 'na');
+      if (unknown) { el.classList.add('na'); el.textContent = '앱 전용'; return; }
+      el.classList.add(ok ? 'on' : 'off');
+      el.textContent = ok ? '허용됨' : '권한 필요';
+    }
+    function setBtn(id, ok) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      el.classList.toggle('done', ok);
+      el.disabled = !!ok || busy;
+      el.textContent = ok ? '완료' : (busy ? '확인 중…' : '허용');
+    }
+    function render() {
+      var el = document.getElementById('onboard');
+      if (!el) return;
+      var hasBridge = !!nb();
+      setPill('obNotifPill', notifOk, !hasBridge);
+      setPill('obContactsPill', contactsOk, !hasBridge);
+      setBtn('obNotifBtn', notifOk);
+      setBtn('obContactsBtn', contactsOk);
+      var all = document.getElementById('obAllBtn');
+      if (all) {
+        all.disabled = busy || (notifOk && contactsOk);
+        all.textContent = (notifOk && contactsOk) ? '모두 허용됨' : (busy ? '확인 중…' : '한 번에 허용');
+        all.hidden = notifOk && contactsOk;
+      }
+      var lt = document.getElementById('obLaterBtn');
+      if (lt) lt.textContent = manage ? '닫기' : '나중에 하기';
+      var note = document.getElementById('obNote');
+      if (note) note.textContent = manage
+        ? '이 화면은 더보기 › 권한 관리에서 언제든 다시 열 수 있어요'
+        : '더보기 › 권한 관리에서 언제든 다시 허용할 수 있어요';
+    }
+    function show(opts) {
+      opts = opts || {};
+      var el = document.getElementById('onboard');
+      if (!el) return;
+      manage = !!opts.manage;
+      readState();
+      active = true;
+      busy = false;
+      el.hidden = false;
+      el.classList.add('open');
+      document.body.classList.add('onboarding');
+      render();
+    }
+    function hide(markDone) {
+      var el = document.getElementById('onboard');
+      active = false;
+      busy = false;
+      if (el) { el.classList.remove('open'); el.hidden = true; }
+      document.body.classList.remove('onboarding');
+      if (markDone === true) save('onboardDone', true);
+    }
+    function maybeShow() {
+      if (!CLOUD.signedIn() || active) return;
+      if (load('onboardDone', false) === true) return;
+      show({ manage: false });
+    }
+    function requestNotif() {
+      var b = nb();
+      if (!b || typeof b.requestNotificationPermission !== 'function') {
+        toast('Android Cherry 앱에서 알림 권한을 허용할 수 있어요');
+        return;
+      }
+      busy = true;
+      render();
+      try { b.requestNotificationPermission(); } catch (e) { busy = false; render(); }
+    }
+    function requestContacts() {
+      var b = nb();
+      if (!b || typeof b.requestContactsSync !== 'function') {
+        toast('Android Cherry 앱에서 연락처 권한을 허용할 수 있어요');
+        return;
+      }
+      busy = true;
+      render();
+      try { b.requestContactsSync(); } catch (e) { busy = false; render(); }
+    }
+    function finish() {
+      hide(true);
+      if (!manage) toast('알림 · 연락처 권한 준비가 끝났어요');
+      renderMore();
+    }
+    function onNotifResult(granted) {
+      if (!active) return;
+      busy = false;
+      readState();
+      render();
+      if (granted && !contactsOk) {
+        // 순서대로: 알림 허용 직후 연락처 권한을 이어서 요청
+        setTimeout(function () {
+          if (active && !contactsOk && !busy) requestContacts();
+        }, 320);
+      } else if (granted && contactsOk) {
+        finish();
+      }
+    }
+    function onContactsResult(ok) {
+      if (!active) return;
+      busy = false;
+      readState();
+      if (!ok) contactsOk = false;
+      render();
+      if (ok && notifOk) finish();
+    }
+    function action(act) {
+      if (act === 'later') {
+        hide(true);
+        if (!manage) toast('권한은 더보기 › 권한 관리에서 언제든 허용할 수 있어요');
+        return;
+      }
+      if (act === 'allow-all') {
+        readState();
+        render();
+        if (notifOk && contactsOk) { finish(); return; }
+        if (!notifOk) requestNotif(); else requestContacts();
+        return;
+      }
+      if (act === 'allow-notif') { requestNotif(); return; }
+      if (act === 'allow-contacts') { requestContacts(); return; }
+    }
+    return {
+      show: show, hide: hide, maybeShow: maybeShow, action: action,
+      onNotifResult: onNotifResult, onContactsResult: onContactsResult,
+      isActive: function () { return active; }
+    };
+  })();
+
+  function permSummary() {
+    var b = null;
+    try { b = window.CherryNative || null; } catch (e) {}
+    if (!b || typeof b.hasContactsPermission !== 'function') return 'Android Cherry 앱에서 알림 · 연락처 권한을 확인하고 허용해요';
+    var n = false, c = false;
+    try { n = !!b.hasNotificationPermission(); } catch (e) {}
+    try { c = !!b.hasContactsPermission(); } catch (e) {}
+    return '알림 ' + (n ? '허용됨' : '권한 필요') + ' · 연락처 ' + (c ? '허용됨' : '권한 필요');
+  }
+
+  /* ---------- 전화번호 자동 친구 추가 (기본 ON) ----------
+     연락처 권한이 이미 허용돼 있으면 로그인 직후·앱 실행 시 해시 목록을 자동 요청한다.
+     평문 전화번호는 기기 밖으로 나가지 않으며 SHA-256 해시만 서버 매칭에 쓰인다. */
+  var autoSyncAt = 0;
+  function autoContactsSync(force) {
+    if (!state || !state.autoFriend) return false;
+    if (!CLOUD.signedIn() || !CLOUD.hasNativeBridge()) return false;
+    var granted = false;
+    try { granted = !!window.CherryNative.hasContactsPermission(); } catch (e) { return false; }
+    if (!granted) return false;
+    var now = Date.now();
+    if (!force && now - autoSyncAt < 15000) return false;
+    if (CLOUD.data.contactsBusy) return false;
+    autoSyncAt = now;
+    CLOUD.data.contactsBusy = true;
+    try {
+      window.CherryNative.requestContactsSync();
+      setTimeout(function () { if (CLOUD.data.contactsBusy) CLOUD.data.contactsBusy = false; }, 12000);
+      return true;
+    } catch (e) {
+      CLOUD.data.contactsBusy = false;
+      return false;
+    }
+  }
+
+  /* ============================================================
+     RT — Supabase Realtime WebSocket 한 연결로 두 종류 토픽을 함께 구독
+       · realtime:cherry_msg:{roomId}  새 메시지 즉시 푸시 (Broadcast · DB 스키마 변경 0)
+       · realtime:cherry_call:{roomId} 통화 시그널링 (invite/offer/answer/ice/hangup)
+     · 연결이 끊기면 2.5초 후 자동 재연결하고, 폴링은 안전망 백업으로만 돈다.
+     ============================================================ */
+  var RT = (function () {
+    var ws = null, open = false, refSeq = 1, reconnectTimer = null;
+    var queue = [];
+    var topics = {};   // full topic -> { joined: bool, handlers: { event: [fn] } }
+    var groups = { call: {}, msg: {} };
+
+    function rtUrl() {
+      return String(CLOUD_CONFIG.url).replace(/^http/i, 'ws') +
+        '/realtime/v1/websocket?apikey=' + encodeURIComponent(CLOUD_CONFIG.key) + '&vsn=1.0.0';
+    }
+    function ensureWs() {
+      if (ws && (ws.readyState === 0 || ws.readyState === 1)) return;
+      try { ws = new WebSocket(rtUrl()); } catch (e) { ws = null; return; }
+      ws.onopen = function () {
+        open = true;
+        Object.keys(topics).forEach(function (t) { topics[t].joined = false; rawSend({ topic: t, event: 'phx_join', payload: { config: { broadcast: { self: false, ack: true } } }, ref: String(refSeq++) }); });
+        var q = queue;
+        queue = [];
+        for (var i = 0; i < q.length; i++) rawSend(q[i]);
+      };
+      ws.onmessage = function (ev) {
+        var msg;
+        try { msg = JSON.parse(ev.data); } catch (e) { return; }
+        if (!msg || !msg.topic) return;
+        var t = topics[msg.topic];
+        if (msg.event === 'phx_reply') { if (t) t.joined = true; return; }
+        if (msg.event === 'broadcast' && msg.payload && t) {
+          var list = (t.handlers[msg.payload.event] || []).slice();
+          for (var k = 0; k < list.length; k++) {
+            try { list[k](msg.payload.payload || {}); } catch (e) {}
+          }
+        }
+      };
+      ws.onclose = function () {
+        open = false;
+        ws = null;
+        Object.keys(topics).forEach(function (t) { topics[t].joined = false; });
+        if (reconnectTimer) { clearTimeout(reconnectTimer); reconnectTimer = null; }
+        if (Object.keys(topics).length) {
+          reconnectTimer = setTimeout(function () { reconnectTimer = null; ensureWs(); }, 2500);
+        }
+      };
+      ws.onerror = function () { try { ws.close(); } catch (e) {} };
+    }
+    function rawSend(obj) {
+      if (!ws || ws.readyState !== 1) return false;
+      try { ws.send(JSON.stringify(obj)); return true; } catch (e) { return false; }
+    }
+    function sendOrQueue(obj) {
+      if (rawSend(obj)) return true;
+      ensureWs();
+      if (ws) { queue.push(obj); return true; }
+      return false;
+    }
+    function on(topic, ev, fn) {
+      var t = topics[topic] || (topics[topic] = { joined: false, handlers: {} });
+      var list = t.handlers[ev] || (t.handlers[ev] = []);
+      if (list.indexOf(fn) === -1) list.push(fn);
+    }
+    function subscribe(topic) {
+      var t = topics[topic] || (topics[topic] = { joined: false, handlers: {} });
+      ensureWs();
+      if (open && !t.joined) rawSend({ topic: topic, event: 'phx_join', payload: { config: { broadcast: { self: false, ack: true } } }, ref: String(refSeq++) });
+    }
+    function unsubscribe(topic) {
+      if (!topics[topic]) return;
+      delete topics[topic];
+      rawSend({ topic: topic, event: 'phx_leave', payload: {}, ref: String(refSeq++) });
+    }
+    function syncGroup(group, wantMap) {
+      var cur = groups[group] || (groups[group] = {});
+      Object.keys(cur).forEach(function (t) { if (!wantMap[t]) { delete cur[t]; unsubscribe(t); } });
+      Object.keys(wantMap).forEach(function (t) { if (!cur[t]) { cur[t] = true; subscribe(t); } });
+    }
+    function broadcast(topic, ev, payload) {
+      if (!topics[topic]) subscribe(topic);
+      return sendOrQueue({ topic: topic, event: 'broadcast', payload: { type: 'broadcast', event: ev, payload: payload }, ref: String(refSeq++) });
+    }
+    function closeAll() {
+      Object.keys(topics).forEach(function (t) { unsubscribe(t); });
+      topics = {};
+      Object.keys(groups).forEach(function (g) { groups[g] = {}; });
+      queue = [];
+      if (reconnectTimer) { clearTimeout(reconnectTimer); reconnectTimer = null; }
+      if (ws) { try { ws.close(); } catch (e) {} }
+      ws = null;
+      open = false;
+    }
+    return {
+      on: on, subscribe: subscribe, unsubscribe: unsubscribe, syncGroup: syncGroup,
+      broadcast: broadcast, closeAll: closeAll,
+      isOpen: function () { return open; },
+      topicCount: function () { return Object.keys(topics).length; }
+    };
+  })();
+  function callTopic(sid) { return 'realtime:cherry_call:' + sid; }
+  function msgTopic(sid) { return 'realtime:cherry_msg:' + sid; }
+
+  /* ---------- 실시간 새 메시지 푸시 수신 (0.1~0.3초 내 말풍선 표시) ---------- */
+  function onRealtimeMessage(payload) {
+    if (!payload || payload.type !== 'new_message' || !payload.message) return;
+    var row = payload.message;
+    var sid = String(row.room_id || payload.room_id || '');
+    if (!sid) return;
+    var room = state.rooms['cl:' + sid];
+    if (!room) {
+      // 아직 목록에 없는 방(새 1:1 대화)이면 목록을 새로 고친다.
+      CLOUD.refreshRooms(true).catch(function () {});
+      return;
+    }
+    if (row.sender_id === CLOUD.userId()) return;
+    var mapped = null;
+    try { mapped = CLOUD.mapRow(row); } catch (e) {}
+    if (!mapped) return;
+    for (var i = 0; i < room.messages.length; i++) {
+      if (room.messages[i].id === mapped.id) return; // 중복 ID 방지
+    }
+    CLOUD.data.soundSeen[mapped.id] = true;
+    room.messages.push(mapped);
+    var isOpen = ui.openRoom === room.id;
+    var fg = (CLOUD.data.appVisible !== false) && !document.hidden;
+    if (isOpen && fg) {
+      room.unread = 0;
+      CLOUD.markRoomSeen(room.serverId);
+      renderMessages({});
+      if (room.messages[room.messages.length - 1] === mapped) requestAnimationFrame(scrollBottom);
+    } else {
+      room.unread = (room.unread || 0) + 1;
+      var notified = notifyIncomingForRoom(room, [mapped]);
+      if (!notified) playIncomingSound();
+    }
+    renderChats();
+    updateBadges();
+  }
+  function syncMsgTopics(models) {
+    var want = {};
+    (models || []).forEach(function (rm) {
+      if (!rm || !rm.id) return;
+      var t = msgTopic(rm.id);
+      want[t] = true;
+      RT.on(t, 'new_message', onRealtimeMessage);
+    });
+    RT.syncGroup('msg', want);
+  }
+
+  /* ============================================================
+     1:1 음성 · 영상 통화 — WebRTC + Supabase Realtime Broadcast 시그널링
+     · 별도 유료 서버 없이 0원 시작: 공개 STUN + Broadcast 채널 cherry_call:{roomId}
+     · invite / accept / decline / busy / offer / answer / ice / hangup 만 교환한다.
+     ============================================================ */
+  var CALL = (function () {
+    var SIGNAL_EVENT = 'signal';
+    var CH_PREFIX = 'cherry_call:';
+    var ICE = { iceServers: [{ urls: ['stun:stun.l.google.com:19302', 'stun:stun1.l.google.com:19302'] }] };
+
+    var cs = {
+      phase: 'idle', callId: null, media: 'audio', serverRoomId: null, roomId: null,
+      peerId: null, peerName: '', peerLetter: '', peerGrad: '', startedAt: 0,
+      muted: false, camOff: false, speakerOn: true
+    };
+    var pc = null, localStream = null, remoteStream = null;
+    var pendingIce = [];
+    var timer = null, ringTimer = null, inviteTimer = null, connectTimer = null;
+
+    function myId() { return CLOUD.userId(); }
+    function myName() { return myDisplayName(); }
+    function nb() { try { return window.CherryNative || null; } catch (e) { return null; } }
+
+    /* ---------- 시그널링 전송은 공용 RT(Realtime WebSocket)를 사용한다 ---------- */
+    var signalHandlers = {};
+    function attach(sid) {
+      var key = String(sid);
+      if (signalHandlers[key]) return; // 토픽당 시그널 핸들러는 한 번만 등록(중복 처리 방지)
+      signalHandlers[key] = function (sig) { handleSignal(key, sig || {}); };
+      RT.on(callTopic(key), SIGNAL_EVENT, signalHandlers[key]);
+    }
+    function subscribe(sid) {
+      if (!sid) return;
+      attach(sid);
+      RT.subscribe(callTopic(sid));
+    }
+    function syncRooms(sids) {
+      var want = {};
+      (sids || []).forEach(function (sid) {
+        if (!sid) return;
+        var key = String(sid);
+        want[callTopic(key)] = true;
+        attach(key);
+      });
+      RT.syncGroup('call', want);
+    }
+    function disconnectAll() {
+      RT.syncGroup('call', {});
+    }
+    function broadcast(sid, payload) {
+      if (!sid) return;
+      attach(sid);
+      RT.broadcast(callTopic(sid), SIGNAL_EVENT, payload);
+    }
+
+    /* ---------- 시그널 처리 ---------- */
+    function handleSignal(sid, sig) {
+      if (!sig || !sig.type) return;
+      var fromId = sig.from && sig.from.id;
+      if (fromId && fromId === myId()) return;
+      if (sig.type === 'invite') {
+        if (cs.phase !== 'idle') {
+          if (fromId) broadcast(sid, { type: 'busy', callId: sig.callId, from: { id: myId(), name: myName() } });
+          return;
+        }
+        if (sig.to && sig.to !== myId()) return;
+        beginIncoming(sid, sig);
+        return;
+      }
+      if (!cs.callId || sig.callId !== cs.callId) return;
+      if (sig.type === 'accept' && cs.phase === 'outgoing') {
+        clearCallTimeout();
+        setPhase('connecting');
+        prepareMedia(cs.media).then(function () {
+          return startPc();
+        }).then(function () {
+          return makeOffer();
+        }).catch(function (err) { failCall(err); });
+      } else if (sig.type === 'decline') {
+        endCall('declined');
+      } else if (sig.type === 'busy') {
+        endCall('busy');
+      } else if (sig.type === 'hangup') {
+        endCall('remote_hangup');
+      } else if (sig.type === 'offer') {
+        if (cs.phase === 'connecting' || cs.phase === 'active') {
+          handleOffer(sig).catch(function (err) { failCall(err); });
+        }
+      } else if (sig.type === 'answer') {
+        if (pc) {
+          pc.setRemoteDescription(new RTCSessionDescription(sig.sdp)).then(function () {
+            drainIce();
+          }).catch(function (err) { failCall(err); });
+        }
+      } else if (sig.type === 'ice' && sig.candidate) {
+        if (pc && pc.remoteDescription && pc.remoteDescription.type) {
+          try { pc.addIceCandidate(new RTCIceCandidate(sig.candidate)).catch(function () {}); } catch (e) {}
+        } else {
+          pendingIce.push(sig.candidate);
+        }
+      }
+    }
+
+    function beginIncoming(sid, sig) {
+      var room = (state && state.rooms) ? state.rooms['cl:' + sid] : null;
+      cs.callId = sig.callId;
+      cs.media = sig.media === 'video' ? 'video' : 'audio';
+      cs.serverRoomId = sid;
+      cs.roomId = room ? room.id : ('cl:' + sid);
+      cs.peerId = (sig.from && sig.from.id) || (room && room.friendId) || null;
+      cs.peerName = (room && room.name) || (sig.from && sig.from.name) || '친구';
+      cs.peerLetter = (room && room.letter) || letterOf(cs.peerName);
+      cs.peerGrad = (room && room.grad) || gradOf(cs.peerId || cs.peerName);
+      cs.startedAt = 0;
+      cs.muted = false;
+      cs.camOff = false;
+      cs.speakerOn = true;
+      setPhase('incoming');
+      renderCall();
+      applyAudioRoute();
+      startRing();
+      if (inviteTimer) clearTimeout(inviteTimer);
+      inviteTimer = setTimeout(function () {
+        if (cs.phase === 'incoming') {
+          var cid = cs.callId, srv = cs.serverRoomId;
+          stopRing();
+          inviteTimer = null;
+          broadcast(srv, { type: 'decline', callId: cid, from: { id: myId(), name: myName() } });
+          reset();
+          toast('받지 않은 전화가 끊겼어요');
+        }
+      }, 45000);
+    }
+
+    /* ---------- 미디어 · PeerConnection ---------- */
+    function prepareMedia(media) {
+      if (localStream) return Promise.resolve(localStream);
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        return Promise.reject(new Error('media_unsupported'));
+      }
+      var constraints = media === 'video'
+        ? { audio: true, video: { facingMode: 'user', width: { ideal: 640 }, height: { ideal: 480 } } }
+        : { audio: true, video: false };
+      return navigator.mediaDevices.getUserMedia(constraints).then(function (stream) {
+        localStream = stream;
+        var lv = document.getElementById('callLocalVideo');
+        if (lv) {
+          try {
+            lv.srcObject = stream;
+            lv.muted = true;
+            var p = lv.play();
+            if (p && p.catch) p.catch(function () {});
+          } catch (e) {}
+        }
+        applyAudioRoute();
+        renderCall();
+        return stream;
+      }, function (err) {
+        var de = new Error('media_denied');
+        de.name = (err && err.name) || 'NotAllowedError';
+        throw de;
+      });
+    }
+    function applyAudioRoute() {
+      var b = nb();
+      if (b && typeof b.setCallAudio === 'function') {
+        try { b.setCallAudio(cs.phase !== 'idle', cs.speakerOn); } catch (e) {}
+      }
+    }
+    function startPc() {
+      if (pc) return Promise.resolve(pc);
+      if (typeof RTCPeerConnection === 'undefined') return Promise.reject(new Error('webrtc_unsupported'));
+      try { pc = new RTCPeerConnection(ICE); } catch (e) { return Promise.reject(e); }
+      (localStream ? localStream.getTracks() : []).forEach(function (t) { pc.addTrack(t, localStream); });
+      pc.onicecandidate = function (e) {
+        if (e.candidate && cs.callId) {
+          var cand = e.candidate.toJSON ? e.candidate.toJSON() : e.candidate;
+          broadcast(cs.serverRoomId, { type: 'ice', callId: cs.callId, candidate: cand, from: { id: myId() } });
+        }
+      };
+      pc.ontrack = function (e) {
+        remoteStream = (e.streams && e.streams[0]) ? e.streams[0] : new MediaStream([e.track]);
+        attachRemote(remoteStream);
+      };
+      pc.onconnectionstatechange = function () {
+        if (!pc) return;
+        var st = pc.connectionState || pc.iceConnectionState;
+        if (st === 'connected' || st === 'completed') {
+          if (cs.phase === 'connecting') activateCall();
+        } else if (st === 'failed') {
+          failCall(new Error('ice_failed'));
+        }
+      };
+      return Promise.resolve(pc);
+    }
+    function attachRemote(stream) {
+      var rv = document.getElementById('callRemoteVideo');
+      var ra = document.getElementById('callRemoteAudio');
+      if (ra) {
+        try { ra.srcObject = stream; var p = ra.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {}
+      }
+      if (rv) {
+        try { rv.srcObject = stream; var p2 = rv.play(); if (p2 && p2.catch) p2.catch(function () {}); } catch (e) {}
+      }
+      renderCall();
+    }
+    function makeOffer() {
+      return pc.createOffer().then(function (offer) {
+        return pc.setLocalDescription(offer);
+      }).then(function () {
+        broadcast(cs.serverRoomId, {
+          type: 'offer', callId: cs.callId, sdp: pc.localDescription,
+          from: { id: myId(), name: myName() }
+        });
+      });
+    }
+    function handleOffer(sig) {
+      return startPc().then(function () {
+        return pc.setRemoteDescription(new RTCSessionDescription(sig.sdp));
+      }).then(function () {
+        drainIce();
+        return pc.createAnswer();
+      }).then(function (answer) {
+        return pc.setLocalDescription(answer);
+      }).then(function () {
+        broadcast(cs.serverRoomId, {
+          type: 'answer', callId: cs.callId, sdp: pc.localDescription,
+          from: { id: myId(), name: myName() }
+        });
+      });
+    }
+    function drainIce() {
+      while (pendingIce.length && pc) {
+        var c = pendingIce.shift();
+        try { pc.addIceCandidate(new RTCIceCandidate(c)).catch(function () {}); } catch (e) {}
+      }
+    }
+
+    /* ---------- 상태 전환 ---------- */
+    function setPhase(p) { cs.phase = p; }
+    function fmtCallTime(ms) {
+      var sec = Math.max(0, Math.floor(ms / 1000));
+      var mm = Math.floor(sec / 60);
+      if (mm >= 60) return Math.floor(mm / 60) + ':' + pad2(mm % 60) + ':' + pad2(sec % 60);
+      return pad2(mm) + ':' + pad2(sec % 60);
+    }
+    function activateCall() {
+      clearCallTimeout();
+      cs.phase = 'active';
+      cs.startedAt = Date.now();
+      if (timer) { clearInterval(timer); timer = null; }
+      timer = setInterval(function () {
+        var el = document.getElementById('callState');
+        if (el && cs.phase === 'active') el.textContent = '통화 중  ' + fmtCallTime(Date.now() - cs.startedAt);
+      }, 500);
+      renderCall();
+    }
+    function clearCallTimeout() { if (connectTimer) { clearTimeout(connectTimer); connectTimer = null; } }
+    function stopRing() { if (ringTimer) { clearInterval(ringTimer); ringTimer = null; } }
+    function startRing() {
+      stopRing();
+      var tick = function () { playSound((state && state.sound) || 'velvet-pop'); };
+      tick();
+      ringTimer = setInterval(tick, 1800);
+    }
+
+    function start(roomId, media) {
+      if (!CLOUD.signedIn()) { toast('로그인 후 통화할 수 있어요'); return false; }
+      if (cs.phase !== 'idle') { toast('이미 통화 중이에요'); return false; }
+      var r = state.rooms[roomId];
+      if (!r || !r.cloud) { toast('실시간 대화에서만 통화할 수 있어요'); return false; }
+      if (r.type !== 'dm') { toast('1:1 대화에서만 통화할 수 있어요'); return false; }
+      if (typeof RTCPeerConnection === 'undefined' || !navigator.mediaDevices) {
+        toast('이 기기에서는 통화 기능을 사용할 수 없어요');
+        return false;
+      }
+      cs.callId = 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+      cs.media = media === 'video' ? 'video' : 'audio';
+      cs.serverRoomId = r.serverId;
+      cs.roomId = roomId;
+      cs.peerId = r.friendId || null;
+      cs.peerName = r.name;
+      cs.peerLetter = r.letter;
+      cs.peerGrad = r.grad;
+      cs.startedAt = 0;
+      cs.muted = false;
+      cs.camOff = false;
+      cs.speakerOn = true;
+      subscribe(r.serverId);
+      setPhase('outgoing');
+      renderCall();
+      applyAudioRoute();
+      broadcast(r.serverId, {
+        type: 'invite', callId: cs.callId, media: cs.media,
+        to: cs.peerId, from: { id: myId(), name: myName() }
+      });
+      prepareMedia(cs.media).catch(function (err) { failCall(err); });
+      clearCallTimeout();
+      connectTimer = setTimeout(function () {
+        if (cs.phase === 'outgoing') endCall('no_answer');
+      }, 40000);
+      return true;
+    }
+
+    function accept() {
+      if (cs.phase !== 'incoming') return;
+      var cid = cs.callId;
+      stopRing();
+      if (inviteTimer) { clearTimeout(inviteTimer); inviteTimer = null; }
+      setPhase('connecting');
+      renderCall();
+      prepareMedia(cs.media).then(function () {
+        applyAudioRoute();
+        broadcast(cs.serverRoomId, { type: 'accept', callId: cid, from: { id: myId(), name: myName() } });
+        clearCallTimeout();
+        connectTimer = setTimeout(function () {
+          if (cs.phase === 'connecting') failCall(new Error('connect_timeout'));
+        }, 20000);
+      }, function (err) {
+        failCall(err);
+      });
+    }
+
+    function decline() {
+      if (cs.phase !== 'incoming') return;
+      var cid = cs.callId, sid = cs.serverRoomId;
+      stopRing();
+      if (inviteTimer) { clearTimeout(inviteTimer); inviteTimer = null; }
+      broadcast(sid, { type: 'decline', callId: cid, from: { id: myId(), name: myName() } });
+      reset();
+      toast('전화를 거절했어요');
+    }
+
+    var END_MSG = {
+      local: '통화를 종료했어요', back: '통화를 종료했어요', remote_hangup: '상대방이 통화를 종료했어요',
+      declined: '상대방이 통화를 거절했어요', busy: '상대방이 다른 통화 중이에요', no_answer: '응답이 없어 통화가 종료됐어요',
+      connect_timeout: '연결하지 못했어요. 잠시 후 다시 시도해 주세요',
+      ice_failed: '통화를 연결하지 못했어요 · 네트워크(NAT) 환경을 확인해 주세요',
+      media_denied: '카메라·마이크 권한이 필요해요',
+      media_unsupported: '이 기기에서는 카메라·마이크를 열 수 없어요',
+      webrtc_unsupported: '이 기기에서는 통화를 지원하지 않아요'
+    };
+    function endCall(reason) {
+      if (cs.phase === 'idle') return;
+      var cid = cs.callId, sid = cs.serverRoomId;
+      var wasIncoming = cs.phase === 'incoming';
+      if (reason === 'local' || reason === 'back' || reason === 'no_answer' || reason === 'connect_timeout' || reason === 'ice_failed') {
+        broadcast(sid, { type: wasIncoming ? 'decline' : 'hangup', callId: cid, from: { id: myId(), name: myName() } });
+      }
+      reset();
+      if (END_MSG[reason]) toast(END_MSG[reason]);
+    }
+    function failCall(err) {
+      var code = 'connect_timeout';
+      if (err && err.message && END_MSG[err.message]) code = err.message;
+      else if (err && err.message === 'media_denied') {
+        code = /NotAllowed|Permission|Security/i.test(String(err.name || '')) ? 'media_denied' : 'media_unsupported';
+      }
+      endCall(code);
+    }
+    function reset() {
+      stopRing();
+      clearCallTimeout();
+      if (timer) { clearInterval(timer); timer = null; }
+      if (inviteTimer) { clearTimeout(inviteTimer); inviteTimer = null; }
+      if (pc) {
+        try {
+          pc.ontrack = null; pc.onicecandidate = null; pc.onconnectionstatechange = null;
+          pc.close();
+        } catch (e) {}
+        pc = null;
+      }
+      if (localStream) {
+        try { localStream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {}
+        localStream = null;
+      }
+      remoteStream = null;
+      pendingIce = [];
+      var lv = document.getElementById('callLocalVideo');
+      if (lv) { try { lv.srcObject = null; } catch (e) {} }
+      var rv = document.getElementById('callRemoteVideo');
+      if (rv) { try { rv.srcObject = null; } catch (e) {} }
+      var ra = document.getElementById('callRemoteAudio');
+      if (ra) { try { ra.srcObject = null; } catch (e) {} }
+      cs.phase = 'idle'; cs.callId = null; cs.serverRoomId = null; cs.roomId = null;
+      cs.peerId = null; cs.peerName = ''; cs.startedAt = 0;
+      cs.muted = false; cs.camOff = false; cs.speakerOn = true;
+      var b = nb();
+      if (b && typeof b.setCallAudio === 'function') {
+        try { b.setCallAudio(false, false); } catch (e) {}
+      }
+      renderCall();
+    }
+
+    function control(act) {
+      if (act === 'accept') { accept(); return; }
+      if (act === 'decline') { decline(); return; }
+      if (act === 'end') { endCall('local'); return; }
+      if (act === 'mute') {
+        cs.muted = !cs.muted;
+        if (localStream) localStream.getAudioTracks().forEach(function (t) { t.enabled = !cs.muted; });
+        renderCall();
+        toast(cs.muted ? '마이크를 껐어요' : '마이크를 켰어요');
+        return;
+      }
+      if (act === 'camera') {
+        cs.camOff = !cs.camOff;
+        if (localStream) localStream.getVideoTracks().forEach(function (t) { t.enabled = !cs.camOff; });
+        renderCall();
+        toast(cs.camOff ? '카메라를 껐어요' : '카메라를 켰어요');
+        return;
+      }
+      if (act === 'speaker') {
+        cs.speakerOn = !cs.speakerOn;
+        applyAudioRoute();
+        renderCall();
+        toast(cs.speakerOn ? '스피커폰을 켰어요' : '스피커폰을 껐어요');
+        return;
+      }
+    }
+
+    function stateText() {
+      if (cs.phase === 'outgoing') return '발신 중…';
+      if (cs.phase === 'incoming') return '전화가 왔어요';
+      if (cs.phase === 'connecting') return '연결 중…';
+      if (cs.phase === 'active') return '통화 중  ' + fmtCallTime(Date.now() - cs.startedAt);
+      return '';
+    }
+    function setUse(btnId, iconId) {
+      var b = document.getElementById(btnId);
+      if (!b) return;
+      var u = b.querySelector('use');
+      if (u) u.setAttribute('href', iconId);
+    }
+    function renderCall() {
+      var el = document.getElementById('callScreen');
+      if (!el) return;
+      if (cs.phase === 'idle') {
+        el.hidden = true;
+        el.classList.remove('open');
+        document.body.classList.remove('call-active');
+        return;
+      }
+      el.hidden = false;
+      el.classList.add('open');
+      document.body.classList.add('call-active');
+      el.classList.toggle('is-video', cs.media === 'video');
+      var nm = cs.peerName || '친구';
+      var nameEl = document.getElementById('callName');
+      if (nameEl) nameEl.textContent = nm;
+      var stEl = document.getElementById('callState');
+      if (stEl) stEl.textContent = stateText();
+      var av = document.getElementById('callAvatar');
+      if (av) {
+        av.textContent = cs.peerLetter || letterOf(nm);
+        av.style.background = cs.peerGrad || gradOf(cs.peerId || nm);
+      }
+      var incoming = cs.phase === 'incoming';
+      var inAct = document.getElementById('callIncomingActions');
+      if (inAct) inAct.hidden = !incoming;
+      var ctr = document.getElementById('callControls');
+      if (ctr) ctr.hidden = incoming;
+      var camBtn = document.getElementById('callCamBtn');
+      if (camBtn) camBtn.hidden = cs.media !== 'video';
+      var muteBtn = document.getElementById('callMuteBtn');
+      if (muteBtn) muteBtn.classList.toggle('on', cs.muted);
+      setUse('callMuteBtn', cs.muted ? '#i-mic-off' : '#i-mic');
+      var spk = document.getElementById('callSpeakerBtn');
+      if (spk) spk.classList.toggle('on', cs.speakerOn);
+      setUse('callCamBtn', cs.camOff ? '#i-cam-off' : '#i-cam');
+      var rv = document.getElementById('callRemoteVideo');
+      var showRemoteVideo = cs.media === 'video' && !!remoteStream;
+      if (rv) rv.hidden = !showRemoteVideo;
+      var face = document.getElementById('callAudioFace');
+      if (face) face.hidden = showRemoteVideo;
+      var lv = document.getElementById('callLocalVideo');
+      if (lv) lv.hidden = !(cs.media === 'video' && localStream && !cs.camOff);
+    }
+
+    return {
+      start: start,
+      control: control,
+      accept: accept,
+      decline: decline,
+      handleSignal: handleSignal,
+      syncRooms: syncRooms,
+      subscribe: subscribe,
+      disconnectAll: disconnectAll,
+      isActive: function () { return cs.phase !== 'idle'; },
+      end: function () { if (cs.phase === 'incoming') decline(); else endCall('local'); },
+      getState: function () {
+        return { phase: cs.phase, media: cs.media, callId: cs.callId, muted: cs.muted, camOff: cs.camOff, speakerOn: cs.speakerOn };
+      }
+    };
+  })();
+  window.CherryCall = CALL;
+
   /* ============================================================
      actions
      ============================================================ */
@@ -4206,6 +5717,29 @@ body.pin-locked .toast { z-index: 95; }
         if (!pinIsSet()) { toast('먼저 4자리 PIN을 설정해 주세요'); openPinSheet(); break; }
         showLockScreen();
         break;
+      case 'pick-file': {
+        var dfi = $('#docFileInput');
+        if (dfi) dfi.click();
+        break;
+      }
+      case 'call-audio':
+        if (rid) CALL.start(rid, 'audio');
+        break;
+      case 'call-video':
+        if (rid) CALL.start(rid, 'video');
+        break;
+      case 'perm-open':
+        ONBOARD.show({ manage: true });
+        break;
+      case 'retry-msg': {
+        var rr = state.rooms[ui.openRoom];
+        if (!rr) break;
+        var rmid = el.getAttribute('data-mid');
+        for (var ri = 0; ri < rr.messages.length; ri++) {
+          if (rr.messages[ri].id === rmid) { resendMessage(rr, rr.messages[ri]); break; }
+        }
+        break;
+      }
     }
   }
 
@@ -4216,6 +5750,19 @@ body.pin-locked .toast { z-index: 95; }
     var keyBtn = target.closest('#lockScreen [data-key]');
     if (keyBtn) { lockPressKey(keyBtn.getAttribute('data-key')); return; }
     if (lock.active) return;
+
+    var obBtn = target.closest('[data-ob-action]');
+    if (obBtn) { ONBOARD.action(obBtn.getAttribute('data-ob-action')); return; }
+
+    var calBtn = target.closest('[data-call-action]');
+    if (calBtn) { CALL.control(calBtn.getAttribute('data-call-action')); return; }
+
+    var fop = target.closest('[data-file-open]');
+    if (fop) {
+      var fcard = fop.closest('[data-file-path]');
+      if (fcard) openFileMessage(fcard.getAttribute('data-file-path'), fcard.getAttribute('data-file-name'));
+      return;
+    }
 
     var menuBtn = target.closest('[data-roommenu]');
     if (menuBtn) { openRoomMenu(menuBtn.getAttribute('data-roommenu')); return; }
@@ -4338,6 +5885,8 @@ body.pin-locked .toast { z-index: 95; }
     });
     var fi = $('#fileInput');
     if (fi) fi.addEventListener('change', onFilePick);
+    var dfi = $('#docFileInput');
+    if (dfi) dfi.addEventListener('change', onDocFilePick);
     var ppi = $('#profilePhotoInput');
     if (ppi) ppi.addEventListener('change', onProfilePhotoPick);
 
@@ -4380,7 +5929,8 @@ body.pin-locked .toast { z-index: 95; }
     var savedPhoto = load('profile.photo', null);
     state.profilePhoto = (typeof savedPhoto === 'string' && savedPhoto.indexOf('data:image/') === 0) ? savedPhoto : null;
     state.notify = load('notify', true) !== false;
-    state.autoFriend = load('autoFriend', false) === true;
+    // v1.2: 전화번호 자동 친구 추가 기본 ON
+    state.autoFriend = load('autoFriend', true) !== false;
     var savedSound = load('sound', 'velvet-pop');
     state.sound = (savedSound === SOUND_SILENT || soundById(savedSound)) ? savedSound : 'velvet-pop';
 

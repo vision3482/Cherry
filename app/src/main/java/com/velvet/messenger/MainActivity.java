@@ -15,6 +15,7 @@ import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageManager;
 import android.database.Cursor;
 import android.media.AudioAttributes;
+import android.media.AudioManager;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -23,6 +24,7 @@ import android.provider.Settings;
 import android.view.Window;
 import android.view.WindowManager;
 import android.webkit.JavascriptInterface;
+import android.webkit.PermissionRequest;
 import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
@@ -52,6 +54,8 @@ import org.json.JSONObject;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.SecureRandom;
+import java.util.ArrayDeque;
+import java.util.ArrayList;
 import java.util.LinkedHashSet;
 import java.util.Set;
 import java.util.concurrent.ExecutorService;
@@ -65,12 +69,15 @@ import java.util.concurrent.Executors;
  * 불러온다. (파일 접근·content 접근·file URL 교차 접근 모두 차단)</p>
  * <ul>
  *   <li>버건디 상태 바(#6B1D2F) + 엣지투엣지 안전 인셋 처리</li>
- *   <li>사진 첨부: {@code onShowFileChooser} → 시스템 파일 선택기(ACTION_GET_CONTENT, image/*)</li>
+ *   <li>사진·파일 첨부: {@code onShowFileChooser} → 시스템 파일 선택기(ACTION_GET_CONTENT, accept MIME 타입 존중 · image/* 또는 */*)</li>
+ *   <li>1:1 음성·영상 통화: {@code onPermissionRequest} — 앱 내부 출처(https://appassets.androidplatform.net)의
+ *       RECORD_AUDIO / CAMERA 요청만 런타임 권한 확인 후 허용(외부 출처·기타 리소스는 거부)</li>
  *   <li>뒤로가기: 열린 시트 → 채팅방 → WebView 히스토리 → 앱 종료 순서</li>
  *   <li>외부 http/https/tel/mailto 링크는 시스템 앱으로 위임</li>
  *   <li>{@code window.CherryNative} 브리지:
  *       연락처 해시 매칭 · 상단 알림(POST_NOTIFICATIONS + 3개 알림 채널) ·
- *       화면 캡처 방지(FLAG_SECURE) · 4자리 PIN 잠금(salt+SHA-256 해시, 평문 저장 없음)</li>
+ *       화면 캡처 방지(FLAG_SECURE) · 4자리 PIN 잠금(salt+SHA-256 해시, 평문 저장 없음) ·
+ *       통화 오디오 모드/스피커폰 · Storage 파일 열기(허용된 Supabase 호스트만)</li>
  * </ul>
  */
 public class MainActivity extends AppCompatActivity {
@@ -81,6 +88,9 @@ public class MainActivity extends AppCompatActivity {
 
     /** 알림 인텐트 extra — 알림을 탭하면 열 대화방(서버 room id) */
     private static final String EXTRA_OPEN_ROOM = "open_room_id";
+
+    /** 파일 열기(ACTION_VIEW)를 허용하는 Supabase Storage 호스트 */
+    private static final String SUPABASE_HOST = "jzpjzdsxjmauuerdjvtl.supabase.co";
 
     /* ---------- 알림 채널 ---------- */
     private static final String CH_VELVET_POP = "cherry_msg_velvet_pop";
@@ -112,6 +122,9 @@ public class MainActivity extends AppCompatActivity {
             + "var bd=layer.querySelector('[data-sheet-close]');"
             + "if(bd){bd.click();return true;}"
             + "}"
+            + "var ob=document.getElementById('onboard');"
+            + "if(ob&&!ob.hidden){var lt=document.querySelector('#onboard [data-ob-action=\"later\"]');if(lt){lt.click();return true;}}"
+            + "if(window.CherryCall&&window.CherryCall.isActive&&window.CherryCall.isActive()){window.CherryCall.end('back');return true;}"
             + "var chat=document.getElementById('chatRoom');"
             + "if(chat&&chat.getAttribute('aria-hidden')==='false'){"
             + "var back=document.querySelector('#chatRoom [data-action=\"back\"]');"
@@ -125,7 +138,13 @@ public class MainActivity extends AppCompatActivity {
     private ActivityResultLauncher<Intent> fileChooserLauncher;
     private ActivityResultLauncher<String> contactsPermissionLauncher;
     private ActivityResultLauncher<String> notificationPermissionLauncher;
+    private ActivityResultLauncher<String> webMediaPermissionLauncher;
     private ExecutorService ioExecutor;
+
+    /* ---------- WebView 미디어 권한 요청(getUserMedia) 대기열 ---------- */
+    private PermissionRequest pendingWebPermissionRequest;
+    private String[] pendingWebPermissionResources;
+    private final ArrayDeque<String> webPermissionQueue = new ArrayDeque<>();
 
     private SharedPreferences secPrefs;
 
@@ -189,6 +208,14 @@ public class MainActivity extends AppCompatActivity {
                 new ActivityResultContracts.RequestPermission(),
                 granted -> notifyJsCallback("__onCherryNotificationPermission",
                         String.valueOf(hasNotificationPermission())));
+
+        // WebRTC(음성·영상통화) 카메라/마이크 권한: 결과를 받으면 대기 중인 PermissionRequest 를 이어서 처리한다.
+        webMediaPermissionLauncher = registerForActivityResult(
+                new ActivityResultContracts.RequestPermission(),
+                granted -> {
+                    webPermissionQueue.poll();
+                    continueWebPermissionRequest();
+                });
 
         ioExecutor = Executors.newSingleThreadExecutor();
 
@@ -356,21 +383,22 @@ public class MainActivity extends AppCompatActivity {
 
                 Intent intent;
                 try {
-                    // <input type="file" accept="image/*"> 설정을 반영한 ACTION_GET_CONTENT
+                    // <input type="file" accept="image/*" 또는 "*/*"> 설정을 그대로 반영한 ACTION_GET_CONTENT
                     intent = fileChooserParams.createIntent();
                 } catch (Exception e) {
                     intent = new Intent(Intent.ACTION_GET_CONTENT);
                     intent.addCategory(Intent.CATEGORY_OPENABLE);
-                    intent.setType("image/*");
+                    intent.setType("*/*");
                 }
                 if (intent.getType() == null || intent.getType().isEmpty()) {
-                    intent.setType("image/*");
+                    intent.setType("*/*");
                 }
+                boolean imagesOnly = "image/*".equals(intent.getType());
 
                 try {
                     skipLockOnNextResume = true;
                     fileChooserLauncher.launch(Intent.createChooser(
-                            intent, getString(R.string.photo_chooser_title)));
+                            intent, getString(imagesOnly ? R.string.photo_chooser_title : R.string.file_chooser_title)));
                 } catch (Exception e) {
                     // 파일 선택기를 띄울 수 없으면 WebView 콜백을 비워 입력이 멈추지 않게 한다.
                     skipLockOnNextResume = false;
@@ -380,7 +408,135 @@ public class MainActivity extends AppCompatActivity {
                 }
                 return true;
             }
+
+            @Override
+            public void onPermissionRequest(PermissionRequest request) {
+                handleWebPermissionRequest(request);
+            }
+
+            @Override
+            public void onPermissionRequestCanceled(PermissionRequest request) {
+                if (pendingWebPermissionRequest == request) {
+                    pendingWebPermissionRequest = null;
+                    pendingWebPermissionResources = null;
+                    webPermissionQueue.clear();
+                }
+            }
         });
+    }
+
+    // ============================================================
+    // WebView 미디어 권한 — 앱 내부 출처(https://appassets.androidplatform.net)만
+    //   · 통화(getUserMedia) 요청은 RECORD_AUDIO / CAMERA 런타임 권한을 확인·요청한 뒤 허용
+    //   · 외부 출처·그 밖의 리소스 요청은 항상 거부
+    // ============================================================
+
+    private void handleWebPermissionRequest(PermissionRequest request) {
+        if (request == null) {
+            return;
+        }
+        Uri origin = request.getOrigin();
+        boolean trustedOrigin = origin != null
+                && "https".equalsIgnoreCase(origin.getScheme())
+                && ASSET_HOST.equalsIgnoreCase(origin.getHost());
+        if (!trustedOrigin) {
+            request.deny();
+            return;
+        }
+        String[] resources = request.getResources();
+        if (resources == null || resources.length == 0) {
+            request.deny();
+            return;
+        }
+        ArrayList<String> needed = new ArrayList<>();
+        boolean wantsAudio = false;
+        boolean wantsVideo = false;
+        for (String res : resources) {
+            if (PermissionRequest.RESOURCE_AUDIO_CAPTURE.equals(res)) {
+                wantsAudio = true;
+                if (!needed.contains(Manifest.permission.RECORD_AUDIO)) {
+                    needed.add(Manifest.permission.RECORD_AUDIO);
+                }
+            } else if (PermissionRequest.RESOURCE_VIDEO_CAPTURE.equals(res)) {
+                wantsVideo = true;
+                if (!needed.contains(Manifest.permission.CAMERA)) {
+                    needed.add(Manifest.permission.CAMERA);
+                }
+            } else {
+                // 오디오·비디오 캡처 외의 리소스(보호 미디어 등)는 허용하지 않는다.
+                request.deny();
+                return;
+            }
+        }
+        if (!wantsAudio && !wantsVideo) {
+            request.deny();
+            return;
+        }
+        // 이전에 대기 중이던 요청은 정리(거부)하고 새 요청을 처리한다.
+        if (pendingWebPermissionRequest != null && pendingWebPermissionRequest != request) {
+            try {
+                pendingWebPermissionRequest.deny();
+            } catch (Exception ignored) {
+            }
+        }
+        pendingWebPermissionRequest = request;
+        pendingWebPermissionResources = resources;
+        webPermissionQueue.clear();
+        webPermissionQueue.addAll(needed);
+        continueWebPermissionRequest();
+    }
+
+    /** 대기열에서 아직 허용되지 않은 권한을 하나씩 런타임 요청하고, 모두 허용되면 request.grant 한다. */
+    private void continueWebPermissionRequest() {
+        PermissionRequest request = pendingWebPermissionRequest;
+        if (request == null) {
+            return;
+        }
+        while (!webPermissionQueue.isEmpty()) {
+            String perm = webPermissionQueue.peek();
+            if (ContextCompat.checkSelfPermission(this, perm) == PackageManager.PERMISSION_GRANTED) {
+                webPermissionQueue.poll();
+                continue;
+            }
+            try {
+                skipLockOnNextResume = true;
+                webMediaPermissionLauncher.launch(perm);
+            } catch (Exception e) {
+                webPermissionQueue.clear();
+                pendingWebPermissionRequest = null;
+                pendingWebPermissionResources = null;
+                try {
+                    request.deny();
+                } catch (Exception ignored) {
+                }
+            }
+            return;
+        }
+        boolean allGranted = true;
+        String[] resources = pendingWebPermissionResources;
+        if (resources != null) {
+            for (String res : resources) {
+                String perm = PermissionRequest.RESOURCE_AUDIO_CAPTURE.equals(res)
+                        ? Manifest.permission.RECORD_AUDIO
+                        : PermissionRequest.RESOURCE_VIDEO_CAPTURE.equals(res)
+                        ? Manifest.permission.CAMERA : null;
+                if (perm == null
+                        || ContextCompat.checkSelfPermission(this, perm) != PackageManager.PERMISSION_GRANTED) {
+                    allGranted = false;
+                    break;
+                }
+            }
+        }
+        pendingWebPermissionRequest = null;
+        pendingWebPermissionResources = null;
+        try {
+            if (allGranted && resources != null) {
+                request.grant(resources);
+            } else {
+                request.deny();
+            }
+        } catch (Exception ignored) {
+        }
     }
 
     // ============================================================
@@ -851,6 +1007,69 @@ public class MainActivity extends AppCompatActivity {
         public void lockNow() {
             notifyJsCallback("__onCherryRequireUnlock", null);
         }
+
+        /* ---------- 1:1 통화(WebRTC) ---------- */
+
+        @JavascriptInterface
+        public boolean hasCameraPermission() {
+            return ContextCompat.checkSelfPermission(
+                    MainActivity.this, Manifest.permission.CAMERA)
+                    == PackageManager.PERMISSION_GRANTED;
+        }
+
+        @JavascriptInterface
+        public boolean hasMicrophonePermission() {
+            return ContextCompat.checkSelfPermission(
+                    MainActivity.this, Manifest.permission.RECORD_AUDIO)
+                    == PackageManager.PERMISSION_GRANTED;
+        }
+
+        /**
+         * 통화 오디오 모드 전환. active=false 면 통화 종료로 보고 일반 모드로 되돌린다.
+         * speaker=true 면 스피커폰을 켠다(영상통화 기본).
+         */
+        @JavascriptInterface
+        public void setCallAudio(final boolean active, final boolean speaker) {
+            runOnUiThread(() -> {
+                try {
+                    AudioManager am = (AudioManager) getSystemService(Context.AUDIO_SERVICE);
+                    if (am == null) {
+                        return;
+                    }
+                    if (active) {
+                        am.setMode(AudioManager.MODE_IN_COMMUNICATION);
+                        am.setSpeakerphoneOn(speaker);
+                    } else {
+                        am.setSpeakerphoneOn(false);
+                        am.setMode(AudioManager.MODE_NORMAL);
+                    }
+                } catch (Exception ignored) {
+                }
+            });
+        }
+
+        /**
+         * 첨부 파일 열기/다운로드 — Supabase Storage 서명 URL(https + 허용 호스트 + /storage/v1/)만
+         * 시스템 브라우저/다운로드 앱(ACTION_VIEW)으로 넘긴다.
+         */
+        @JavascriptInterface
+        public boolean openFile(final String url) {
+            try {
+                Uri u = Uri.parse(url == null ? "" : url);
+                if (u == null || !"https".equalsIgnoreCase(u.getScheme())
+                        || !SUPABASE_HOST.equalsIgnoreCase(u.getHost())) {
+                    return false;
+                }
+                String path = u.getPath();
+                if (path == null || !path.startsWith("/storage/v1/")) {
+                    return false;
+                }
+                runOnUiThread(() -> openExternal(u));
+                return true;
+            } catch (Exception e) {
+                return false;
+            }
+        }
     }
 
     /** 배경 스레드에서 연락처 전화번호를 읽어 정규화 → SHA-256 해시 배열로 JS에 전달한다. */
@@ -1068,6 +1287,14 @@ public class MainActivity extends AppCompatActivity {
 
     @Override
     protected void onDestroy() {
+        if (pendingWebPermissionRequest != null) {
+            try {
+                pendingWebPermissionRequest.deny();
+            } catch (Exception ignored) {
+            }
+            pendingWebPermissionRequest = null;
+        }
+        webPermissionQueue.clear();
         if (pendingFileCallback != null) {
             pendingFileCallback.onReceiveValue(null);
             pendingFileCallback = null;

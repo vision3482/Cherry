@@ -2,4 +2,5 @@
 <resources>
     <string name="app_name">Cherry</string>
     <string name="photo_chooser_title">사진 선택</string>
+    <string name="file_chooser_title">파일 선택</string>
 </resources>
