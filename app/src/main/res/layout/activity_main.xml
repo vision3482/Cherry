@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- W Messenger 메인 화면: 상태 바 뒤까지 버건디로 채우고, 시스템 바·노치·키보드 인셋만큼 안쪽에 WebView를 둔다. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/burgundy_primary"
+    android:fitsSystemWindows="false">
+
+    <WebView
+        android:id="@+id/webview"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/burgundy_bg" />
+
+</FrameLayout>

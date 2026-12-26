@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- W Messenger — 버건디 상태 바 + 밝은 배경, 액션 바 없음 -->
+    <style name="Theme.WMessenger" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="colorPrimary">@color/burgundy_primary</item>
+        <item name="colorPrimaryDark">@color/burgundy_dark</item>
+        <item name="colorAccent">@color/burgundy_primary</item>
+        <item name="colorControlActivated">@color/burgundy_primary</item>
+
+        <item name="android:windowBackground">@color/burgundy_bg</item>
+        <item name="android:statusBarColor">@color/burgundy_primary</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:navigationBarColor">@color/burgundy_dark</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+        <item name="android:windowActionModeOverlay">true</item>
+    </style>
+
+</resources>

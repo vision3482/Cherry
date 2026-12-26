@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- W Messenger 런처 아이콘 배경: 버건디 #6B1D2F -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <path
+        android:fillColor="#6B1D2F"
+        android:pathData="M0,0 H108 V108 H0 Z" />
+
+    <!-- 아래쪽을 살짝 어둡게: 벨벳 안감의 깊이감 -->
+    <path
+        android:fillColor="#4E1321"
+        android:fillAlpha="0.35"
+        android:pathData="M0,74 C24,86 84,86 108,74 V108 H0 Z" />
+
+</vector>

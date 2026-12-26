@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- W Messenger 브랜드 색 -->
+    <color name="burgundy_primary">#6B1D2F</color>
+    <color name="burgundy_dark">#4E1321</color>
+    <color name="burgundy_bg">#F5EFF0</color>
+    <color name="white">#FFFFFF</color>
+    <color name="brass">#B6935B</color>
+</resources>

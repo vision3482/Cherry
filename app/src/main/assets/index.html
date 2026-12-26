@@ -1,0 +1,2358 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFFFF">
+<title>Cherry</title>
+<script>
+try {
+  var __t = JSON.parse(localStorage.getItem('velvet.v1.theme') || '"light"');
+  if (__t === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+} catch (e) {}
+</script>
+<style>
+/* ============================================================
+   VELVET · 벨벳 톡 — 버건디 메신저
+
+   이 화면이 될 수 있는 것 셋 (재질도 색도 서로 다르게):
+   1) 벨벳 안감을 댄 쥬얼리 박스 — 짙은 와인빛 안감, 황동 장식
+   2) 보르도 와인 셀러 — 오크 통과 와인 라벨
+   3) 크림색 레터페이퍼에 찍은 왁스 씰
+
+   고른 것: 1) 벨벳 안감 쥬얼리 박스.
+   바탕은 웜 아이보리-로즈(#FBF7F8), 채팅방은 한 겹 깊은 로즈 그레이(#F5EFF0),
+   황동(#B6935B)은 점과 작은 별에만 아껴 쓰고 버건디(#6B1D2F)가 주인공.
+   다크 모드는 불을 낮춘 같은 상자 — 와인빛 검정(#0F080B) 위 로즈빛 글씨.
+   ============================================================ */
+
+*, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+[hidden] { display: none !important; }
+
+:root {
+  --primary: #6B1D2F;
+  --primary-deep: #4E1321;
+  --accent: #8F2D44;
+  --accent-ink: #8F2D44;
+  --brand-ink: #6B1D2F;
+  --brass: #B6935B;
+  --bg: #FBF7F8;
+  --tint: #F8F1F2;
+  --chat-bg: #F5EFF0;
+  --surface: #FFFFFF;
+  --surface-2: #F3EBED;
+  --text: #1F181A;
+  --text-2: #6E5F63;
+  --text-3: #7E6E72;
+  --line: #EADDE0;
+  --line-strong: #DBC7CC;
+  --me-bg: #6B1D2F;
+  --me-text: #FFFFFF;
+  --them-bg: #FFFFFF;
+  --them-text: #1F181A;
+  --pattern: rgba(107, 29, 47, .055);
+  --tabbar-bg: rgba(255, 255, 255, .94);
+  --danger: #B3261E;
+  --danger-soft: rgba(179, 38, 30, .09);
+  --shadow-card: 0 1px 2px rgba(78, 19, 33, .04), 0 10px 26px rgba(78, 19, 33, .06);
+  --shadow-bubble: 0 2px 8px rgba(78, 19, 33, .16);
+  --mark-bg: #F7D68A;
+  --mark-ink: #3B1A07;
+  color-scheme: light;
+}
+
+html[data-theme="dark"] {
+  --primary: #8A2A41;
+  --primary-deep: #6B1D2F;
+  --accent: #B2435C;
+  --accent-ink: #F0A9B8;
+  --brand-ink: #F0A9B8;
+  --brass: #D2B27C;
+  --bg: #0F080B;
+  --tint: #26141B;
+  --chat-bg: #140B0F;
+  --surface: #1D1116;
+  --surface-2: #2A1921;
+  --text: #F6ECEF;
+  --text-2: #C0A7AE;
+  --text-3: #9C848B;
+  --line: #33212A;
+  --line-strong: #4A303B;
+  --me-bg: #8A2A41;
+  --me-text: #FFFFFF;
+  --them-bg: #24161D;
+  --them-text: #F4E9EC;
+  --pattern: rgba(255, 255, 255, .035);
+  --tabbar-bg: rgba(24, 13, 18, .92);
+  --danger: #F2685E;
+  --danger-soft: rgba(242, 104, 94, .14);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, .3), 0 10px 26px rgba(0, 0, 0, .25);
+  --shadow-bubble: 0 2px 10px rgba(0, 0, 0, .3);
+  --mark-bg: #C79A3B;
+  --mark-ink: #20110A;
+  color-scheme: dark;
+}
+
+html, body { height: 100%; margin: 0; }
+body {
+  font-family: Pretendard, "Pretendard Variable", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+  font-size: 15px;
+}
+button, input, textarea { font-family: inherit; }
+button { color: inherit; }
+mark { background: var(--mark-bg); color: var(--mark-ink); border-radius: 4px; padding: 0 2px; }
+.msg.me mark { background: rgba(255, 255, 255, .3); color: #fff; }
+
+.ic {
+  width: 22px; height: 22px;
+  fill: none; stroke: currentColor; stroke-width: 1.8;
+  stroke-linecap: round; stroke-linejoin: round;
+  flex: none;
+}
+
+/* ---------- app frame ---------- */
+.app {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  margin: 0 auto;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  isolation: isolate;
+}
+@media (min-width: 640px) {
+  body {
+    display: grid;
+    place-items: center;
+    padding: 22px;
+    background: #1A0C11 radial-gradient(1000px 600px at 20% 0%, #4E1321 0%, transparent 60%),
+                radial-gradient(900px 700px at 90% 100%, #3A1626 0%, transparent 55%);
+  }
+  html[data-theme="dark"] body {
+    background: #080406 radial-gradient(1000px 600px at 20% 0%, #2A0E17 0%, transparent 60%),
+                radial-gradient(900px 700px at 90% 100%, #1F0E16 0%, transparent 55%);
+  }
+  .app {
+    width: 430px;
+    height: min(900px, calc(100dvh - 44px));
+    border-radius: 38px;
+    box-shadow: 0 40px 100px rgba(0, 0, 0, .45), 0 0 0 1px rgba(255, 255, 255, .08), 0 0 0 10px rgba(255, 255, 255, .025);
+  }
+}
+
+.main { position: relative; flex: 1; min-height: 0; }
+
+/* ---------- screens ---------- */
+.screen {
+  position: absolute; inset: 0;
+  display: none; flex-direction: column; min-height: 0;
+}
+.screen.active { display: flex; }
+
+.topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: calc(16px + env(safe-area-inset-top)) 10px 8px 20px;
+  min-height: 64px; flex: none;
+}
+.h1 { margin: 0; font-size: 25px; font-weight: 800; letter-spacing: -.03em; color: var(--text); }
+.wordmark {
+  font-family: "Bodoni Moda", "Didot", "Times New Roman", Georgia, serif;
+  font-weight: 700; font-size: 26px; line-height: 1;
+  letter-spacing: .06em; margin-right: -.06em; white-space: nowrap;
+  color: var(--brand-ink);
+  display: flex; align-items: center; gap: 6px;
+  padding-left: 2px; user-select: none;
+}
+.wm-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--brass); display: inline-block; margin-top: 5px; }
+.top-actions { display: flex; gap: 2px; }
+
+.icon-btn {
+  width: 44px; height: 44px; border-radius: 14px; border: 0;
+  background: transparent; color: var(--text);
+  display: inline-grid; place-items: center; cursor: pointer; flex: none;
+  transition: background .15s, transform .12s, color .15s;
+  padding: 0;
+}
+.icon-btn:active { background: var(--tint); transform: scale(.94); }
+.icon-btn .ic { width: 23px; height: 23px; }
+
+.search-wrap { padding: 0 16px 10px; flex: none; }
+.search-wrap.inner { padding: 2px 4px 10px; }
+.search-box {
+  display: flex; align-items: center; gap: 8px;
+  height: 44px; padding: 0 4px 0 14px;
+  background: var(--surface-2); border-radius: 15px; border: 1px solid transparent;
+}
+.search-box:focus-within { border-color: var(--line-strong); background: var(--surface); }
+.search-box .s-ico { width: 18px; height: 18px; color: var(--text-3); }
+.search-box input {
+  flex: 1; min-width: 0; border: 0; outline: 0; background: transparent;
+  font-size: 14.5px; color: var(--text); height: 100%;
+}
+.search-box input::placeholder { color: var(--text-3); }
+.search-box input::-webkit-search-cancel-button { display: none; }
+.s-clear { width: 38px; height: 38px; border-radius: 12px; color: var(--text-3); }
+.s-clear .ic { width: 18px; height: 18px; }
+.search-count { font-size: 12px; font-weight: 700; color: var(--accent-ink); flex: none; padding-right: 2px; }
+
+.scroll {
+  flex: 1; min-height: 0; overflow-y: auto;
+  padding: 2px 12px 20px;
+  scrollbar-width: none; -webkit-overflow-scrolling: touch;
+}
+.scroll::-webkit-scrollbar, .msgs::-webkit-scrollbar, .sheet::-webkit-scrollbar { display: none; }
+
+/* ---------- avatars ---------- */
+.avatar {
+  display: inline-grid; place-items: center; flex: none;
+  color: #fff; font-weight: 800; line-height: 1;
+  letter-spacing: -.02em; user-select: none;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .16), 0 2px 6px rgba(78, 19, 33, .14);
+}
+.av-28 { width: 28px; height: 28px; font-size: 11px; border-radius: 34%; }
+.av-34 { width: 34px; height: 34px; font-size: 13px; border-radius: 36%; }
+.av-36 { width: 36px; height: 36px; font-size: 14px; border-radius: 36%; }
+.av-46 { width: 46px; height: 46px; font-size: 17px; border-radius: 37%; }
+.av-50 { width: 50px; height: 50px; font-size: 18px; border-radius: 37%; }
+.av-56 { width: 56px; height: 56px; font-size: 20px; border-radius: 37%; }
+.av-76 { width: 76px; height: 76px; font-size: 29px; border-radius: 37%; }
+
+/* ---------- chat list ---------- */
+.room {
+  display: flex; align-items: center; gap: 12px;
+  padding: 9px 4px 9px 10px; min-height: 68px;
+  border-radius: 18px; cursor: pointer;
+  transition: background .15s;
+}
+.room:active { background: var(--tint); }
+.room-main { flex: 1; min-width: 0; }
+.room-top { display: flex; align-items: center; gap: 5px; }
+.room-name { font-size: 15.5px; font-weight: 700; letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pin-chip { color: var(--accent-ink); display: inline-flex; flex: none; }
+.pin-chip .ic { width: 13px; height: 13px; }
+.room-cnt { font-size: 11.5px; color: var(--text-3); font-weight: 600; flex: none; }
+.room-time { font-size: 11.5px; color: var(--text-3); margin-left: auto; flex: none; padding-left: 6px; }
+.room-bot { display: flex; align-items: center; gap: 8px; margin-top: 3px; }
+.room-prev { flex: 1; min-width: 0; font-size: 13px; color: var(--text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.badge {
+  min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px;
+  background: var(--primary); color: #fff; font-size: 11.5px; font-weight: 800;
+  display: inline-grid; place-items: center; flex: none;
+  box-shadow: 0 2px 6px rgba(78, 19, 33, .22);
+}
+.room-more { width: 44px; height: 44px; color: var(--text-3); margin-left: -4px; margin-right: -2px; }
+
+/* ---------- friends ---------- */
+.profile-card {
+  display: flex; align-items: center; gap: 14px; width: 100%;
+  padding: 16px 14px 16px 16px; margin-top: 4px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 22px;
+  box-shadow: var(--shadow-card); cursor: pointer; text-align: left;
+  transition: transform .12s;
+}
+.profile-card:active { transform: scale(.99); }
+.profile-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.profile-name { font-size: 17px; font-weight: 800; letter-spacing: -.02em; }
+.profile-status { font-size: 13px; color: var(--text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.profile-edit { width: 36px; height: 36px; display: grid; place-items: center; color: var(--text-3); flex: none; }
+.profile-edit .ic { width: 19px; height: 19px; }
+
+.sec-title {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 8px 7px; font-size: 12.5px; font-weight: 700;
+  color: var(--text-3); letter-spacing: .01em;
+}
+.sec-n { font-weight: 600; color: var(--text-3); }
+
+.friend { display: flex; align-items: center; gap: 12px; padding: 9px 8px; min-height: 64px; border-radius: 16px; cursor: pointer; }
+.friend:active { background: var(--tint); }
+.friend-main { flex: 1; min-width: 0; }
+.friend-name { font-size: 15.5px; font-weight: 700; display: flex; align-items: center; gap: 5px; }
+.friend-status { font-size: 13px; color: var(--text-2); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fav-mark { color: var(--brass); display: inline-flex; }
+.fav-mark .ic { width: 14px; height: 14px; }
+
+/* ---------- translate ---------- */
+.tip-card {
+  background: var(--tint); border: 1px solid var(--line); border-radius: 20px;
+  padding: 14px 16px; margin: 4px 4px 10px;
+}
+.tip-title { font-size: 14.5px; font-weight: 800; margin-bottom: 4px; color: var(--text); }
+.tip-card p { margin: 0; font-size: 13px; line-height: 1.55; color: var(--text-2); }
+.tip-card b { color: var(--accent-ink); font-weight: 700; }
+
+.phrase-card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 20px;
+  padding: 8px 6px 10px 16px; margin-bottom: 8px; box-shadow: var(--shadow-card);
+}
+.phrase-top { display: flex; align-items: center; gap: 6px; }
+.phrase-th { flex: 1; min-width: 0; font-size: 19px; font-weight: 800; letter-spacing: -.01em; line-height: 1.4; }
+.star-btn { width: 44px; height: 44px; color: var(--text-3); }
+.star-btn.on { color: var(--brass); }
+.phrase-ro { font-size: 12px; color: var(--text-3); margin-top: 0; }
+.phrase-ko { font-size: 14px; color: var(--text-2); margin-top: 3px; font-weight: 500; }
+.phrase-actions { display: flex; gap: 8px; margin-top: 8px; padding-right: 10px; }
+.pill-btn {
+  display: inline-flex; align-items: center; gap: 5px;
+  min-height: 44px; padding: 0 14px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--surface-2);
+  font-size: 13px; font-weight: 700; color: var(--text-2); cursor: pointer;
+  transition: transform .12s;
+}
+.pill-btn .ic { width: 16px; height: 16px; }
+.pill-btn.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+.pill-btn:active { transform: scale(.97); }
+
+/* ---------- more ---------- */
+.card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 20px;
+  padding: 4px 8px; margin-bottom: 10px; box-shadow: var(--shadow-card);
+}
+.card.list-card { padding: 2px 4px; }
+.setting-row {
+  display: flex; align-items: center; gap: 12px; width: 100%; min-height: 58px;
+  padding: 8px 8px; background: none; border: 0; text-align: left; font-size: 15px;
+}
+.setting-row.as-btn { cursor: pointer; border-radius: 14px; transition: background .15s; }
+.setting-row.as-btn:active { background: var(--tint); }
+.set-ic { width: 26px; height: 26px; display: grid; place-items: center; color: var(--accent-ink); flex: none; }
+.set-ic .ic { width: 21px; height: 21px; }
+.set-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.set-name { font-size: 15px; font-weight: 700; }
+.set-desc { font-size: 12.5px; color: var(--text-2); }
+.chev { width: 18px; height: 18px; color: var(--text-3); }
+.setting-row.danger .set-name, .setting-row.danger .set-ic, .setting-row.danger .chev { color: var(--danger); }
+
+.seg { display: flex; gap: 4px; padding: 4px; background: var(--surface-2); border-radius: 15px; margin: 0 4px 8px; }
+.seg-btn {
+  flex: 1; min-height: 44px; border: 0; border-radius: 12px; background: transparent;
+  font-size: 13.5px; font-weight: 700; color: var(--text-2); cursor: pointer;
+  transition: background .18s, color .18s;
+}
+.seg-btn.on { background: var(--primary); color: #fff; box-shadow: 0 2px 8px rgba(78, 19, 33, .22); }
+
+.switch {
+  position: relative; width: 58px; height: 44px; border: 0; background: transparent;
+  cursor: pointer; flex: none; padding: 0; margin-right: 2px;
+}
+.switch::before {
+  content: ""; position: absolute; left: 3px; right: 3px; top: 8px; bottom: 8px;
+  border-radius: 999px; background: var(--line-strong); transition: background .2s;
+}
+.switch span {
+  position: absolute; top: 11px; left: 6px; width: 22px; height: 22px; border-radius: 50%;
+  background: #fff; box-shadow: 0 1px 4px rgba(0, 0, 0, .28); transition: transform .2s;
+}
+.switch.on::before { background: var(--primary); }
+.switch.on span { transform: translateX(24px); }
+
+.footnote { text-align: center; font-size: 12px; color: var(--text-3); line-height: 1.8; margin: 22px 0 8px; }
+.foot-brand { font-family: "Bodoni Moda", "Times New Roman", Georgia, serif; letter-spacing: .12em; font-weight: 700; color: var(--brand-ink); }
+
+/* ---------- empty ---------- */
+.empty, .empty-chat {
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  padding: 46px 20px; color: var(--text-3); font-size: 13.5px; text-align: center;
+}
+.empty-chat { padding: 70px 20px; }
+.empty p, .empty-chat p { margin: 0; }
+.empty-ic { color: var(--line-strong); }
+.empty-ic .ic { width: 44px; height: 44px; }
+
+/* ---------- tab bar ---------- */
+.tabbar {
+  display: flex; flex: none; position: relative; z-index: 20;
+  background: var(--tabbar-bg);
+  border-top: 1px solid var(--line);
+  padding: 5px 6px calc(5px + env(safe-area-inset-bottom));
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+}
+.tab {
+  flex: 1; min-height: 52px; border: 0; background: none; border-radius: 14px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  font-size: 10.5px; font-weight: 700; color: var(--text-3); letter-spacing: -.01em;
+  cursor: pointer; position: relative; padding: 0;
+  transition: color .15s;
+}
+.tab .ic { width: 24px; height: 24px; }
+.tab:active { background: var(--tint); }
+.tab.active { color: var(--accent-ink); }
+.tab.active .ic { stroke-width: 2.2; }
+.tab-badge {
+  position: absolute; top: 3px; left: calc(50% + 4px);
+  min-width: 17px; height: 17px; padding: 0 4px; border-radius: 999px;
+  background: var(--primary); color: #fff; font-size: 10px; font-weight: 800;
+  display: grid; place-items: center; border: 1.5px solid var(--surface);
+}
+
+/* ---------- chat room ---------- */
+.chat {
+  position: absolute; inset: 0; z-index: 30;
+  display: flex; flex-direction: column;
+  background: var(--chat-bg);
+  transform: translateX(100%); visibility: hidden;
+  transition: transform .28s cubic-bezier(.22, .8, .3, 1), visibility .28s;
+}
+.chat.open { transform: none; visibility: visible; }
+
+.chat-head {
+  display: flex; align-items: center; gap: 6px; flex: none;
+  padding: calc(8px + env(safe-area-inset-top)) 6px 8px 4px;
+  background: var(--surface); border-bottom: 1px solid var(--line);
+}
+.chat-title { flex: 1; min-width: 0; padding-left: 4px; }
+.chat-name { font-size: 15.5px; font-weight: 800; letter-spacing: -.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.chat-sub { font-size: 11.5px; color: var(--text-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px; }
+.chat-actions { display: flex; align-items: center; gap: 1px; flex: none; }
+.chat-actions .icon-btn { width: 42px; height: 42px; border-radius: 13px; }
+.chat-actions .icon-btn .ic { width: 21px; height: 21px; }
+.tr-btn.on { background: var(--primary); color: #fff; }
+.tr-btn.on:active { background: var(--primary-deep); }
+.on-soft { background: var(--tint); color: var(--accent-ink); }
+
+.trans-banner {
+  flex: none; display: flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 6px 12px; background: var(--tint); color: var(--accent-ink);
+  font-size: 12px; font-weight: 700; border-bottom: 1px solid var(--line);
+}
+.trans-banner .ic { width: 14px; height: 14px; }
+
+.chat-search { flex: none; padding: 8px 12px; background: var(--surface); border-bottom: 1px solid var(--line); }
+
+.msgs {
+  flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column;
+  padding: 12px 12px 14px; gap: 2px;
+  background-color: var(--chat-bg);
+  background-image: radial-gradient(var(--pattern) 1px, transparent 1.2px);
+  background-size: 18px 18px;
+  scrollbar-width: none;
+}
+.date-chip {
+  align-self: center; margin: 12px 0 8px;
+  font-size: 11.5px; font-weight: 700; color: var(--text-3);
+  background: var(--surface); padding: 5px 13px; border-radius: 999px;
+  border: 1px solid var(--line);
+}
+
+.msg { display: flex; align-items: flex-start; gap: 7px; margin-top: 5px; max-width: 100%; }
+.msg.me { justify-content: flex-end; align-items: flex-end; }
+.msg.them.has-sender .avatar { margin-top: 17px; }
+.msg-col { display: flex; flex-direction: column; min-width: 0; max-width: 79%; }
+.msg.me .msg-col { align-items: flex-end; }
+.msg.them .msg-col { align-items: flex-start; }
+.sender { font-size: 11.5px; font-weight: 600; color: var(--text-2); margin: 0 4px 3px; }
+.bubble-row { display: flex; align-items: flex-end; gap: 6px; max-width: 100%; }
+.msg.me .bubble-row { justify-content: flex-end; }
+.bubble {
+  position: relative; font-size: 14.5px; line-height: 1.48;
+  padding: 9px 13px; border-radius: 19px;
+  word-break: break-word; overflow-wrap: anywhere; white-space: pre-wrap;
+  max-width: 100%;
+}
+.msg.me .bubble {
+  background: var(--me-bg); color: var(--me-text);
+  border-bottom-right-radius: 6px; box-shadow: var(--shadow-bubble);
+}
+.msg.them .bubble {
+  background: var(--them-bg); color: var(--them-text);
+  border: 1px solid var(--line); border-bottom-left-radius: 6px;
+  box-shadow: 0 1px 3px rgba(78, 19, 33, .05);
+}
+.bubble.sticker { background: transparent !important; border: 0 !important; padding: 0 !important; box-shadow: none !important; }
+.bubble.image { padding: 4px !important; overflow: hidden; }
+.bubble.image img { display: block; width: 200px; max-width: 62vw; max-height: 260px; object-fit: cover; border-radius: 15px; }
+.sticker-msg svg { width: 98px; height: 98px; display: block; filter: drop-shadow(0 3px 6px rgba(78, 19, 33, .16)); }
+
+.meta { display: flex; flex-direction: column; align-items: flex-end; justify-content: flex-end; gap: 1px; flex: none; font-size: 10.5px; color: var(--text-3); padding-bottom: 2px; white-space: nowrap; }
+.mread { font-weight: 700; color: var(--text-3); display: inline-flex; align-items: center; justify-content: flex-end; line-height: 1; }
+.mread.unread { color: #F5C518; }
+.mread-star { width: 13px; height: 13px; display: block; }
+
+.trans {
+  margin-top: 7px; padding-top: 7px;
+  border-top: 1px dashed var(--line);
+  font-size: 13px; line-height: 1.45; font-weight: 500;
+}
+.msg.them .trans { color: var(--accent-ink); }
+.msg.me .trans { color: #F6D7DE; border-top-color: rgba(255, 255, 255, .28); }
+.trans-tag {
+  display: inline-block; font-size: 10px; font-weight: 800; letter-spacing: .02em;
+  padding: 1px 6px; border-radius: 6px; margin-right: 5px; vertical-align: 1px;
+  background: var(--tint); color: var(--accent-ink);
+}
+.msg.me .trans-tag { background: rgba(255, 255, 255, .2); color: #fff; }
+
+.typing-bubble { display: flex; align-items: center; gap: 4px; padding: 13px 15px; }
+.typing-bubble i { width: 6px; height: 6px; border-radius: 50%; background: var(--text-3); animation: blink 1.1s infinite ease-in-out; }
+.typing-bubble i:nth-child(2) { animation-delay: .16s; }
+.typing-bubble i:nth-child(3) { animation-delay: .32s; }
+@keyframes blink { 0%, 80%, 100% { opacity: .25; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-3px); } }
+
+/* ---------- composer ---------- */
+.composer-wrap {
+  flex: none; background: var(--surface); border-top: 1px solid var(--line);
+  padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
+}
+.photo-preview { display: flex; align-items: center; gap: 10px; padding: 2px 6px 8px; }
+.photo-preview img { width: 54px; height: 54px; object-fit: cover; border-radius: 13px; border: 1px solid var(--line); }
+.pv-label { flex: 1; font-size: 13px; font-weight: 600; color: var(--text-2); }
+.composer { display: flex; align-items: flex-end; gap: 3px; }
+.comp-ic { width: 42px; height: 42px; border-radius: 50%; color: var(--text-2); }
+.comp-ic .ic { width: 22px; height: 22px; }
+.input-box {
+  flex: 1; min-width: 0; display: flex; align-items: center;
+  background: var(--surface-2); border-radius: 22px; padding: 5px 14px;
+  border: 1px solid transparent; transition: border-color .15s, background .15s;
+}
+.input-box:focus-within { border-color: var(--line-strong); background: var(--surface); }
+#msgInput {
+  width: 100%; border: 0; outline: 0; background: transparent; resize: none;
+  font-size: 15px; line-height: 1.45; max-height: 112px; padding: 5px 0; color: var(--text);
+}
+#msgInput::placeholder { color: var(--text-3); }
+.btn-send {
+  width: 42px; height: 42px; border-radius: 50%; border: 0; flex: none;
+  background: var(--primary); color: #fff; display: grid; place-items: center;
+  cursor: pointer; transition: transform .12s, opacity .15s, background .15s;
+}
+.btn-send .ic { width: 21px; height: 21px; stroke-width: 2.2; }
+.btn-send:disabled { opacity: .35; cursor: default; }
+.btn-send:not(:disabled):active { transform: scale(.93); background: var(--primary-deep); }
+
+.sticker-tray { display: none; padding: 2px 4px 10px; }
+.sticker-tray.open { display: block; animation: rise .18s ease; }
+.sticker-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.sticker-btn {
+  height: 70px; border-radius: 16px; border: 1px solid transparent; background: var(--tint);
+  display: grid; place-items: center; cursor: pointer; padding: 0;
+  transition: transform .12s, border-color .12s;
+}
+.sticker-btn svg { width: 52px; height: 52px; display: block; }
+.sticker-btn:active { transform: scale(.93); border-color: var(--line-strong); }
+
+/* ---------- sheets ---------- */
+.layer { position: absolute; inset: 0; z-index: 60; display: none; }
+.layer.open { display: block; }
+.backdrop { position: absolute; inset: 0; background: rgba(26, 8, 14, .48); animation: fade .2s ease; }
+.sheet {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  background: var(--surface); border-radius: 26px 26px 0 0;
+  padding: 10px 16px calc(18px + env(safe-area-inset-bottom));
+  max-height: 84%; overflow-y: auto;
+  box-shadow: 0 -12px 44px rgba(0, 0, 0, .22);
+  animation: sheetUp .26s cubic-bezier(.22, .8, .3, 1);
+  scrollbar-width: none;
+}
+.grip { width: 40px; height: 4px; border-radius: 4px; background: var(--line-strong); margin: 0 auto 12px; }
+.sheet h2 { margin: 0 0 4px; font-size: 17.5px; font-weight: 800; letter-spacing: -.02em; }
+.sheet .sub { margin: 0 0 14px; font-size: 13px; line-height: 1.55; color: var(--text-2); }
+.sheet-list { display: flex; flex-direction: column; gap: 2px; margin: 4px -6px 0; }
+.sheet-item {
+  display: flex; align-items: center; gap: 12px; width: 100%; min-height: 52px;
+  padding: 8px 12px; border: 0; background: none; border-radius: 14px;
+  font-size: 15px; font-weight: 600; color: var(--text); text-align: left; cursor: pointer;
+}
+.sheet-item .ic { width: 21px; height: 21px; color: var(--text-2); }
+.sheet-item:active { background: var(--tint); }
+.sheet-item.danger { color: var(--danger); }
+.sheet-item.danger .ic { color: var(--danger); }
+.sheet-actions { display: flex; gap: 10px; margin-top: 14px; }
+.btn {
+  flex: 1; min-height: 48px; border-radius: 16px; border: 0; cursor: pointer;
+  font-size: 15px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center;
+  transition: transform .12s;
+}
+.btn .ic { width: 19px; height: 19px; margin-right: 5px; }
+.btn:active { transform: scale(.98); }
+.btn-ghost { background: var(--surface-2); color: var(--text); }
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-danger { background: var(--danger); color: #fff; }
+
+.field {
+  width: 100%; min-height: 48px; border-radius: 14px; border: 1px solid var(--line-strong);
+  background: var(--surface-2); padding: 11px 14px; font-size: 15px; color: var(--text);
+  outline: none; display: block;
+}
+.field:focus { border-color: var(--accent); background: var(--surface); }
+.field::placeholder { color: var(--text-3); }
+textarea.field { resize: none; line-height: 1.5; }
+.copy-box {
+  user-select: text; -webkit-user-select: text;
+  font-size: 22px; font-weight: 800; line-height: 1.5;
+  padding: 14px 16px; border-radius: 16px;
+  background: var(--surface-2); border: 1px solid var(--line);
+  margin-bottom: 8px; word-break: break-word;
+}
+.copy-ro { margin: 0 2px; font-size: 13px; color: var(--text-2); }
+
+.pick-label { font-size: 12.5px; font-weight: 700; color: var(--text-3); margin: 14px 2px 8px; }
+.pick-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+.pick {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px;
+  padding: 4px 14px 4px 7px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--surface-2);
+  font-size: 14px; font-weight: 600; color: var(--text-2); cursor: pointer;
+  transition: transform .12s, border-color .15s, background .15s, color .15s;
+}
+.pick.picked { border-color: var(--primary); background: var(--tint); color: var(--accent-ink); }
+.pick:active { transform: scale(.97); }
+
+.friend-hero { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 0 4px; }
+.friend-hero-name { font-size: 19px; font-weight: 800; letter-spacing: -.02em; margin-top: 8px; }
+.friend-hero-status { font-size: 13.5px; color: var(--text-2); }
+
+.road { list-style: none; padding: 0; margin: 4px 0 14px; display: flex; flex-direction: column; gap: 8px; }
+.road-item { border: 1px solid var(--line); background: var(--surface-2); border-radius: 16px; padding: 12px 14px; }
+.road-item.done { border-color: var(--primary); background: var(--tint); }
+.road-step { display: inline-block; font-size: 11.5px; font-weight: 800; color: var(--accent-ink); margin-bottom: 3px; }
+.road-item b { display: block; font-size: 14.5px; margin-bottom: 2px; }
+.road-item p { margin: 0; font-size: 12.5px; line-height: 1.55; color: var(--text-2); }
+.spec-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 4px; }
+.spec-grid > div { background: var(--surface-2); border-radius: 14px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; }
+.spec-grid span { font-size: 11px; font-weight: 700; color: var(--text-3); }
+.spec-grid b { font-size: 12.5px; }
+
+/* ---------- toast ---------- */
+.toast {
+  position: absolute; left: 50%; bottom: calc(86px + env(safe-area-inset-bottom));
+  transform: translate(-50%, 10px); z-index: 80;
+  max-width: 86%; padding: 10px 16px; border-radius: 999px;
+  background: #2A141A; color: #fff; font-size: 13px; font-weight: 600; text-align: center;
+  opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .26);
+}
+html[data-theme="dark"] .toast { background: #F1DDE2; color: #2A141A; }
+.toast.show { opacity: .97; transform: translate(-50%, 0); }
+
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes sheetUp { from { transform: translateY(26px); opacity: .6; } to { transform: none; opacity: 1; } }
+@keyframes rise { from { transform: translateY(10px); opacity: 0; } to { transform: none; opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001s !important; transition-duration: .001s !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============ inline icon sprite ============ -->
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20.5 20.5l-4.2-4.2"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.5" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 17v5M8.5 3.5h7l-1.2 6.2 3 3v1.6H6.7v-1.6l3-3z"/></symbol>
+  <symbol id="i-pin-f" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 15.5V22h1.8v-6.5zM8.4 2.8h7.2l-1.2 6.4 3.1 3.1v1.9H6.5v-1.9l3.1-3.1z"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="8.5" cy="10" r="1.5"/><path d="M21 16l-4.5-4.5L10 18l-2.5-2.5L3 20"/></symbol>
+  <symbol id="i-sticker" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="8.7" cy="10" r="1" fill="currentColor" stroke="none"/><circle cx="15.3" cy="10" r="1" fill="currentColor" stroke="none"/><path d="M8.5 14.2c1.7 1.9 5.3 1.9 7 0"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+  <symbol id="i-translate" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 2.6 15.4 0 18M12 3c-2.6 2.6-2.6 15.4 0 18"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 013 3L8 19l-4 1z"/><path d="M14 7l3 3"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.6 9.7l5.8-.8z"/></symbol>
+  <symbol id="i-star-f" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.6 9.7l5.8-.8z"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 16H6c1-1.5 1.5-3 1.5-6a4.5 4.5 0 019 0c0 3 .5 4.5 1.5 6zM10 19a2 2 0 004 0"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 019.5 4a8.5 8.5 0 1010.5 10.5z"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6.5 7l1 13h9l1-13"/></symbol>
+  <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20 5H4v11h5v4l5.5-4H20z"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><circle cx="17" cy="9" r="2.4"/><path d="M16.5 14.6c2.7.3 4.5 2.3 4.5 5.4"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0013.5 4h-7A2.5 2.5 0 004 6.5v7A2.5 2.5 0 006.5 16H8"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 12a8 8 0 108-8 8 8 0 00-6.4 3.2"/><path d="M4 4v4.5h4.5"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M6 21V4M6 5h11l-2 4 2 4H6"/></symbol>
+</svg>
+
+<div class="app" id="app">
+  <div class="main">
+
+    <!-- ===== 대화 (기본 탭) ===== -->
+    <section class="screen" id="screen-chats">
+      <header class="topbar">
+        <div class="wordmark" aria-label="Cherry">Cherry<span class="wm-dot" aria-hidden="true"></span></div>
+        <div class="top-actions">
+          <button class="icon-btn" id="btnChatSearch" type="button" aria-label="대화 검색"><svg class="ic"><use href="#i-search"/></svg></button>
+          <button class="icon-btn" id="btnNewChat" type="button" aria-label="새 대화"><svg class="ic"><use href="#i-plus"/></svg></button>
+        </div>
+      </header>
+      <div class="search-wrap" id="chatSearchWrap" hidden>
+        <div class="search-box">
+          <svg class="ic s-ico"><use href="#i-search"/></svg>
+          <input id="chatListSearch" type="search" placeholder="대화방 또는 메시지 검색" autocomplete="off" enterkeyhint="search">
+          <button class="icon-btn s-clear" id="btnChatSearchClear" type="button" aria-label="검색 닫기"><svg class="ic"><use href="#i-x"/></svg></button>
+        </div>
+      </div>
+      <div class="scroll" id="chatScroll">
+        <div id="chatList"></div>
+      </div>
+    </section>
+
+    <!-- ===== 친구 ===== -->
+    <section class="screen" id="screen-friends">
+      <header class="topbar"><h1 class="h1">친구</h1></header>
+      <div class="scroll">
+        <button class="profile-card" type="button" data-action="profile-edit" aria-label="상태메시지 편집">
+          <span class="avatar av-56" style="background:linear-gradient(135deg,#8F2D44,#4E1321)">정</span>
+          <span class="profile-info">
+            <span class="profile-name">정창유</span>
+            <span class="profile-status" id="friendProfileStatus">오늘도 천천히, 좋은 하루</span>
+          </span>
+          <span class="profile-edit"><svg class="ic"><use href="#i-edit"/></svg></span>
+        </button>
+        <div class="search-wrap inner">
+          <div class="search-box">
+            <svg class="ic s-ico"><use href="#i-search"/></svg>
+            <input id="friendSearchInput" type="search" placeholder="친구 검색" autocomplete="off">
+          </div>
+        </div>
+        <div id="friendList"></div>
+      </div>
+    </section>
+
+    <!-- ===== 번역 ===== -->
+    <section class="screen" id="screen-translate">
+      <header class="topbar"><h1 class="h1">번역</h1></header>
+      <div class="scroll">
+        <div class="tip-card">
+          <div class="tip-title">태국어 회화 노트</div>
+          <p>남성은 문장 끝에 <b>ครับ</b>(크랍), 여성은 <b>ค่ะ</b>(카)를 붙여요. 오늘 배운 표현을 눌러 스터디 방에 그대로 보내 볼 수 있어요.</p>
+        </div>
+        <div class="search-wrap inner">
+          <div class="search-box">
+            <svg class="ic s-ico"><use href="#i-search"/></svg>
+            <input id="phraseSearchInput" type="search" placeholder="표현 검색 (한국어 · 태국어)" autocomplete="off">
+          </div>
+        </div>
+        <div id="phraseList"></div>
+      </div>
+    </section>
+
+    <!-- ===== 더보기 ===== -->
+    <section class="screen" id="screen-more">
+      <header class="topbar"><h1 class="h1">더보기</h1></header>
+      <div class="scroll">
+        <button class="profile-card" type="button" data-action="profile-edit" aria-label="상태메시지 편집">
+          <span class="avatar av-56" style="background:linear-gradient(135deg,#8F2D44,#4E1321)">정</span>
+          <span class="profile-info">
+            <span class="profile-name">정창유</span>
+            <span class="profile-status" id="moreStatus">오늘도 천천히, 좋은 하루</span>
+          </span>
+          <span class="profile-edit"><svg class="ic"><use href="#i-edit"/></svg></span>
+        </button>
+
+        <div class="sec-title"><span>화면</span></div>
+        <div class="card">
+          <div class="setting-row">
+            <span class="set-ic"><svg class="ic"><use href="#i-moon"/></svg></span>
+            <span class="set-main"><span class="set-name">테마</span><span class="set-desc">버건디 라이트 · 와인 다크</span></span>
+          </div>
+          <div class="seg" role="tablist" aria-label="테마 선택">
+            <button class="seg-btn" type="button" data-theme-set="light" role="tab">버건디 라이트</button>
+            <button class="seg-btn" type="button" data-theme-set="dark" role="tab">와인 다크</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="setting-row">
+            <span class="set-ic"><svg class="ic"><use href="#i-bell"/></svg></span>
+            <span class="set-main"><span class="set-name">알림</span><span class="set-desc">새 메시지 알림 받기</span></span>
+            <button class="switch" id="notifySwitch" type="button" role="switch" aria-checked="true" aria-label="알림" data-action="notifytoggle"><span></span></button>
+          </div>
+        </div>
+
+        <div class="sec-title"><span>대화</span></div>
+        <div class="card list-card">
+          <button class="setting-row as-btn" type="button" data-action="roadmap">
+            <span class="set-ic"><svg class="ic"><use href="#i-flag"/></svg></span>
+            <span class="set-main"><span class="set-name">출시용 MVP 로드맵 · 스펙</span><span class="set-desc">데모부터 출시까지</span></span>
+            <svg class="ic chev"><use href="#i-chevron-right"/></svg>
+          </button>
+          <button class="setting-row as-btn danger" type="button" data-action="reset-ask">
+            <span class="set-ic"><svg class="ic"><use href="#i-reset"/></svg></span>
+            <span class="set-main"><span class="set-name">대화 초기화</span><span class="set-desc">보낸 메시지와 새 대화방을 되돌려요</span></span>
+            <svg class="ic chev"><use href="#i-chevron-right"/></svg>
+          </button>
+        </div>
+        <p class="footnote"><span class="foot-brand">Cherry</span> v0.1<br>만든 사람 몽이</p>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ===== 채팅방 ===== -->
+  <section class="chat" id="chatRoom" aria-hidden="true" aria-label="대화방">
+    <header class="chat-head" id="chatHead"></header>
+    <div class="trans-banner" id="transBanner" hidden></div>
+    <div class="chat-search" id="chatSearchBar" hidden>
+      <div class="search-box">
+        <svg class="ic s-ico"><use href="#i-search"/></svg>
+        <input id="chatSearchInput" type="search" placeholder="이 대화에서 검색" autocomplete="off" enterkeyhint="search">
+        <span class="search-count" id="chatSearchCount"></span>
+        <button class="icon-btn s-clear" type="button" data-action="chatsearchclose" aria-label="검색 닫기"><svg class="ic"><use href="#i-x"/></svg></button>
+      </div>
+    </div>
+    <div class="msgs" id="msgs" role="log" aria-live="polite"></div>
+    <div class="composer-wrap">
+      <div class="photo-preview" id="photoPreview" hidden></div>
+      <div class="sticker-tray" id="stickerTray"><div class="sticker-grid" id="stickerGrid"></div></div>
+      <form class="composer" id="composer" autocomplete="off">
+        <button class="icon-btn comp-ic" type="button" data-action="pick-photo" aria-label="사진 첨부"><svg class="ic"><use href="#i-image"/></svg></button>
+        <input type="file" id="fileInput" accept="image/*" hidden>
+        <div class="input-box"><textarea id="msgInput" rows="1" placeholder="메시지 입력" enterkeyhint="send"></textarea></div>
+        <button class="icon-btn comp-ic" type="button" id="btnSticker" aria-label="스티커"><svg class="ic"><use href="#i-sticker"/></svg></button>
+        <button class="btn-send" type="submit" id="btnSend" aria-label="보내기" disabled><svg class="ic"><use href="#i-send"/></svg></button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===== 하단 탭바 ===== -->
+  <nav class="tabbar" aria-label="하단 메뉴">
+    <button class="tab" type="button" data-tab="friends"><svg class="ic"><use href="#i-users"/></svg><span>친구</span></button>
+    <button class="tab" type="button" data-tab="chats"><svg class="ic"><use href="#i-chat"/></svg><span>대화</span><span class="tab-badge" id="tabBadge" hidden>0</span></button>
+    <button class="tab" type="button" data-tab="translate"><svg class="ic"><use href="#i-translate"/></svg><span>번역</span></button>
+    <button class="tab" type="button" data-tab="more"><svg class="ic"><use href="#i-more"/></svg><span>더보기</span></button>
+  </nav>
+
+  <!-- ===== 시트 레이어 ===== -->
+  <div class="layer" id="sheetLayer" aria-hidden="true">
+    <div class="backdrop" data-sheet-close></div>
+    <div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ============================================================
+     storage helpers — 키마다 따로 저장
+     ============================================================ */
+  var KEY = 'velvet.v1.';
+  function $(s, el) { return (el || document).querySelector(s); }
+  function $$(s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); }
+
+  function load(key, fb) {
+    try {
+      var raw = localStorage.getItem(KEY + key);
+      return raw == null ? fb : JSON.parse(raw);
+    } catch (e) { return fb; }
+  }
+  function save(key, val) {
+    try { localStorage.setItem(KEY + key, JSON.stringify(val)); return true; }
+    catch (e) { toast('저장 공간이 부족해요'); return false; }
+  }
+  function drop(key) { try { localStorage.removeItem(KEY + key); } catch (e) {} }
+
+  function sLoad(key, fb) {
+    try { var raw = sessionStorage.getItem(KEY + key); return raw == null ? fb : JSON.parse(raw); } catch (e) { return fb; }
+  }
+  function sSave(key, val) { try { sessionStorage.setItem(KEY + key, JSON.stringify(val)); } catch (e) {} }
+  function sDrop(key) { try { sessionStorage.removeItem(KEY + key); } catch (e) {} }
+
+  /* ============================================================
+     small utilities
+     ============================================================ */
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+  function pad2(n) { return n < 10 ? '0' + n : '' + n; }
+  var DAY = 86400000;
+  var WD = ['일', '월', '화', '수', '목', '금', '토'];
+  function dkey(ts) { var d = new Date(ts); return d.getFullYear() + '-' + d.getMonth() + '-' + d.getDate(); }
+  function fmtTime(ts) { var d = new Date(ts); return pad2(d.getHours()) + ':' + pad2(d.getMinutes()); }
+  function startOfDay(ts) { var d = new Date(ts); d.setHours(0, 0, 0, 0); return d.getTime(); }
+  function dayDiff(ts) { return Math.round((startOfDay(Date.now()) - startOfDay(ts)) / DAY); }
+  function fmtListTime(ts) {
+    var d = new Date(ts), diff = dayDiff(ts);
+    if (diff <= 0) return fmtTime(ts);
+    if (diff === 1) return '어제';
+    if (d.getFullYear() === new Date().getFullYear()) return (d.getMonth() + 1) + '월 ' + d.getDate() + '일';
+    return d.getFullYear() + '. ' + (d.getMonth() + 1) + '. ' + d.getDate() + '.';
+  }
+  function fmtDateChip(ts) {
+    var d = new Date(ts), diff = dayDiff(ts);
+    var base = (d.getMonth() + 1) + '월 ' + d.getDate() + '일 (' + WD[d.getDay()] + ')';
+    if (diff <= 0) return '오늘 · ' + base;
+    if (diff === 1) return '어제 · ' + base;
+    return d.getFullYear() + '년 ' + base;
+  }
+  function highlight(text, q) {
+    text = String(text == null ? '' : text);
+    if (!q) return esc(text);
+    var lower = text.toLowerCase(), ql = q.toLowerCase();
+    var out = '', idx = 0, pos;
+    while ((pos = lower.indexOf(ql, idx)) !== -1) {
+      out += esc(text.slice(idx, pos)) + '<mark>' + esc(text.slice(pos, pos + ql.length)) + '</mark>';
+      idx = pos + ql.length;
+      if (!ql.length) break;
+    }
+    return out + esc(text.slice(idx));
+  }
+  function countIn(text, q) {
+    if (!q || !text) return 0;
+    var l = String(text).toLowerCase(), ql = q.toLowerCase(), n = 0, i = 0;
+    while ((i = l.indexOf(ql, i)) !== -1) { n++; i += ql.length || 1; }
+    return n;
+  }
+
+  var toastTimer = null;
+  function toast(msg) {
+    var el = $('#toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2200);
+  }
+
+  /* ============================================================
+     people, avatars, phrases, stickers
+     ============================================================ */
+  var GRADS = {
+    me: 'linear-gradient(135deg,#8F2D44,#4E1321)',
+    thai: 'linear-gradient(135deg,#8F2D44,#B6935B)',
+    hajumi: 'linear-gradient(135deg,#C9748A,#8F2D44)',
+    team: 'linear-gradient(135deg,#5E2A3B,#8F2D44)',
+    momi: 'linear-gradient(135deg,#4A2C55,#8F2D44)',
+    doyun: 'linear-gradient(135deg,#7C5A6B,#4E1321)',
+    seoyeon: 'linear-gradient(135deg,#A2607A,#6B1D2F)',
+    minjae: 'linear-gradient(135deg,#9A5A6A,#6B1D2F)',
+    anan: 'linear-gradient(135deg,#B6935B,#7A4A2E)'
+  };
+
+  var FRIENDS = [
+    { id: 'hajumi', name: '하주미', letter: '하', grad: GRADS.hajumi, status: '주말엔 카페 투어 중', roomId: 'hajumi' },
+    { id: 'doyun', name: '박도윤', letter: '도', grad: GRADS.doyun, status: '디자인은 역시 버건디' },
+    { id: 'seoyeon', name: '이서연', letter: '서', grad: GRADS.seoyeon, status: '빌드 돌리는 중' },
+    { id: 'minjae', name: '김민재', letter: '민', grad: GRADS.minjae, status: '출시 카피 고민 중' },
+    { id: 'anan', name: '크루 아난', letter: 'อ', grad: GRADS.anan, status: '매일 아침 7시, 태국어 3문장' }
+  ];
+
+  function personByName(name) {
+    if (!name) return null;
+    for (var i = 0; i < FRIENDS.length; i++) if (FRIENDS[i].name === name) return FRIENDS[i];
+    if (name === '몽이') return { name: '몽이', letter: '몽', grad: GRADS.momi };
+    return null;
+  }
+  function avatarHtml(letter, grad, cls, name) {
+    return '<span class="avatar ' + (cls || '') + '" style="background:' + grad + '"' +
+      (name ? ' aria-label="' + esc(name) + '"' : '') + '>' + esc(letter) + '</span>';
+  }
+
+  var PHRASES = [
+    { id: 'sawasdee', th: 'สวัสดีครับ', ro: '싸왓디 크랍', ko: '안녕하세요' },
+    { id: 'khobkhun', th: 'ขอบคุณครับ', ro: '콥쿤 크랍', ko: '감사합니다' },
+    { id: 'taorai', th: 'เท่าไหร่ครับ', ro: '타오라이 크랍', ko: '얼마예요?' },
+    { id: 'annitao', th: 'อันนี้เท่าไหร่ครับ', ro: '안니 타오라이 크랍', ko: '이거 얼마예요?' },
+    { id: 'pramanta', th: 'ประมาณเท่าไรครับ', ro: '쁘라만 타오라이 크랍', ko: '대략 얼마 정도예요?' },
+    { id: 'lod', th: 'ลดได้ไหมครับ', ro: '롯 다이 마이 크랍', ko: '깎아 주실 수 있어요?' },
+    { id: 'phaeng', th: 'แพงไปนะครับ', ro: '팽 빠이 나 크랍', ko: '너무 비싸요' },
+    { id: 'kepngern', th: 'เก็บเงินครับ', ro: '껩 응언 크랍', ko: '계산해 주세요' },
+    { id: 'mai', th: 'ไม่เป็นไรครับ', ro: '마이 뺀라이 크랍', ko: '괜찮아요' },
+    { id: 'ok', th: 'โอเคครับ', ro: '오케 크랍', ko: '좋아요, 알겠습니다' }
+  ];
+
+  var STICKERS = {
+    heart: '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 55C29 52 9 39 9 24c0-7 5.5-12 12-12 5 0 8.6 2.7 11 6.5C34.4 14.7 38 12 43 12c6.5 0 12 5 12 12 0 15-20 28-23 31z" fill="#8F2D44"/><path d="M19 25c.5-4 3.5-7 7.5-7.5" fill="none" stroke="#F6D7DE" stroke-width="3.2" stroke-linecap="round"/></svg>',
+    smile: '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="25" fill="#F4D3D9" stroke="#E3AEB9" stroke-width="2"/><circle cx="23.5" cy="27" r="2.8" fill="#4E1321"/><circle cx="40.5" cy="27" r="2.8" fill="#4E1321"/><path d="M20.5 37.5c3.5 6.5 19.5 6.5 23 0" fill="none" stroke="#4E1321" stroke-width="3.4" stroke-linecap="round"/><circle cx="18" cy="35" r="3" fill="#E9A7B4" opacity=".65"/><circle cx="46" cy="35" r="3" fill="#E9A7B4" opacity=".65"/></svg>',
+    wine: '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M18 8h28c0 14-5.5 22-14 24v14h9v4H23v-4h9V32C23.5 30 18 22 18 8z" fill="none" stroke="#6B1D2F" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M21.5 19c4 4 17 4 21 0-1 9-5 13-10.5 14-5.5-1-9.5-5-10.5-14z" fill="#8F2D44"/></svg>',
+    blossom: '<svg viewBox="0 0 64 64" aria-hidden="true"><g fill="#E9A7B4"><circle cx="32" cy="16" r="10"/><circle cx="46" cy="26" r="10"/><circle cx="40.5" cy="43" r="10"/><circle cx="23.5" cy="43" r="10"/><circle cx="18" cy="26" r="10"/></g><circle cx="32" cy="32" r="7" fill="#B6935B"/><circle cx="30" cy="30" r="2" fill="#F6D7DE"/></svg>',
+    cat: '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 26L12 9l15 8zM50 26l2-17-15 8z" fill="#E3AEB9"/><circle cx="32" cy="36" r="20" fill="#F4D3D9"/><circle cx="25" cy="34" r="2.6" fill="#4E1321"/><circle cx="39" cy="34" r="2.6" fill="#4E1321"/><path d="M29 40h6l-3 3z" fill="#8F2D44"/><path d="M32 43c0 3-3 4-5 3M32 43c0 3 3 4 5 3" fill="none" stroke="#4E1321" stroke-width="2" stroke-linecap="round"/><path d="M12 36h7M12 41h7M52 36h-7M52 41h-7" stroke="#4E1321" stroke-width="2" stroke-linecap="round"/></svg>',
+    star: '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 7l7.4 15.2 16.8 2.3-12.2 11.8 2.9 16.7L32 45l-14.9 8 2.9-16.7L7.8 24.5l16.8-2.3z" fill="#B6935B"/><path d="M25 25.5l7-7" stroke="#F6E3C4" stroke-width="2.6" stroke-linecap="round" fill="none"/></svg>',
+    coffee: '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 26h30v14a12 12 0 01-12 12h-6a12 12 0 01-12-12z" fill="#FFFFFF" stroke="#6B1D2F" stroke-width="3.2" stroke-linejoin="round"/><path d="M44 30h7a6 6 0 010 12h-7" fill="none" stroke="#6B1D2F" stroke-width="3.2"/><path d="M20 20c0-3 3-3 3-6M29 20c0-3 3-3 3-6M38 20c0-3 3-3 3-6" fill="none" stroke="#B6935B" stroke-width="2.6" stroke-linecap="round"/><path d="M31 35c1.5 2 4 2 5.5 0" stroke="#8F2D44" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>',
+    ok: '<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="12" width="48" height="34" rx="15" fill="#6B1D2F"/><path d="M24 46l-5 11 14-11z" fill="#6B1D2F"/><text x="32" y="36" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="17" font-weight="800" fill="#FFFFFF" letter-spacing="1">OK</text></svg>'
+  };
+
+  /* ============================================================
+     seed data
+     ============================================================ */
+  function mkMsg(o) {
+    var m = { id: uid(), read: true };
+    for (var k in o) if (Object.prototype.hasOwnProperty.call(o, k)) m[k] = o[k];
+    return m;
+  }
+
+  function seedRooms() {
+    var now = Date.now(), M = 60000, H = 3600000;
+    return {
+      thai: {
+        id: 'thai', name: '태국어 스터디', type: 'group', letter: 'ก', grad: GRADS.thai,
+        subtitle: '크루 아난 · 하주미', members: ['크루 아난', '하주미'],
+        pinned: true, unread: 2,
+        messages: [
+          mkMsg({ from: 'them', who: '크루 아난', text: 'สวัสดีครับ 창유님! เมื่อเช้าเรียนเก่งมากครับ', ko: '안녕하세요 창유님! 오늘 아침 수업 정말 잘하셨어요.', ts: now - 74 * M }),
+          mkMsg({ from: 'them', who: '하주미', text: '전화로 연습했다며ㅋㅋ 나도 저녁에 따라 해볼래', ts: now - 71 * M }),
+          mkMsg({ from: 'me', text: 'ขอบคุณครับ', ko: '감사합니다', ts: now - 70 * M }),
+          mkMsg({ from: 'them', who: '크루 아난', text: 'อันนี้เท่าไรครับ', ko: '이거 얼마예요? — 시장에서 바로 써먹을 수 있어요.', ts: now - 69 * M }),
+          mkMsg({ from: 'them', who: '크루 아난', text: 'แพงไปนะครับ', ko: '너무 비싸요 — 흥정할 때 이렇게 말해 보세요.', ts: now - 67 * M }),
+          mkMsg({ from: 'them', who: '크루 아난', text: 'ลดได้ไหมครับ', ko: '깎아 주실 수 있어요? 내일 아침 3문장도 기대할게요.', ts: now - 66 * M })
+        ]
+      },
+      hajumi: {
+        id: 'hajumi', name: '하주미', type: 'dm', letter: '하', grad: GRADS.hajumi,
+        subtitle: '주말엔 카페 투어 중', friendId: 'hajumi', members: ['하주미'],
+        pinned: false, unread: 1,
+        messages: [
+          mkMsg({ from: 'them', who: '하주미', text: '주말에 시간 돼? 크리스마스 지나고 커피 한 잔 하자', ts: now - 16 * H }),
+          mkMsg({ from: 'me', text: '토요일 오후는 괜찮아', ts: now - 125 * M }),
+          mkMsg({ from: 'them', who: '하주미', text: '오 좋아! 그럼 3시에 볼까?', ts: now - 65 * M })
+        ]
+      },
+      team: {
+        id: 'team', name: 'Cherry 팀 (출시 기획)', type: 'group', letter: 'C', grad: GRADS.team,
+        subtitle: '박도윤 · 이서연 · 김민재', members: ['박도윤', '이서연', '김민재'],
+        pinned: false, unread: 3,
+        messages: [
+          mkMsg({ from: 'them', who: '박도윤', text: '버건디 컬러 시안 3개 올렸어요. 메인은 #6B1D2F로 갔습니다', ts: now - 26 * H }),
+          mkMsg({ from: 'them', who: '이서연', text: '채팅 말풍선 대비 4.5:1 넘는 거 확인했어요', ts: now - 25 * H }),
+          mkMsg({ from: 'them', who: '김민재', text: '출시 카피는 "대화를 와인처럼 깊게" 어때요?', ts: now - 24 * H }),
+          mkMsg({ from: 'them', who: '박도윤', text: '좋네요ㅋㅋ 아이콘은 와인잔으로 가죠', ts: now - 3 * H }),
+          mkMsg({ from: 'them', who: '이서연', text: 'MVP 일정은 이번 주 안에 데모 빌드까지예요', ts: now - 50 * M }),
+          mkMsg({ from: 'them', who: '김민재', text: '스토어 스크린샷은 제가 맡을게요', ts: now - 40 * M }),
+          mkMsg({ from: 'them', who: '박도윤', text: '출시 D-14 체크리스트 곧 공유드릴게요', ts: now - 35 * M })
+        ]
+      },
+      momi: {
+        id: 'momi', name: '몽이 (AI 비서)', type: 'ai', letter: '몽', grad: GRADS.momi,
+        subtitle: 'AI 비서 · 언제든 대화', members: ['몽이'],
+        pinned: false, unread: 0,
+        messages: [
+          mkMsg({ from: 'them', who: '몽이', text: '안녕하세요 창유님! 이 공간은 Cherry 데모예요. 메시지를 보내 보시면 제가 바로 답장드릴게요.', ts: now - 5 * M }),
+          mkMsg({ from: 'them', who: '몽이', text: '사진 첨부, 스티커, 상단 번역 토글도 채팅방에서 바로 써 보실 수 있어요.', ts: now - 4 * M })
+        ]
+      }
+    };
+  }
+
+  /* ============================================================
+     app state
+     ============================================================ */
+  var state = null;
+  var ui = {
+    tab: 'chats',
+    openRoom: null,
+    chatSearchOpen: false,
+    chatQuery: '',
+    lastChatQuery: '',
+    chatListQ: '',
+    friendQ: '',
+    phraseQ: '',
+    stickerOpen: false,
+    pendingPhoto: null,
+    translate: {},
+    typing: {}
+  };
+  var timers = {};
+  var replyCount = {};
+  var sheetPick = [];
+  var TYPING_DELAY = 1150;
+  var REPLY_DELAY = 2500;
+
+  function makeState() {
+    var rooms = seedRooms();
+    var customIds = load('customRooms', []);
+    if (!Array.isArray(customIds)) customIds = [];
+    customIds = customIds.filter(function (id) {
+      var saved = load('room.' + id, null);
+      if (saved && saved.name) {
+        var r = {};
+        for (var k in saved) if (Object.prototype.hasOwnProperty.call(saved, k)) r[k] = saved[k];
+        r.id = id; r.custom = true;
+        if (!Array.isArray(r.messages)) r.messages = [];
+        rooms[id] = r;
+        return true;
+      }
+      return false;
+    });
+    Object.keys(rooms).forEach(function (id) {
+      if (rooms[id].custom) return;
+      var saved = load('room.' + id, null);
+      if (saved && Array.isArray(saved.messages)) {
+        var merged = {};
+        for (var k in rooms[id]) if (Object.prototype.hasOwnProperty.call(rooms[id], k)) merged[k] = rooms[id][k];
+        for (var k2 in saved) if (Object.prototype.hasOwnProperty.call(saved, k2)) merged[k2] = saved[k2];
+        merged.id = id;
+        rooms[id] = merged;
+      }
+    });
+    return { rooms: rooms, customIds: customIds };
+  }
+
+  function saveRoom(id) {
+    var r = state.rooms[id];
+    if (!r) return false;
+    var copy = {};
+    for (var k in r) if (Object.prototype.hasOwnProperty.call(r, k) && k !== 'id') copy[k] = r[k];
+    return save('room.' + id, copy);
+  }
+  function lastMsg(r) { return r.messages && r.messages.length ? r.messages[r.messages.length - 1] : null; }
+  function lastTs(r) { var m = lastMsg(r); return m ? m.ts : (r.createdAt || 0); }
+
+  /* ============================================================
+     tabs & screens
+     ============================================================ */
+  function applyTabUI() {
+    $$('.screen').forEach(function (s) { s.classList.toggle('active', s.id === 'screen-' + ui.tab); });
+    $$('.tab').forEach(function (b) {
+      var on = b.getAttribute('data-tab') === ui.tab;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+  }
+  function setTab(tab) {
+    if (['chats', 'friends', 'translate', 'more'].indexOf(tab) === -1) return;
+    ui.tab = tab;
+    sSave('tab', tab);
+    applyTabUI();
+    if (tab === 'chats') renderChats();
+    if (tab === 'friends') renderFriends();
+    if (tab === 'translate') renderTranslate();
+    if (tab === 'more') renderMore();
+  }
+
+  function updateBadges() {
+    var total = 0;
+    Object.keys(state.rooms).forEach(function (id) { total += (state.rooms[id].unread || 0); });
+    var b = $('#tabBadge');
+    if (b) {
+      b.hidden = total === 0;
+      b.textContent = total > 99 ? '99+' : String(total);
+    }
+  }
+
+  /* ============================================================
+     chat list
+     ============================================================ */
+  function previewText(r) {
+    var m = lastMsg(r);
+    if (!m) return '아직 메시지가 없어요';
+    var prefix = m.from === 'me' ? '나: ' : '';
+    if (m.kind === 'sticker') return prefix + '스티커';
+    if (m.kind === 'image') return prefix + '사진';
+    return prefix + (m.text || '');
+  }
+  function roomMatches(r, q) {
+    if (!q) return true;
+    if (r.name.toLowerCase().indexOf(q) !== -1) return true;
+    for (var i = 0; i < r.messages.length; i++) {
+      var m = r.messages[i];
+      if ((m.text || '').toLowerCase().indexOf(q) !== -1) return true;
+      if ((m.ko || '').toLowerCase().indexOf(q) !== -1) return true;
+      if ((m.who || '').toLowerCase().indexOf(q) !== -1) return true;
+    }
+    return false;
+  }
+  function roomRow(r) {
+    var m = lastMsg(r);
+    var prev = previewText(r);
+    var time = m ? fmtListTime(m.ts) : '';
+    var cnt = r.type === 'group' ? '<span class="room-cnt">' + ((r.members && r.members.length ? r.members.length : 1) + 1) + '</span>' : '';
+    return '<div class="room" role="button" tabindex="0" data-roomid="' + esc(r.id) + '">' +
+      avatarHtml(r.letter, r.grad, 'av-50', r.name) +
+      '<div class="room-main">' +
+        '<div class="room-top">' +
+          (r.pinned ? '<span class="pin-chip" aria-label="고정됨"><svg class="ic"><use href="#i-pin-f"/></svg></span>' : '') +
+          '<span class="room-name">' + esc(r.name) + '</span>' + cnt +
+          '<span class="room-time">' + esc(time) + '</span>' +
+        '</div>' +
+        '<div class="room-bot">' +
+          '<span class="room-prev">' + esc(prev) + '</span>' +
+          (r.unread > 0 ? '<span class="badge">' + (r.unread > 99 ? '99+' : r.unread) + '</span>' : '') +
+        '</div>' +
+      '</div>' +
+      '<button class="icon-btn room-more" type="button" data-roommenu="' + esc(r.id) + '" aria-label="대화 메뉴"><svg class="ic"><use href="#i-more"/></svg></button>' +
+    '</div>';
+  }
+  function renderChats() {
+    var listEl = $('#chatList');
+    if (!listEl) return;
+    var q = ui.chatListQ.trim().toLowerCase();
+    var rooms = Object.keys(state.rooms).map(function (id) { return state.rooms[id]; })
+      .filter(function (r) { return roomMatches(r, q); });
+    rooms.sort(function (a, b) {
+      return ((b.pinned ? 1 : 0) - (a.pinned ? 1 : 0)) || (lastTs(b) - lastTs(a));
+    });
+    if (!rooms.length) {
+      listEl.innerHTML = '<div class="empty"><div class="empty-ic"><svg class="ic"><use href="#i-search"/></svg></div><p>' +
+        (q ? '검색 결과가 없어요' : '아직 대화가 없어요. 오른쪽 위 + 로 시작해 보세요') + '</p></div>';
+      return;
+    }
+    listEl.innerHTML = rooms.map(roomRow).join('');
+  }
+
+  /* ============================================================
+     friends
+     ============================================================ */
+  function friendRow(f) {
+    return '<div class="friend" role="button" tabindex="0" data-friend="' + f.id + '">' +
+      avatarHtml(f.letter, f.grad, 'av-46', f.name) +
+      '<div class="friend-main">' +
+        '<div class="friend-name">' + esc(f.name) +
+          (state.favs[f.id] ? '<span class="fav-mark" aria-label="즐겨찾기"><svg class="ic"><use href="#i-star-f"/></svg></span>' : '') +
+        '</div>' +
+        '<div class="friend-status">' + esc(f.status) + '</div>' +
+      '</div>' +
+    '</div>';
+  }
+  function renderFriends() {
+    var fp = $('#friendProfileStatus');
+    if (fp) fp.textContent = state.status;
+    var listEl = $('#friendList');
+    if (!listEl) return;
+    var q = ui.friendQ.trim().toLowerCase();
+    var list = FRIENDS.filter(function (f) {
+      return !q || f.name.toLowerCase().indexOf(q) !== -1 || f.status.toLowerCase().indexOf(q) !== -1;
+    });
+    if (!list.length) {
+      listEl.innerHTML = '<div class="empty"><div class="empty-ic"><svg class="ic"><use href="#i-users"/></svg></div><p>검색 결과가 없어요</p></div>';
+      return;
+    }
+    var favs = list.filter(function (f) { return state.favs[f.id]; });
+    var rest = list.filter(function (f) { return !state.favs[f.id]; });
+    var html = '';
+    if (favs.length) html += '<div class="sec-title"><span>즐겨찾기</span><span class="sec-n">' + favs.length + '</span></div>' + favs.map(friendRow).join('');
+    if (rest.length) html += '<div class="sec-title"><span>친구</span><span class="sec-n">' + rest.length + '</span></div>' + rest.map(friendRow).join('');
+    listEl.innerHTML = html;
+  }
+
+  /* ============================================================
+     translate tab
+     ============================================================ */
+  function phraseCard(p) {
+    var fav = !!state.phraseFavs[p.id];
+    return '<article class="phrase-card">' +
+      '<div class="phrase-top">' +
+        '<div class="phrase-th">' + esc(p.th) + '</div>' +
+        '<button class="icon-btn star-btn' + (fav ? ' on' : '') + '" type="button" data-star="' + p.id + '" aria-label="' + (fav ? '즐겨찾기 해제' : '즐겨찾기') + '" aria-pressed="' + fav + '"><svg class="ic"><use href="#' + (fav ? 'i-star-f' : 'i-star') + '"/></svg></button>' +
+      '</div>' +
+      '<div class="phrase-ro">' + esc(p.ro) + '</div>' +
+      '<div class="phrase-ko">' + esc(p.ko) + '</div>' +
+      '<div class="phrase-actions">' +
+        '<button class="pill-btn" type="button" data-copy="' + p.id + '"><svg class="ic"><use href="#i-copy"/></svg>복사</button>' +
+        '<button class="pill-btn primary" type="button" data-sendphrase="' + p.id + '"><svg class="ic"><use href="#i-send"/></svg>스터디 방에 보내기</button>' +
+      '</div>' +
+    '</article>';
+  }
+  function renderTranslate() {
+    var listEl = $('#phraseList');
+    if (!listEl) return;
+    var q = ui.phraseQ.trim().toLowerCase();
+    var list = PHRASES.filter(function (p) {
+      return !q || p.th.toLowerCase().indexOf(q) !== -1 || p.ro.toLowerCase().indexOf(q) !== -1 || p.ko.toLowerCase().indexOf(q) !== -1;
+    });
+    if (!list.length) {
+      listEl.innerHTML = '<div class="empty"><div class="empty-ic"><svg class="ic"><use href="#i-translate"/></svg></div><p>찾는 표현이 없어요</p></div>';
+      return;
+    }
+    var favs = list.filter(function (p) { return state.phraseFavs[p.id]; });
+    var rest = list.filter(function (p) { return !state.phraseFavs[p.id]; });
+    var html = '';
+    if (favs.length) html += '<div class="sec-title"><span>즐겨찾기</span><span class="sec-n">' + favs.length + '</span></div>' + favs.map(phraseCard).join('');
+    if (rest.length) html += '<div class="sec-title"><span>' + (favs.length ? '전체 표현' : '자주 쓰는 표현') + '</span><span class="sec-n">' + rest.length + '</span></div>' + rest.map(phraseCard).join('');
+    listEl.innerHTML = html;
+  }
+  function togglePhraseFav(pid) {
+    var on = !state.phraseFavs[pid];
+    state.phraseFavs[pid] = on;
+    if (on) save('phrase.' + pid, true); else drop('phrase.' + pid);
+    renderTranslate();
+    toast(on ? '즐겨찾기에 추가했어요' : '즐겨찾기에서 뺐어요');
+  }
+  function copyPhrase(pid) {
+    var p = PHRASES.filter(function (x) { return x.id === pid; })[0];
+    if (!p) return;
+    openSheet(
+      '<h2>표현 복사</h2>' +
+      '<p class="sub">아래 태국어를 길게 눌러 선택한 뒤 복사하세요.</p>' +
+      '<div class="copy-box" id="copyBox">' + esc(p.th) + '</div>' +
+      '<p class="copy-ro">' + esc(p.ro) + ' · ' + esc(p.ko) + '</p>' +
+      '<div class="sheet-actions"><button class="btn btn-primary" type="button" data-sheet-close>확인</button></div>'
+    );
+  }
+  function sendPhraseToStudy(pid) {
+    var p = PHRASES.filter(function (x) { return x.id === pid; })[0];
+    if (!p) return;
+    if (!state.rooms['thai']) { toast('태국어 스터디 방이 없어요'); return; }
+    openRoom('thai');
+    var inp = $('#msgInput');
+    if (inp) { inp.value = p.th; autoGrow(); updateSendState(); }
+    toast('태국어 스터디 방에 붙여넣었어요. 보내기를 눌러 보세요');
+    setTimeout(function () { var i = $('#msgInput'); if (i) i.focus(); }, 280);
+  }
+
+  /* ============================================================
+     more tab
+     ============================================================ */
+  function renderMore() {
+    var ms = $('#moreStatus');
+    if (ms) ms.textContent = state.status;
+    var sw = $('#notifySwitch');
+    if (sw) {
+      sw.classList.toggle('on', !!state.notify);
+      sw.setAttribute('aria-checked', state.notify ? 'true' : 'false');
+    }
+    var th = document.documentElement.getAttribute('data-theme');
+    $$('[data-theme-set]').forEach(function (b) {
+      var on = b.getAttribute('data-theme-set') === th;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+  }
+  function setTheme(t, skipSave) {
+    t = t === 'dark' ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', t);
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', t === 'dark' ? '#140B0F' : '#FFFFFF');
+    if (!skipSave) save('theme', t);
+    renderMore();
+  }
+  function toggleNotify() {
+    state.notify = !state.notify;
+    save('notify', state.notify);
+    renderMore();
+    toast(state.notify ? '알림을 켰어요' : '알림을 껐어요');
+  }
+
+  /* ============================================================
+     chat room
+     ============================================================ */
+  function roomHasKo(r) {
+    for (var i = 0; i < r.messages.length; i++) if (r.messages[i].ko) return true;
+    return false;
+  }
+
+  function renderChatHead() {
+    var r = state.rooms[ui.openRoom];
+    if (!r) return;
+    var hasKo = roomHasKo(r);
+    var tr = !!ui.translate[r.id];
+    var sub = r.subtitle || (r.type === 'group' && r.members ? r.members.join(' · ') : '');
+    $('#chatHead').innerHTML =
+      '<button class="icon-btn" type="button" data-action="back" aria-label="뒤로 가기"><svg class="ic"><use href="#i-back"/></svg></button>' +
+      avatarHtml(r.letter, r.grad, 'av-36', r.name) +
+      '<div class="chat-title">' +
+        '<div class="chat-name">' + esc(r.name) + '</div>' +
+        '<div class="chat-sub">' + esc(sub) + '</div>' +
+      '</div>' +
+      '<div class="chat-actions">' +
+        (hasKo ? '<button class="icon-btn tr-btn' + (tr ? ' on' : '') + '" type="button" data-action="translate" aria-label="실시간 번역 보기" aria-pressed="' + tr + '"><svg class="ic"><use href="#i-translate"/></svg></button>' : '') +
+        '<button class="icon-btn' + (ui.chatSearchOpen ? ' on-soft' : '') + '" type="button" data-action="chatsearch" aria-label="대화 검색"><svg class="ic"><use href="#i-search"/></svg></button>' +
+        '<button class="icon-btn" type="button" data-action="roommenu" aria-label="대화 메뉴"><svg class="ic"><use href="#i-more"/></svg></button>' +
+      '</div>';
+    var banner = $('#transBanner');
+    if (hasKo && tr) {
+      banner.hidden = false;
+      banner.innerHTML = '<svg class="ic"><use href="#i-translate"/></svg><span>실시간 번역 켜짐 · 태국어 → 한국어</span>';
+    } else {
+      banner.hidden = true;
+    }
+  }
+
+  function renderChatSearch() {
+    var bar = $('#chatSearchBar');
+    bar.hidden = !ui.chatSearchOpen;
+    if (ui.chatSearchOpen) {
+      var inp = $('#chatSearchInput');
+      if (inp && inp.value !== ui.chatQuery) inp.value = ui.chatQuery;
+    }
+  }
+
+  function bubbleInner(m, q, thaiOn) {
+    if (m.kind === 'sticker') {
+      return '<div class="sticker-msg">' + (STICKERS[m.sticker] || STICKERS.heart) + '</div>';
+    }
+    if (m.kind === 'image') {
+      return '<img src="' + m.img + '" alt="첨부한 사진">';
+    }
+    var html = highlight(m.text, q);
+    if (thaiOn && m.ko) {
+      html += '<div class="trans"><span class="trans-tag">번역</span>' + highlight(m.ko, q) + '</div>';
+    }
+    return html;
+  }
+
+  function msgHtml(m, room, q) {
+    var thaiOn = !!ui.translate[room.id];
+    var cls = 'bubble' + (m.kind ? ' ' + m.kind : '');
+    if (m.from === 'me') {
+      return '<div class="msg me" data-mid="' + m.id + '">' +
+        '<div class="msg-col"><div class="bubble-row">' +
+          '<div class="meta"><span class="mtime">' + fmtTime(m.ts) + '</span>' +
+            '<span class="mread' + (m.read ? '' : ' unread') + '">' + (m.read ? '읽음' : '<svg class="mread-star" viewBox="0 0 24 24" role="img" aria-label="안 읽음"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-.9z" fill="#F5C518" stroke="#C89B00" stroke-width="1.3" stroke-linejoin="round"/></svg>') + '</span></div>' +
+          '<div class="' + cls + '">' + bubbleInner(m, q, thaiOn) + '</div>' +
+        '</div></div>' +
+      '</div>';
+    }
+    var person = personByName(m.who) || { letter: room.letter, grad: room.grad };
+    var showSender = room.type === 'group';
+    return '<div class="msg them' + (showSender && m.who ? ' has-sender' : '') + '" data-mid="' + m.id + '">' +
+      avatarHtml(person.letter, person.grad, 'av-34', person.name || m.who || '') +
+      '<div class="msg-col">' +
+        (showSender && m.who ? '<div class="sender">' + esc(m.who) + '</div>' : '') +
+        '<div class="bubble-row">' +
+          '<div class="' + cls + '">' + bubbleInner(m, q, thaiOn) + '</div>' +
+          '<div class="meta"><span class="mtime">' + fmtTime(m.ts) + '</span></div>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
+  }
+
+  function typingHtml(room, name) {
+    var p = personByName(name) || { letter: room.letter, grad: room.grad };
+    var label = room.type === 'group' && name ? esc(name) + ' 님이 입력 중' : '입력 중';
+    return '<div class="msg them typing has-sender">' +
+      avatarHtml(p.letter, p.grad, 'av-34', name || '') +
+      '<div class="msg-col">' +
+        '<div class="sender">' + label + '</div>' +
+        '<div class="bubble-row"><div class="bubble typing-bubble"><i></i><i></i><i></i></div></div>' +
+      '</div>' +
+    '</div>';
+  }
+
+  function scrollBottom() {
+    var box = $('#msgs');
+    if (box) box.scrollTop = box.scrollHeight;
+  }
+
+  function renderMessages(opts) {
+    opts = opts || {};
+    var r = state.rooms[ui.openRoom];
+    if (!r) return;
+    var box = $('#msgs');
+    var wasNearBottom = (box.scrollHeight - box.scrollTop - box.clientHeight) < 110;
+    var prevTop = box.scrollTop;
+    var q = ui.chatQuery.trim().toLowerCase();
+    var html = '';
+    var prevKey = '';
+    var matches = 0;
+    r.messages.forEach(function (m) {
+      var k = dkey(m.ts);
+      if (k !== prevKey) {
+        html += '<div class="date-chip">' + fmtDateChip(m.ts) + '</div>';
+        prevKey = k;
+      }
+      if (q) {
+        matches += countIn(m.text, q) + countIn(m.ko, q);
+      }
+      html += msgHtml(m, r, q);
+    });
+    if (ui.typing[r.id]) html += typingHtml(r, ui.typing[r.id]);
+    if (!r.messages.length && !ui.typing[r.id]) {
+      html = '<div class="empty-chat"><div class="empty-ic"><svg class="ic"><use href="#i-chat"/></svg></div><p>첫 메시지를 보내 대화를 시작해 보세요</p></div>';
+    }
+    box.innerHTML = html;
+
+    var countEl = $('#chatSearchCount');
+    if (countEl) countEl.textContent = q ? (matches ? matches + '개' : '없음') : '';
+
+    if (q) {
+      if (q !== ui.lastChatQuery) {
+        var mk = box.querySelector('mark');
+        if (mk) mk.scrollIntoView({ block: 'center' });
+      }
+    } else if (opts.bottom || wasNearBottom) {
+      scrollBottom();
+    } else {
+      box.scrollTop = prevTop;
+    }
+    ui.lastChatQuery = q;
+  }
+
+  function renderPhotoPreview() {
+    var el = $('#photoPreview');
+    if (!el) return;
+    if (!ui.pendingPhoto) {
+      el.hidden = true; el.innerHTML = '';
+    } else {
+      el.hidden = false;
+      el.innerHTML = '<img src="' + ui.pendingPhoto + '" alt="첨부 사진 미리보기">' +
+        '<span class="pv-label">사진 첨부됨</span>' +
+        '<button class="icon-btn" type="button" data-action="drop-photo" aria-label="첨부 취소"><svg class="ic"><use href="#i-x"/></svg></button>';
+    }
+    updateSendState();
+  }
+  function renderStickerTray() {
+    var tray = $('#stickerTray');
+    if (tray) tray.classList.toggle('open', !!ui.stickerOpen);
+  }
+  function renderComposer() {
+    var r = state.rooms[ui.openRoom];
+    var inp = $('#msgInput');
+    if (inp && r) inp.placeholder = r.id === 'thai' ? '메시지 입력 (태국어도 OK)' : '메시지 입력';
+    renderPhotoPreview();
+    renderStickerTray();
+  }
+  function updateSendState() {
+    var inp = $('#msgInput');
+    var btn = $('#btnSend');
+    if (!inp || !btn) return;
+    btn.disabled = !(inp.value.trim().length > 0 || !!ui.pendingPhoto);
+  }
+  function autoGrow() {
+    var inp = $('#msgInput');
+    if (!inp) return;
+    inp.style.height = 'auto';
+    inp.style.height = Math.min(inp.scrollHeight, 112) + 'px';
+  }
+
+  function openRoom(id, restoring) {
+    var r = state.rooms[id];
+    if (!r) return;
+    ui.openRoom = id;
+    ui.chatSearchOpen = false;
+    ui.chatQuery = '';
+    ui.lastChatQuery = '';
+    ui.stickerOpen = false;
+    ui.pendingPhoto = null;
+    if (!restoring) sSave('room', id);
+    if (r.unread && !restoring) {
+      r.unread = 0;
+      saveRoom(id);
+    }
+    document.body.classList.add('in-chat');
+    var chat = $('#chatRoom');
+    chat.classList.add('open');
+    chat.setAttribute('aria-hidden', 'false');
+    renderChatHead();
+    renderChatSearch();
+    renderComposer();
+    var inp = $('#msgInput');
+    if (inp) { inp.value = ''; autoGrow(); }
+    updateSendState();
+    renderMessages({ bottom: true });
+    updateBadges();
+    renderChats();
+    requestAnimationFrame(scrollBottom);
+  }
+
+  function closeChat() {
+    ui.openRoom = null;
+    sDrop('room');
+    document.body.classList.remove('in-chat');
+    var chat = $('#chatRoom');
+    chat.classList.remove('open');
+    chat.setAttribute('aria-hidden', 'true');
+    ui.stickerOpen = false;
+    ui.pendingPhoto = null;
+    ui.chatSearchOpen = false;
+    ui.chatQuery = '';
+    if (state) { renderChats(); updateBadges(); }
+  }
+
+  /* ---------- reply simulation ---------- */
+  var THAI_REPLIES = [
+    { who: '크루 아난', text: 'ครับ ๆ เข้าใจแล้วครับ', ko: '네, 알겠어요' },
+    { who: '크루 아난', text: 'เก่งมากครับ วันนี้ใช้ได้เลย', ko: '정말 잘하셨어요. 오늘 바로 써먹을 수 있어요' },
+    { who: '크루 아난', text: 'ออกเสียงชัดมากครับ', ko: '발음이 아주 또렷해요' },
+    { who: '크루 아난', text: 'ลองพูดอีกครั้งนะครับ', ko: '한 번 더 말해 볼까요?' },
+    { who: '크루 아난', text: 'แล้วเจอกันใหม่นะครับ', ko: '또 만나요' }
+  ];
+  var HAJUMI_THAI = [
+    'ㅋㅋ 발음 좋다! 나도 내일 아침에 따라 해볼게',
+    '오 방금 거 완전 현지인 같았어ㅋㅋ',
+    '좋아! 내일 7시 3문장 기대할게'
+  ];
+  var HAJUMI_REPLIES = [
+    'ㅋㅋㅋ 그러니까', '오 좋다! 그렇게 하자', '맞아 맞아 나도 그렇게 생각했어',
+    '응응, 토요일 3시 잊지 마ㅋㅋ', '좋아ㅋㅋ 그때 얘기하자'
+  ];
+  var TEAM_REPLIES = [
+    { who: '박도윤', text: '좋아요, 그 방향으로 시안 잡아볼게요' },
+    { who: '이서연', text: '확인! 일정표에 바로 반영할게요' },
+    { who: '김민재', text: '좋네요ㅋㅋ 출시 카피에 녹여볼게요' },
+    { who: '박도윤', text: '컬러 팔레트에 추가해 둘게요' },
+    { who: '이서연', text: '데모 빌드에 넣어볼게요' },
+    { who: '김민재', text: '체크리스트에 적어 둘게요' }
+  ];
+  var MOMI_REPLIES = [
+    '네, 확인했어요! 필요하시면 언제든 말씀해 주세요.',
+    '그건 제가 정리해서 알려드릴게요.',
+    '좋아요. 다음에 또 불러 주세요!',
+    '알겠습니다. 제가 챙겨 둘게요.'
+  ];
+  var FRIEND_REPLIES = [
+    'ㅋㅋㅋ 진짜?', '오 그래? 알겠어!', '좋아 좋아, 나중에 얘기하자', '응! 무슨 일 있어?'
+  ];
+
+  function mkReply(who, text, ko) {
+    var m = { id: uid(), from: 'them', who: who, text: text, ts: Date.now(), read: true };
+    if (ko) m.ko = ko;
+    return m;
+  }
+  function lastMeKind(room) {
+    for (var i = room.messages.length - 1; i >= 0; i--) {
+      if (room.messages[i].from === 'me') return room.messages[i].kind || null;
+    }
+    return null;
+  }
+  function replySpeaker(room) {
+    var n = (replyCount[room.id] || 0) + 1;
+    if (room.id === 'thai') return n % 3 === 0 ? '하주미' : '크루 아난';
+    if (room.id === 'team') return TEAM_REPLIES[(n - 1) % TEAM_REPLIES.length].who;
+    if (room.id === 'hajumi') return '하주미';
+    if (room.type === 'ai') return '몽이';
+    if (room.type === 'group') {
+      var ms = (room.members && room.members.length) ? room.members : ['몽이'];
+      return ms[(n - 1) % ms.length];
+    }
+    if (room.friendId === 'anan') return '크루 아난';
+    var f = FRIENDS.filter(function (x) { return x.id === room.friendId; })[0];
+    if (f) return f.name;
+    return (room.members && room.members[0]) || room.name;
+  }
+  function nextReply(room) {
+    var n = (replyCount[room.id] = (replyCount[room.id] || 0) + 1);
+    var kind = lastMeKind(room);
+
+    if (room.id === 'thai') {
+      if (kind === 'sticker') return mkReply('크루 아난', 'น่ารักมากครับ', '너무 귀여워요');
+      if (kind === 'image') return mkReply('크루 아난', 'รูปสวยมากครับ', '사진 정말 예뻐요');
+      if (n % 3 === 0) return mkReply('하주미', HAJUMI_THAI[(Math.floor(n / 3) - 1) % HAJUMI_THAI.length]);
+      var t = THAI_REPLIES[(n - 1) % THAI_REPLIES.length];
+      return mkReply(t.who, t.text, t.ko);
+    }
+    if (room.id === 'hajumi') {
+      if (kind === 'sticker') return mkReply('하주미', 'ㅋㅋㅋ 귀엽다');
+      if (kind === 'image') return mkReply('하주미', '오 사진 잘 받았어! 분위기 좋다');
+      return mkReply('하주미', HAJUMI_REPLIES[(n - 1) % HAJUMI_REPLIES.length]);
+    }
+    if (room.type === 'ai') {
+      if (kind === 'sticker') return mkReply('몽이', '스티커도 잘 받았어요!');
+      if (kind === 'image') return mkReply('몽이', '사진 잘 봤어요. 멋지네요!');
+      return mkReply('몽이', MOMI_REPLIES[(n - 1) % MOMI_REPLIES.length]);
+    }
+    if (room.id === 'team') {
+      if (kind === 'sticker') return mkReply('박도윤', 'ㅋㅋㅋ 귀엽네요');
+      if (kind === 'image') return mkReply('이서연', '사진 확인했어요! 좋은데요');
+      var tr = TEAM_REPLIES[(n - 1) % TEAM_REPLIES.length];
+      return mkReply(tr.who, tr.text);
+    }
+    if (room.type === 'group') {
+      var members = (room.members && room.members.length) ? room.members : ['몽이'];
+      var who = members[(n - 1) % members.length];
+      if (kind === 'sticker') return mkReply(who, 'ㅋㅋㅋ 귀엽다');
+      if (kind === 'image') return mkReply(who, '오 사진 잘 받았어!');
+      if (who === '몽이') return mkReply('몽이', MOMI_REPLIES[(n - 1) % MOMI_REPLIES.length]);
+      return mkReply(who, FRIEND_REPLIES[(n - 1) % FRIEND_REPLIES.length]);
+    }
+    // 1:1
+    if (room.friendId === 'anan') {
+      var th = THAI_REPLIES[(n - 1) % THAI_REPLIES.length];
+      if (kind === 'sticker') return mkReply('크루 아난', 'น่ารักมากครับ', '너무 귀여워요');
+      return mkReply('크루 아난', th.text, th.ko);
+    }
+    var nm = replySpeaker(room);
+    if (kind === 'sticker') return mkReply(nm, 'ㅋㅋㅋ 귀엽다');
+    if (kind === 'image') return mkReply(nm, '오 사진 잘 받았어!');
+    return mkReply(nm, FRIEND_REPLIES[(n - 1) % FRIEND_REPLIES.length]);
+  }
+
+  function markMeRead(roomId) {
+    var r = state.rooms[roomId];
+    if (!r) return;
+    var changed = false;
+    r.messages.forEach(function (m) {
+      if (m.from === 'me' && !m.read) { m.read = true; changed = true; }
+    });
+    if (changed) saveRoom(roomId);
+  }
+
+  function scheduleReply(roomId) {
+    if (!state.rooms[roomId]) return;
+    var tm = timers[roomId] || (timers[roomId] = {});
+    clearTimeout(tm.read); clearTimeout(tm.typing); clearTimeout(tm.reply);
+    tm.read = setTimeout(function () {
+      markMeRead(roomId);
+      if (ui.openRoom === roomId) renderMessages();
+    }, 650);
+    tm.typing = setTimeout(function () {
+      var r2 = state.rooms[roomId];
+      if (!r2) return;
+      ui.typing[roomId] = replySpeaker(r2);
+      if (ui.openRoom === roomId) renderMessages();
+    }, TYPING_DELAY);
+    tm.reply = setTimeout(function () {
+      var r2 = state.rooms[roomId];
+      if (!r2) return;
+      delete ui.typing[roomId];
+      var reply = nextReply(r2);
+      r2.messages.push(reply);
+      if (ui.openRoom !== roomId) r2.unread = (r2.unread || 0) + 1;
+      saveRoom(roomId);
+      if (ui.openRoom === roomId) renderMessages({ bottom: true });
+      renderChats();
+      updateBadges();
+    }, REPLY_DELAY);
+  }
+
+  /* ---------- sending ---------- */
+  function sendCurrent() {
+    var r = state.rooms[ui.openRoom];
+    if (!r) return;
+    var input = $('#msgInput');
+    var text = input.value.replace(/\s+$/, '');
+    var hasPhoto = !!ui.pendingPhoto;
+    if (!text && !hasPhoto) return;
+    var now = Date.now();
+    if (hasPhoto) {
+      r.messages.push({ id: uid(), from: 'me', kind: 'image', img: ui.pendingPhoto, text: '', ts: now, read: false });
+      ui.pendingPhoto = null;
+      renderPhotoPreview();
+    }
+    if (text) {
+      r.messages.push({ id: uid(), from: 'me', text: text, ts: now + (hasPhoto ? 1 : 0), read: false });
+      input.value = '';
+      autoGrow();
+      updateSendState();
+    }
+    ui.stickerOpen = false;
+    renderStickerTray();
+    saveRoom(r.id);
+    renderMessages({ bottom: true });
+    renderChats();
+    updateBadges();
+    scheduleReply(r.id);
+  }
+
+  function sendSticker(sid) {
+    var r = state.rooms[ui.openRoom];
+    if (!r) return;
+    r.messages.push({ id: uid(), from: 'me', kind: 'sticker', sticker: sid, text: '', ts: Date.now(), read: false });
+    ui.stickerOpen = false;
+    renderStickerTray();
+    saveRoom(r.id);
+    renderMessages({ bottom: true });
+    renderChats();
+    updateBadges();
+    scheduleReply(r.id);
+  }
+
+  function compressImage(file) {
+    return new Promise(function (resolve, reject) {
+      var url = URL.createObjectURL(file);
+      var img = new Image();
+      img.onload = function () {
+        try {
+          var MAXD = 900;
+          var w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+          if (!w || !h) { URL.revokeObjectURL(url); reject(new Error('bad image')); return; }
+          var s = Math.min(1, MAXD / Math.max(w, h));
+          w = Math.max(1, Math.round(w * s)); h = Math.max(1, Math.round(h * s));
+          var c = document.createElement('canvas');
+          c.width = w; c.height = h;
+          var ctx = c.getContext('2d');
+          ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, w, h);
+          ctx.drawImage(img, 0, 0, w, h);
+          var q = 0.72;
+          var out = c.toDataURL('image/jpeg', q);
+          while (out.length > 520000 && q > 0.35) { q -= 0.12; out = c.toDataURL('image/jpeg', q); }
+          URL.revokeObjectURL(url);
+          resolve(out);
+        } catch (err) { URL.revokeObjectURL(url); reject(err); }
+      };
+      img.onerror = function () { URL.revokeObjectURL(url); reject(new Error('load fail')); };
+      img.src = url;
+    });
+  }
+
+  function onFilePick(e) {
+    var f = e.target.files && e.target.files[0];
+    e.target.value = '';
+    if (!f) return;
+    if (f.type && f.type.indexOf('image') !== 0) { toast('이미지 파일만 첨부할 수 있어요'); return; }
+    compressImage(f).then(function (dataUrl) {
+      ui.pendingPhoto = dataUrl;
+      renderPhotoPreview();
+      scrollBottom();
+    }, function () {
+      toast('사진을 불러오지 못했어요');
+    });
+  }
+
+  /* ============================================================
+     sheets
+     ============================================================ */
+  var sheetOpen = false;
+  function openSheet(html) {
+    var layer = $('#sheetLayer');
+    $('#sheet').innerHTML = '<div class="grip"></div>' + html;
+    layer.classList.add('open');
+    layer.setAttribute('aria-hidden', 'false');
+    sheetOpen = true;
+    var sh = $('#sheet');
+    if (sh) sh.scrollTop = 0;
+  }
+  function closeSheet() {
+    var layer = $('#sheetLayer');
+    layer.classList.remove('open');
+    layer.setAttribute('aria-hidden', 'true');
+    sheetOpen = false;
+    sheetPick = [];
+  }
+
+  function openRoomMenu(id) {
+    var r = state.rooms[id];
+    if (!r) return;
+    var del = r.custom
+      ? '<button class="sheet-item danger" type="button" data-action="delroom" data-rid="' + esc(id) + '"><svg class="ic"><use href="#i-trash"/></svg>대화방 삭제</button>'
+      : '';
+    var sub = r.type === 'group'
+      ? ((r.members && r.members.length ? r.members.length : 1) + 1) + '명 참여 중'
+      : (r.type === 'ai' ? 'AI 비서 대화' : '1:1 대화');
+    openSheet(
+      '<h2>' + esc(r.name) + '</h2>' +
+      '<p class="sub">' + esc(sub) + '</p>' +
+      '<div class="sheet-list">' +
+        '<button class="sheet-item" type="button" data-action="pin" data-rid="' + esc(id) + '"><svg class="ic"><use href="#i-pin"/></svg>' + (r.pinned ? '고정 해제' : '위에 고정') + '</button>' +
+        '<button class="sheet-item" type="button" data-action="read" data-rid="' + esc(id) + '"><svg class="ic"><use href="#i-check"/></svg>모두 읽음 처리</button>' +
+        del +
+        '<button class="sheet-item" type="button" data-sheet-close><svg class="ic"><use href="#i-x"/></svg>닫기</button>' +
+      '</div>'
+    );
+  }
+
+  function togglePin(id) {
+    var r = state.rooms[id];
+    if (!r) return;
+    r.pinned = !r.pinned;
+    saveRoom(id);
+    closeSheet();
+    renderChats();
+    toast(r.pinned ? '대화를 위에 고정했어요' : '고정을 풀었어요');
+  }
+  function markReadAction(id) {
+    var r = state.rooms[id];
+    if (!r) return;
+    r.unread = 0;
+    saveRoom(id);
+    closeSheet();
+    renderChats();
+    updateBadges();
+    toast('모두 읽음 처리했어요');
+  }
+  function deleteRoom(id) {
+    var r = state.rooms[id];
+    if (!r || !r.custom) return;
+    delete state.rooms[id];
+    drop('room.' + id);
+    state.customIds = state.customIds.filter(function (x) { return x !== id; });
+    save('customRooms', state.customIds);
+    if (ui.openRoom === id) closeChat();
+    closeSheet();
+    renderChats();
+    updateBadges();
+    toast('대화방을 삭제했어요');
+  }
+
+  function openNewChatSheet() {
+    sheetPick = [];
+    openSheet(
+      '<h2>새 대화방</h2>' +
+      '<p class="sub">이름을 정하거나 친구를 골라 대화를 시작하세요. 한 명만 고르면 1:1 대화가 열려요.</p>' +
+      '<input class="field" id="newRoomName" type="text" maxlength="30" placeholder="대화방 이름 (예: 주말 모임)" autocomplete="off">' +
+      '<div class="pick-label">친구 고르기</div>' +
+      '<div class="pick-grid" id="pickGrid">' +
+        FRIENDS.map(function (f) {
+          return '<button class="pick" type="button" data-action="pick-friend" data-fid="' + f.id + '" aria-pressed="false">' +
+            avatarHtml(f.letter, f.grad, 'av-28') + '<span>' + esc(f.name) + '</span></button>';
+        }).join('') +
+      '</div>' +
+      '<div class="sheet-actions">' +
+        '<button class="btn btn-ghost" type="button" data-sheet-close>취소</button>' +
+        '<button class="btn btn-primary" type="button" data-action="create-room">만들기</button>' +
+      '</div>'
+    );
+  }
+  function togglePickFriend(fid) {
+    var i = sheetPick.indexOf(fid);
+    if (i === -1) sheetPick.push(fid); else sheetPick.splice(i, 1);
+    $$('#pickGrid .pick').forEach(function (b) {
+      var on = sheetPick.indexOf(b.getAttribute('data-fid')) !== -1;
+      b.classList.toggle('picked', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  function createRoomFromSheet() {
+    var input = $('#newRoomName');
+    var name = input ? input.value.trim() : '';
+    var picked = sheetPick.slice();
+    if (!name && !picked.length) { toast('대화방 이름을 입력하거나 친구를 골라 주세요'); return; }
+    if (picked.length === 1 && !name) {
+      closeSheet();
+      startFriendChat(picked[0]);
+      return;
+    }
+    var id = 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+    var now = Date.now();
+    var room;
+    if (!picked.length) {
+      room = {
+        id: id, custom: true, name: name, type: 'group', letter: '몽', grad: GRADS.momi,
+        subtitle: '몽이', members: ['몽이'], pinned: false, unread: 0, createdAt: now,
+        messages: [mkMsg({ from: 'them', who: '몽이', text: '새 대화방이 열렸어요. 편하게 이야기해 주세요!', ts: now })]
+      };
+    } else {
+      var fs = picked.map(function (fid) { return FRIENDS.filter(function (f) { return f.id === fid; })[0]; })
+        .filter(function (f) { return !!f; });
+      var first = fs[0];
+      var isDM = fs.length === 1;
+      var rname = name || (isDM ? first.name : first.name + ' 외 ' + (fs.length - 1) + '명');
+      room = {
+        id: id, custom: true, name: rname, type: isDM ? 'dm' : 'group',
+        letter: first.letter, grad: first.grad,
+        subtitle: fs.map(function (f) { return f.name; }).join(' · '),
+        members: fs.map(function (f) { return f.name; }),
+        friendId: isDM ? first.id : null, pinned: false, unread: 0, createdAt: now,
+        messages: [mkMsg({
+          from: 'them', who: first.name,
+          text: isDM ? '안녕! 무슨 일이야?' : '다들 안녕! 여기서 이야기해요.',
+          ts: now
+        })]
+      };
+    }
+    state.rooms[id] = room;
+    state.customIds.push(id);
+    save('customRooms', state.customIds);
+    saveRoom(id);
+    closeSheet();
+    renderChats();
+    updateBadges();
+    openRoom(id);
+  }
+
+  function ensureFriendRoom(fid) {
+    var f = FRIENDS.filter(function (x) { return x.id === fid; })[0];
+    if (!f) return null;
+    var rid = f.roomId || ('dm-' + fid);
+    if (state.rooms[rid]) return rid;
+    var now = Date.now();
+    state.rooms[rid] = {
+      id: rid, custom: true, name: f.name, type: 'dm', letter: f.letter, grad: f.grad,
+      subtitle: f.status, members: [f.name], friendId: f.id, pinned: false, unread: 0, createdAt: now,
+      messages: [mkMsg({ from: 'them', who: f.name, text: '안녕! 무슨 일이야?', ts: now })]
+    };
+    state.customIds.push(rid);
+    save('customRooms', state.customIds);
+    saveRoom(rid);
+    return rid;
+  }
+  function startFriendChat(fid) {
+    closeSheet();
+    var rid = ensureFriendRoom(fid);
+    if (rid) openRoom(rid);
+  }
+  function openFriendSheet(fid) {
+    var f = FRIENDS.filter(function (x) { return x.id === fid; })[0];
+    if (!f) return;
+    var fav = !!state.favs[fid];
+    openSheet(
+      '<div class="friend-hero">' +
+        avatarHtml(f.letter, f.grad, 'av-76', f.name) +
+        '<div class="friend-hero-name">' + esc(f.name) + '</div>' +
+        '<div class="friend-hero-status">' + esc(f.status) + '</div>' +
+      '</div>' +
+      '<div class="sheet-actions">' +
+        '<button class="btn btn-ghost" type="button" data-favtoggle="' + f.id + '"><svg class="ic"><use href="#' + (fav ? 'i-star-f' : 'i-star') + '"/></svg>' + (fav ? '즐겨찾기 해제' : '즐겨찾기') + '</button>' +
+        '<button class="btn btn-primary" type="button" data-chatfriend="' + f.id + '"><svg class="ic"><use href="#i-chat"/></svg>1:1 대화</button>' +
+      '</div>'
+    );
+  }
+  function toggleFriendFav(fid) {
+    var on = !state.favs[fid];
+    state.favs[fid] = on;
+    save('fav.' + fid, on);
+    renderFriends();
+    openFriendSheet(fid);
+    toast(on ? '즐겨찾기에 추가했어요' : '즐겨찾기에서 뺐어요');
+  }
+
+  function openStatusSheet() {
+    openSheet(
+      '<h2>상태메시지</h2>' +
+      '<p class="sub">친구들에게 보여지는 한 줄 소개예요.</p>' +
+      '<textarea class="field" id="statusInput" rows="2" maxlength="40" placeholder="상태메시지를 입력하세요">' + esc(state.status) + '</textarea>' +
+      '<div class="sheet-actions">' +
+        '<button class="btn btn-ghost" type="button" data-sheet-close>취소</button>' +
+        '<button class="btn btn-primary" type="button" data-action="save-status">저장</button>' +
+      '</div>'
+    );
+    var ta = $('#statusInput');
+    if (ta) { ta.focus(); try { ta.setSelectionRange(ta.value.length, ta.value.length); } catch (e) {} }
+  }
+  function saveStatusFromSheet() {
+    var ta = $('#statusInput');
+    if (!ta) return;
+    var v = ta.value.replace(/\s+/g, ' ').trim().slice(0, 40);
+    state.status = v || '상태메시지가 없어요';
+    save('profile.status', state.status);
+    closeSheet();
+    renderFriends();
+    renderMore();
+    toast('상태메시지를 저장했어요');
+  }
+
+  function openRoadmapSheet() {
+    openSheet(
+      '<h2>출시용 MVP 로드맵</h2>' +
+      '<p class="sub">Cherry가 데모에서 출시까지 가는 세 단계예요.</p>' +
+      '<ol class="road">' +
+        '<li class="road-item done"><span class="road-step">지금 · 데모</span><b>핵심 메신저 경험</b><p>친구 · 대화 · 번역 · 더보기 4탭, 1:1·그룹 채팅, 자동 답장과 읽음 표시, 스티커·사진, 버건디 라이트와 와인 다크</p></li>' +
+        '<li class="road-item"><span class="road-step">다음 · 베타</span><b>계정과 실시간 연결</b><p>로그인과 프로필 동기화, 실시간 메시지, 푸시 알림, 대화 백업</p></li>' +
+        '<li class="road-item"><span class="road-step">출시</span><b>스토어 배포</b><p>iOS·Android 앱 스토어 등록, 그룹 통화, 태국어 자동 인식 번역</p></li>' +
+      '</ol>' +
+      '<div class="spec-grid">' +
+        '<div><span>앱 이름</span><b>Cherry</b></div>' +
+        '<div><span>메인 컬러</span><b>#6B1D2F</b></div>' +
+        '<div><span>폰트</span><b>Pretendard · Bodoni Moda</b></div>' +
+        '<div><span>테마</span><b>버건디 라이트 · 와인 다크</b></div>' +
+      '</div>' +
+      '<div class="sheet-actions"><button class="btn btn-primary" type="button" data-sheet-close>확인</button></div>'
+    );
+  }
+
+  function openResetSheet() {
+    openSheet(
+      '<h2>대화 초기화</h2>' +
+      '<p class="sub">보낸 메시지, 사진, 스티커, 새로 만든 대화방이 처음 상태로 돌아가요. 테마와 상태메시지, 즐겨찾기는 그대로예요.</p>' +
+      '<div class="sheet-actions">' +
+        '<button class="btn btn-ghost" type="button" data-sheet-close>취소</button>' +
+        '<button class="btn btn-danger" type="button" data-action="reset-do">초기화</button>' +
+      '</div>'
+    );
+  }
+  function doReset() {
+    Object.keys(state.rooms).forEach(function (id) { drop('room.' + id); });
+    state.customIds.forEach(function (id) { drop('room.' + id); });
+    drop('customRooms');
+    Object.keys(timers).forEach(function (rid) {
+      clearTimeout(timers[rid].read); clearTimeout(timers[rid].typing); clearTimeout(timers[rid].reply);
+    });
+    timers = {};
+    replyCount = {};
+    ui.typing = {};
+    state.rooms = seedRooms();
+    state.customIds = [];
+    ui.translate = { thai: true };
+    sSave('translate', ui.translate);
+    sDrop('room');
+    ui.openRoom = null;
+    document.body.classList.remove('in-chat');
+    $('#chatRoom').classList.remove('open');
+    $('#chatRoom').setAttribute('aria-hidden', 'true');
+    closeSheet();
+    renderAll();
+    toast('대화를 처음 상태로 되돌렸어요');
+  }
+
+  /* ============================================================
+     actions
+     ============================================================ */
+  function handleAction(el) {
+    var act = el.getAttribute('data-action');
+    var rid = ui.openRoom;
+    switch (act) {
+      case 'back':
+        closeChat();
+        break;
+      case 'translate': {
+        if (!rid) break;
+        var on = !ui.translate[rid];
+        ui.translate[rid] = on;
+        sSave('translate', ui.translate);
+        renderChatHead();
+        renderMessages();
+        toast(on ? '실시간 번역을 켰어요' : '실시간 번역을 껐어요');
+        break;
+      }
+      case 'chatsearch': {
+        ui.chatSearchOpen = !ui.chatSearchOpen;
+        if (!ui.chatSearchOpen) { ui.chatQuery = ''; ui.lastChatQuery = ''; }
+        renderChatHead();
+        renderChatSearch();
+        renderMessages();
+        if (ui.chatSearchOpen) setTimeout(function () { var i = $('#chatSearchInput'); if (i) i.focus(); }, 40);
+        break;
+      }
+      case 'chatsearchclose':
+        ui.chatSearchOpen = false;
+        ui.chatQuery = '';
+        ui.lastChatQuery = '';
+        renderChatHead();
+        renderChatSearch();
+        renderMessages();
+        break;
+      case 'roommenu':
+        if (rid) openRoomMenu(rid);
+        break;
+      case 'pick-photo': {
+        var fi = $('#fileInput');
+        if (fi) fi.click();
+        break;
+      }
+      case 'drop-photo':
+        ui.pendingPhoto = null;
+        renderPhotoPreview();
+        break;
+      case 'sticker':
+        sendSticker(el.getAttribute('data-sid'));
+        break;
+      case 'notifytoggle':
+        toggleNotify();
+        break;
+      case 'profile-edit':
+        openStatusSheet();
+        break;
+      case 'save-status':
+        saveStatusFromSheet();
+        break;
+      case 'roadmap':
+        openRoadmapSheet();
+        break;
+      case 'reset-ask':
+        openResetSheet();
+        break;
+      case 'reset-do':
+        doReset();
+        break;
+      case 'pin':
+        togglePin(el.getAttribute('data-rid'));
+        break;
+      case 'read':
+        markReadAction(el.getAttribute('data-rid'));
+        break;
+      case 'delroom':
+        deleteRoom(el.getAttribute('data-rid'));
+        break;
+      case 'pick-friend':
+        togglePickFriend(el.getAttribute('data-fid'));
+        break;
+      case 'create-room':
+        createRoomFromSheet();
+        break;
+    }
+  }
+
+  function onClick(e) {
+    var target = e.target instanceof Element ? e.target : null;
+    if (!target) return;
+
+    var menuBtn = target.closest('[data-roommenu]');
+    if (menuBtn) { openRoomMenu(menuBtn.getAttribute('data-roommenu')); return; }
+
+    var roomRow = target.closest('[data-roomid]');
+    if (roomRow) { openRoom(roomRow.getAttribute('data-roomid')); return; }
+
+    var tabBtn = target.closest('[data-tab]');
+    if (tabBtn) { setTab(tabBtn.getAttribute('data-tab')); return; }
+
+    var themeBtn = target.closest('[data-theme-set]');
+    if (themeBtn) {
+      var tv = themeBtn.getAttribute('data-theme-set');
+      setTheme(tv);
+      toast(tv === 'dark' ? '와인 다크로 바꿨어요' : '버건디 라이트로 바꿨어요');
+      return;
+    }
+    var star = target.closest('[data-star]');
+    if (star) { togglePhraseFav(star.getAttribute('data-star')); return; }
+
+    var cp = target.closest('[data-copy]');
+    if (cp) { copyPhrase(cp.getAttribute('data-copy')); return; }
+
+    var sp = target.closest('[data-sendphrase]');
+    if (sp) { sendPhraseToStudy(sp.getAttribute('data-sendphrase')); return; }
+
+    var fr = target.closest('[data-friend]');
+    if (fr) { openFriendSheet(fr.getAttribute('data-friend')); return; }
+
+    var cfr = target.closest('[data-chatfriend]');
+    if (cfr) { startFriendChat(cfr.getAttribute('data-chatfriend')); return; }
+
+    var ft = target.closest('[data-favtoggle]');
+    if (ft) { toggleFriendFav(ft.getAttribute('data-favtoggle')); return; }
+
+    var act = target.closest('[data-action]');
+    if (act) { handleAction(act); return; }
+
+    if (target.closest('[data-sheet-close]')) { closeSheet(); return; }
+  }
+
+  function clickTarget(el) {
+    if (el.classList.contains('room')) openRoom(el.getAttribute('data-roomid'));
+    else if (el.classList.contains('friend')) openFriendSheet(el.getAttribute('data-friend'));
+  }
+
+  function toggleChatListSearch() {
+    var wrap = $('#chatSearchWrap');
+    var opening = wrap.hidden;
+    wrap.hidden = !opening;
+    if (opening) {
+      setTimeout(function () { var i = $('#chatListSearch'); if (i) i.focus(); }, 30);
+    } else {
+      ui.chatListQ = '';
+      var i2 = $('#chatListSearch');
+      if (i2) i2.value = '';
+      renderChats();
+    }
+  }
+
+  /* ============================================================
+     demo ping (once per session)
+     ============================================================ */
+  function scheduleDemoIncoming() {
+    if (sLoad('demoPing', false)) return;
+    setTimeout(function () {
+      if (!state.rooms['hajumi']) return;
+      sSave('demoPing', true);
+      var room = state.rooms['hajumi'];
+      var msg = { id: uid(), from: 'them', who: '하주미', text: '아 맞다! 토요일 3시 어디서 볼지도 정하자ㅋㅋ', ts: Date.now(), read: true };
+      room.messages.push(msg);
+      if (ui.openRoom !== 'hajumi') {
+        room.unread = (room.unread || 0) + 1;
+        toast('하주미 님의 새 메시지가 왔어요');
+      }
+      saveRoom('hajumi');
+      renderChats();
+      updateBadges();
+      if (ui.openRoom === 'hajumi') renderMessages({ bottom: true });
+    }, 15000);
+  }
+
+  /* ============================================================
+     boot
+     ============================================================ */
+  function renderAll() {
+    applyTabUI();
+    renderChats();
+    renderFriends();
+    renderTranslate();
+    renderMore();
+    updateBadges();
+    if (ui.openRoom && state.rooms[ui.openRoom]) {
+      renderChatHead();
+      renderChatSearch();
+      renderComposer();
+      renderMessages({ bottom: true });
+    } else {
+      document.body.classList.remove('in-chat');
+      var chat = $('#chatRoom');
+      if (chat) { chat.classList.remove('open'); chat.setAttribute('aria-hidden', 'true'); }
+    }
+  }
+
+  function bindStatic() {
+    document.addEventListener('click', onClick);
+
+    var btnCS = $('#btnChatSearch');
+    if (btnCS) btnCS.addEventListener('click', toggleChatListSearch);
+    var btnCSC = $('#btnChatSearchClear');
+    if (btnCSC) btnCSC.addEventListener('click', function () {
+      $('#chatSearchWrap').hidden = true;
+      ui.chatListQ = '';
+      var i = $('#chatListSearch'); if (i) i.value = '';
+      renderChats();
+    });
+    var btnNew = $('#btnNewChat');
+    if (btnNew) btnNew.addEventListener('click', openNewChatSheet);
+
+    var cls = $('#chatListSearch');
+    if (cls) cls.addEventListener('input', function (e) { ui.chatListQ = e.target.value; renderChats(); });
+    var fsi = $('#friendSearchInput');
+    if (fsi) fsi.addEventListener('input', function (e) { ui.friendQ = e.target.value; renderFriends(); });
+    var psi = $('#phraseSearchInput');
+    if (psi) psi.addEventListener('input', function (e) { ui.phraseQ = e.target.value; renderTranslate(); });
+    var csi = $('#chatSearchInput');
+    if (csi) csi.addEventListener('input', function (e) { ui.chatQuery = e.target.value; renderMessages(); });
+
+    var inp = $('#msgInput');
+    if (inp) {
+      inp.addEventListener('input', function () { autoGrow(); updateSendState(); });
+      inp.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) {
+          e.preventDefault();
+          sendCurrent();
+        }
+      });
+    }
+    var comp = $('#composer');
+    if (comp) comp.addEventListener('submit', function (e) { e.preventDefault(); sendCurrent(); });
+
+    var bs = $('#btnSticker');
+    if (bs) bs.addEventListener('click', function () {
+      if (!ui.openRoom) return;
+      ui.stickerOpen = !ui.stickerOpen;
+      renderStickerTray();
+    });
+    var fi = $('#fileInput');
+    if (fi) fi.addEventListener('change', onFilePick);
+
+    var grid = $('#stickerGrid');
+    if (grid) {
+      grid.innerHTML = Object.keys(STICKERS).map(function (k) {
+        return '<button class="sticker-btn" type="button" data-action="sticker" data-sid="' + k + '" aria-label="스티커 보내기">' + STICKERS[k] + '</button>';
+      }).join('');
+    }
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        if (sheetOpen) { closeSheet(); return; }
+        if (ui.openRoom) closeChat();
+        return;
+      }
+      if (e.key === 'Enter' || e.key === ' ') {
+        var t = e.target instanceof Element ? e.target : null;
+        if (!t) return;
+        if (t.matches && t.matches('.room, .friend')) {
+          e.preventDefault();
+          clickTarget(t);
+        }
+      }
+    });
+  }
+
+  function boot() {
+    var savedTheme = load('theme', 'light');
+    document.documentElement.setAttribute('data-theme', savedTheme === 'dark' ? 'dark' : 'light');
+
+    state = makeState();
+    state.status = load('profile.status', '오늘도 천천히, 좋은 하루');
+    state.notify = load('notify', true) !== false;
+    state.favs = {};
+    FRIENDS.forEach(function (f) { state.favs[f.id] = load('fav.' + f.id, f.id === 'hajumi') === true; });
+    state.phraseFavs = {};
+    PHRASES.forEach(function (p) { state.phraseFavs[p.id] = load('phrase.' + p.id, false) === true; });
+
+    var tr = sLoad('translate', null);
+    ui.translate = (tr && typeof tr === 'object') ? tr : { thai: true };
+    if (!('thai' in ui.translate)) ui.translate.thai = true;
+
+    var tab = sLoad('tab', 'chats');
+    ui.tab = ['chats', 'friends', 'translate', 'more'].indexOf(tab) !== -1 ? tab : 'chats';
+
+    bindStatic();
+    renderAll();
+
+    var savedOpen = sLoad('room', null);
+    if (savedOpen && state.rooms[savedOpen]) {
+      openRoom(savedOpen, true);
+      requestAnimationFrame(scrollBottom);
+    }
+
+    scheduleDemoIncoming();
+  }
+
+  boot();
+})();
+</script>
+</body>
+</html>
