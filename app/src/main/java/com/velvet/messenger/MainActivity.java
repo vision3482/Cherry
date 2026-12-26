@@ -69,7 +69,7 @@ import java.util.concurrent.Executors;
  * 불러온다. (파일 접근·content 접근·file URL 교차 접근 모두 차단)</p>
  * <ul>
  *   <li>버건디 상태 바(#6B1D2F) + 엣지투엣지 안전 인셋 처리</li>
- *   <li>사진·파일 첨부: {@code onShowFileChooser} → 시스템 파일 선택기(ACTION_GET_CONTENT, accept MIME 타입 존중 · image/* 또는 */*)</li>
+ *   <li>사진·파일 첨부: {@code onShowFileChooser} → 시스템 파일 선택기(ACTION_GET_CONTENT, accept MIME 타입 존중 · 이미지 또는 모든 파일)</li>
  *   <li>1:1 음성·영상 통화: {@code onPermissionRequest} — 앱 내부 출처(https://appassets.androidplatform.net)의
  *       RECORD_AUDIO / CAMERA 요청만 런타임 권한 확인 후 허용(외부 출처·기타 리소스는 거부)</li>
  *   <li>뒤로가기: 열린 시트 → 채팅방 → WebView 히스토리 → 앱 종료 순서</li>
