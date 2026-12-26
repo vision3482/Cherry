@@ -1000,6 +1000,21 @@ html[data-theme="dark"] .toast { background: #F1DDE2; color: #2A141A; }
   'use strict';
 
   /* ============================================================
+     last-resort diagnostics — 런타임 예외로 화면이 조용히 비지 않도록
+     콘솔에 남기고(원격 디버깅 가능) 짧은 인앱 토스트로 알린다.
+     ※ popup/alert 는 띄우지 않는다.
+     ============================================================ */
+  window.addEventListener('error', function (ev) {
+    try {
+      var msg = (ev && ev.message) ? ev.message : '알 수 없는 오류';
+      if (window.console && console.error) {
+        console.error('[Cherry] uncaught error:', msg, ev && ev.filename ? (ev.filename + ':' + ev.lineno) : '');
+      }
+      if (typeof toast === 'function') toast('일시적인 오류가 발생했어요');
+    } catch (e) {}
+  });
+
+  /* ============================================================
      storage helpers — 키마다 따로 저장
      ============================================================ */
   var KEY = 'velvet.v1.';
@@ -2709,6 +2724,16 @@ html[data-theme="dark"] .toast { background: #F1DDE2; color: #2A141A; }
     if (d.length < 9 || d.length > 11) return '';
     if (d.charAt(0) !== '0') return '';
     return d;
+  }
+
+  /**
+   * 전화번호 → SHA-256 hex. MainActivity.readContactsAndHash 와 같은 규칙
+   * (정규화한 숫자 문자열을 UTF-8 SHA-256). 형식이 맞지 않으면 null 을 돌려준다.
+   */
+  function cloudPhoneHash(raw) {
+    var normalized = normalizePhone(raw);
+    if (!normalized) return Promise.resolve(null);
+    return cloudSha256Hex(normalized);
   }
 
   var CLOUD = (function () {
