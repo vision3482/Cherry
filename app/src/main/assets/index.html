@@ -58,6 +58,11 @@ try {
   --shadow-bubble: 0 2px 8px rgba(78, 19, 33, .16);
   --mark-bg: #F7D68A;
   --mark-ink: #3B1A07;
+  --ad-bg: #F6EEF0;
+  --ad-press: #F0E3E7;
+  --ad-tag-bg: #EFE0E4;
+  --ad-tag-line: #E3CDD3;
+  --ad-tag-ink: #8F2D44;
   color-scheme: light;
 }
 
@@ -90,6 +95,11 @@ html[data-theme="dark"] {
   --shadow-bubble: 0 2px 10px rgba(0, 0, 0, .3);
   --mark-bg: #C79A3B;
   --mark-ink: #20110A;
+  --ad-bg: #1F1318;
+  --ad-press: #291921;
+  --ad-tag-bg: #2E1B23;
+  --ad-tag-line: #462D37;
+  --ad-tag-ink: #E8A5B4;
   color-scheme: dark;
 }
 
@@ -158,10 +168,14 @@ mark { background: var(--mark-bg); color: var(--mark-ink); border-radius: 4px; p
 
 .topbar {
   display: flex; align-items: center; justify-content: space-between;
-  padding: calc(16px + env(safe-area-inset-top)) 10px 8px 20px;
-  min-height: 64px; flex: none;
+  height: calc(60px + env(safe-area-inset-top));
+  padding: env(safe-area-inset-top) 8px 0 10px;
+  flex: none;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
 }
 .h1 { margin: 0; font-size: 25px; font-weight: 800; letter-spacing: -.03em; color: var(--text); }
+.topbar > .h1 { margin-left: 10px; }
 .wordmark {
   font-family: "Bodoni Moda", "Didot", "Times New Roman", Georgia, serif;
   font-weight: 700; font-size: 26px; line-height: 1;
@@ -171,8 +185,29 @@ mark { background: var(--mark-bg); color: var(--mark-ink); border-radius: 4px; p
   padding-left: 2px; user-select: none;
 }
 .wm-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--brass); display: inline-block; margin-top: 5px; }
-.wm-icon { width: 34px; height: 34px; border-radius: 9px; display: block; object-fit: cover; box-shadow: 0 2px 6px rgba(107,29,47,.18); }
-.top-actions { display: flex; gap: 2px; }
+.wm-icon { width: 36px; height: 36px; border-radius: 10px; display: block; object-fit: cover; box-shadow: 0 2px 6px rgba(107,29,47,.16); }
+.top-actions { display: flex; align-items: center; gap: 2px; }
+
+/* ---------- sponsor ad slot ---------- */
+.ad-slot {
+  display: flex; align-items: center; gap: 11px; flex: none;
+  width: calc(100% - 32px); height: 58px;
+  margin: 10px 16px 2px; padding: 0 14px;
+  border-radius: 14px; border: 1px solid var(--line);
+  background: var(--ad-bg);
+  font-family: inherit; text-align: left; cursor: pointer;
+  transition: transform .12s, background .15s;
+}
+.ad-slot:active { transform: scale(.99); background: var(--ad-press); }
+.ad-tag {
+  flex: none; padding: 3px 8px; border-radius: 999px;
+  background: var(--ad-tag-bg); border: 1px solid var(--ad-tag-line);
+  color: var(--ad-tag-ink);
+  font-size: 10px; font-weight: 800; letter-spacing: .08em; line-height: 1.2;
+}
+.ad-copy { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.ad-title { font-size: 13px; font-weight: 700; letter-spacing: -.01em; line-height: 1.3; color: var(--text); }
+.ad-sub { font-size: 11.5px; line-height: 1.3; color: var(--text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 .icon-btn {
   width: 44px; height: 44px; border-radius: 14px; border: 0;
@@ -184,7 +219,7 @@ mark { background: var(--mark-bg); color: var(--mark-ink); border-radius: 4px; p
 .icon-btn:active { background: var(--tint); transform: scale(.94); }
 .icon-btn .ic { width: 23px; height: 23px; }
 
-.search-wrap { padding: 0 16px 10px; flex: none; }
+.search-wrap { padding: 8px 16px 10px; flex: none; }
 .search-wrap.inner { padding: 2px 4px 10px; }
 .search-box {
   display: flex; align-items: center; gap: 8px;
@@ -266,6 +301,52 @@ mark { background: var(--mark-bg); color: var(--mark-ink); border-radius: 4px; p
 .profile-status { font-size: 13px; color: var(--text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .profile-edit { width: 36px; height: 36px; display: grid; place-items: center; color: var(--text-3); flex: none; }
 .profile-edit .ic { width: 19px; height: 19px; }
+
+/* ---------- contact sync & recommended friends ---------- */
+.sync-card {
+  margin: 10px 4px 2px; padding: 12px 14px;
+  background: var(--tint); border: 1px solid var(--line); border-radius: 20px;
+}
+.sync-row { display: flex; align-items: center; gap: 10px; }
+.sync-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.sync-title { font-size: 14.5px; font-weight: 800; letter-spacing: -.01em; color: var(--text); }
+.sync-desc { font-size: 12px; line-height: 1.4; color: var(--text-2); }
+.sync-load-btn {
+  width: 100%; min-height: 44px; margin-top: 10px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  border: 0; border-radius: 13px; cursor: pointer;
+  background: var(--primary); color: #fff;
+  font-family: inherit; font-size: 13.5px; font-weight: 700;
+  transition: transform .12s, background .15s;
+}
+.sync-load-btn .ic { width: 17px; height: 17px; }
+.sync-load-btn:active { transform: scale(.98); background: var(--primary-deep); }
+.sync-note { margin: 8px 2px 0; font-size: 11px; line-height: 1.5; color: var(--text-3); }
+.sync-sheet-row {
+  display: flex; align-items: center; gap: 10px; margin: 2px 0 4px; padding: 10px 12px;
+  background: var(--tint); border: 1px solid var(--line); border-radius: 16px;
+}
+.sync-sheet-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.sync-sheet-main b { font-size: 14.5px; font-weight: 800; }
+.sync-sheet-main span { font-size: 12px; line-height: 1.4; color: var(--text-2); }
+.rec-row { display: flex; align-items: center; gap: 12px; padding: 9px 4px 9px 8px; min-height: 64px; }
+.rec-main { flex: 1; min-width: 0; }
+.rec-name-row { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.rec-name { font-size: 15.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rec-badge {
+  flex: none; padding: 2px 7px; border-radius: 999px;
+  background: var(--ad-tag-bg); border: 1px solid var(--ad-tag-line); color: var(--ad-tag-ink);
+  font-size: 10px; font-weight: 700; letter-spacing: -.01em; white-space: nowrap;
+}
+.rec-status { font-size: 13px; color: var(--text-2); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rec-add {
+  flex: none; min-width: 56px; min-height: 44px; padding: 0 12px;
+  border-radius: 13px; border: 1px solid var(--primary);
+  background: var(--primary); color: #fff;
+  font-family: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer;
+  transition: transform .12s, background .15s;
+}
+.rec-add:active { transform: scale(.95); background: var(--primary-deep); }
 
 .sec-title {
   display: flex; align-items: center; justify-content: space-between;
@@ -692,6 +773,14 @@ html[data-theme="dark"] .toast { background: #F1DDE2; color: #2A141A; }
           <button class="icon-btn s-clear" id="btnChatSearchClear" type="button" aria-label="검색 닫기"><svg class="ic"><use href="#i-x"/></svg></button>
         </div>
       </div>
+      <!-- 광고 배너 슬롯: 출시 시 AdMob / 자체 배너 연동 위치 -->
+      <button class="ad-slot" type="button" data-action="ad-info" aria-label="스폰서 배너 영역 안내">
+        <span class="ad-tag">AD</span>
+        <span class="ad-copy">
+          <span class="ad-title">스폰서 배너 영역</span>
+          <span class="ad-sub">여기에 광고·이벤트 배너가 들어가요</span>
+        </span>
+      </button>
       <div class="scroll" id="chatScroll">
         <div id="chatList"></div>
       </div>
@@ -709,6 +798,17 @@ html[data-theme="dark"] .toast { background: #F1DDE2; color: #2A141A; }
           </span>
           <span class="profile-edit"><svg class="ic"><use href="#i-edit"/></svg></span>
         </button>
+        <section class="sync-card" aria-label="연락처 동기화 · 자동 친구 추가">
+          <div class="sync-row">
+            <div class="sync-main">
+              <div class="sync-title">자동 친구 추가</div>
+              <div class="sync-desc" id="friendSyncDesc">연락처에 새로 가입한 친구를 추천 친구로 보여드려요</div>
+            </div>
+            <button class="switch" type="button" role="switch" aria-checked="false" aria-label="자동 친구 추가" data-action="autofriend-toggle" data-af-switch><span></span></button>
+          </div>
+          <button class="sync-load-btn" type="button" data-action="contacts-load"><svg class="ic"><use href="#i-users"/></svg>연락처 불러오기</button>
+          <p class="sync-note">연락처는 암호화(해시)해서 매칭용으로만 사용해요 · 현재 데모에서는 시뮬레이션으로 동작합니다</p>
+        </section>
         <div class="search-wrap inner">
           <div class="search-box">
             <svg class="ic s-ico"><use href="#i-search"/></svg>
@@ -767,6 +867,15 @@ html[data-theme="dark"] .toast { background: #F1DDE2; color: #2A141A; }
             <span class="set-main"><span class="set-name">알림</span><span class="set-desc">새 메시지 알림 받기</span></span>
             <button class="switch" id="notifySwitch" type="button" role="switch" aria-checked="true" aria-label="알림" data-action="notifytoggle"><span></span></button>
           </div>
+        </div>
+
+        <div class="sec-title"><span>친구</span></div>
+        <div class="card">
+          <button class="setting-row as-btn" type="button" data-action="contacts-load">
+            <span class="set-ic"><svg class="ic"><use href="#i-users"/></svg></span>
+            <span class="set-main"><span class="set-name">연락처 동기화 · 자동 친구 추가</span><span class="set-desc" id="moreSyncDesc">꺼짐 · 연락처 친구를 추천받아 추가해요</span></span>
+            <svg class="ic chev"><use href="#i-chevron-right"/></svg>
+          </button>
         </div>
 
         <div class="sec-title"><span>대화</span></div>
@@ -932,7 +1041,10 @@ html[data-theme="dark"] .toast { background: #F1DDE2; color: #2A141A; }
     doyun: 'linear-gradient(135deg,#7C5A6B,#4E1321)',
     seoyeon: 'linear-gradient(135deg,#A2607A,#6B1D2F)',
     minjae: 'linear-gradient(135deg,#9A5A6A,#6B1D2F)',
-    anan: 'linear-gradient(135deg,#B6935B,#7A4A2E)'
+    anan: 'linear-gradient(135deg,#B6935B,#7A4A2E)',
+    jihun: 'linear-gradient(135deg,#6E7B8F,#3F4A5C)',
+    seoa: 'linear-gradient(135deg,#B06A85,#7A3B55)',
+    taemin: 'linear-gradient(135deg,#5F7A6C,#33503F)'
   };
 
   var FRIENDS = [
@@ -942,6 +1054,26 @@ html[data-theme="dark"] .toast { background: #F1DDE2; color: #2A141A; }
     { id: 'minjae', name: '김민재', letter: '민', grad: GRADS.minjae, status: '출시 카피 고민 중' },
     { id: 'anan', name: '크루 아난', letter: 'อ', grad: GRADS.anan, status: '매일 아침 7시, 태국어 3문장' }
   ];
+
+  /* 연락처 가입자 추천 친구 (데모용 — 실제 출시 시 전화번호 해시 매칭으로 교체) */
+  var RECOMMENDED = [
+    { id: 'jihun', name: '최지훈', letter: '지', grad: GRADS.jihun, status: '주말엔 등산 다녀와요' },
+    { id: 'seoa', name: '윤서아', letter: '서', grad: GRADS.seoa, status: '오늘도 카페에서 작업 중' },
+    { id: 'taemin', name: '강태민', letter: '태', grad: GRADS.taemin, status: '축구는 목요일 저녁' }
+  ];
+  function recById(id) {
+    for (var i = 0; i < RECOMMENDED.length; i++) if (RECOMMENDED[i].id === id) return RECOMMENDED[i];
+    return null;
+  }
+  function recRemaining() {
+    return RECOMMENDED.filter(function (r) { return state.addedFriends.indexOf(r.id) === -1; });
+  }
+  function ensureAddedInFriends(id) {
+    var r = recById(id);
+    if (!r) return;
+    for (var i = 0; i < FRIENDS.length; i++) if (FRIENDS[i].id === id) return;
+    FRIENDS.push({ id: r.id, name: r.name, letter: r.letter, grad: r.grad, status: r.status, fromContacts: true });
+  }
 
   function personByName(name) {
     if (!name) return null;
@@ -1231,8 +1363,78 @@ html[data-theme="dark"] .toast { background: #F1DDE2; color: #2A141A; }
       '</div>' +
     '</div>';
   }
+  function renderSyncUI() {
+    var on = !!state.autoFriend;
+    $$('[data-af-switch]').forEach(function (b) {
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-checked', on ? 'true' : 'false');
+    });
+    var fdesc = $('#friendSyncDesc');
+    if (fdesc) fdesc.textContent = on ? '찾은 연락처 친구를 바로 친구 목록에 추가해요' : '연락처에 새로 가입한 친구를 추천 친구로 보여드려요';
+    var mdesc = $('#moreSyncDesc');
+    if (mdesc) mdesc.textContent = on ? '켜짐 · 새로 가입한 연락처 친구를 자동 추가' : '꺼짐 · 연락처 친구를 추천받아 추가';
+  }
+  function toggleAutoFriend() {
+    state.autoFriend = !state.autoFriend;
+    save('autoFriend', state.autoFriend);
+    renderSyncUI();
+    toast(state.autoFriend ? '자동 친구 추가를 켰어요' : '자동 친구 추가를 껐어요');
+  }
+  function recRow(r) {
+    return '<div class="rec-row">' +
+      avatarHtml(r.letter, r.grad, 'av-46', r.name) +
+      '<div class="rec-main">' +
+        '<div class="rec-name-row"><span class="rec-name">' + esc(r.name) + '</span>' +
+          '<span class="rec-badge">연락처에 있는 친구</span></div>' +
+        '<div class="rec-status">' + esc(r.status) + '</div>' +
+      '</div>' +
+      '<button class="rec-add" type="button" data-addfriend="' + esc(r.id) + '" aria-label="' + esc(r.name) + ' 친구 추가">추가</button>' +
+    '</div>';
+  }
+  function addRecommendedFriend(id, silent) {
+    var r = recById(id);
+    if (!r || state.addedFriends.indexOf(id) !== -1) return false;
+    state.addedFriends.push(id);
+    save('addedFriends', state.addedFriends);
+    ensureAddedInFriends(id);
+    if (!(id in state.favs)) state.favs[id] = false;
+    renderFriends();
+    renderMore();
+    if (!silent) toast(r.name + ' 님을 친구로 추가했어요');
+    return true;
+  }
+  function openContactsSheet() {
+    var on = !!state.autoFriend;
+    openSheet(
+      '<h2>연락처 불러오기</h2>' +
+      '<p class="sub">연락처는 암호화(해시)해서 매칭용으로만 사용해요.<br>현재 데모에서는 시뮬레이션으로 동작합니다.</p>' +
+      '<div class="sync-sheet-row">' +
+        '<span class="sync-sheet-main"><b>자동 친구 추가</b><span>연락처에 새로 가입한 친구를 찾으면 바로 친구로 추가해요</span></span>' +
+        '<button class="switch' + (on ? ' on' : '') + '" type="button" role="switch" aria-checked="' + (on ? 'true' : 'false') + '" aria-label="자동 친구 추가" data-action="autofriend-toggle" data-af-switch><span></span></button>' +
+      '</div>' +
+      '<div class="sheet-actions">' +
+        '<button class="btn btn-ghost" type="button" data-sheet-close>취소</button>' +
+        '<button class="btn btn-primary" type="button" data-action="contacts-sync">불러오기</button>' +
+      '</div>'
+    );
+  }
+  function syncContacts() {
+    var rem = recRemaining();
+    closeSheet();
+    if (!rem.length) { toast('연락처에서 새로운 Cherry 가입자를 찾지 못했어요'); return; }
+    if (state.autoFriend) {
+      rem.forEach(function (r) { addRecommendedFriend(r.id, true); });
+      renderFriends();
+      renderMore();
+      toast('연락처에서 Cherry 가입자 ' + rem.length + '명을 찾았어요!');
+    } else {
+      renderFriends();
+      toast('연락처에서 Cherry 가입자 ' + rem.length + '명을 찾았어요');
+    }
+  }
   function renderFriends() {
     renderMyAvatars();
+    renderSyncUI();
     var fp = $('#friendProfileStatus');
     if (fp) fp.textContent = state.status;
     var listEl = $('#friendList');
@@ -1241,13 +1443,20 @@ html[data-theme="dark"] .toast { background: #F1DDE2; color: #2A141A; }
     var list = FRIENDS.filter(function (f) {
       return !q || f.name.toLowerCase().indexOf(q) !== -1 || f.status.toLowerCase().indexOf(q) !== -1;
     });
-    if (!list.length) {
+    var recs = RECOMMENDED.filter(function (r) {
+      return state.addedFriends.indexOf(r.id) === -1 &&
+        (!q || r.name.toLowerCase().indexOf(q) !== -1 || r.status.toLowerCase().indexOf(q) !== -1);
+    });
+    if (!list.length && !recs.length) {
       listEl.innerHTML = '<div class="empty"><div class="empty-ic"><svg class="ic"><use href="#i-users"/></svg></div><p>검색 결과가 없어요</p></div>';
       return;
     }
+    var html = '';
+    if (recs.length) {
+      html += '<div class="sec-title"><span>추천 친구</span><span class="sec-n">' + recs.length + '</span></div>' + recs.map(recRow).join('');
+    }
     var favs = list.filter(function (f) { return state.favs[f.id]; });
     var rest = list.filter(function (f) { return !state.favs[f.id]; });
-    var html = '';
     if (favs.length) html += '<div class="sec-title"><span>즐겨찾기</span><span class="sec-n">' + favs.length + '</span></div>' + favs.map(friendRow).join('');
     if (rest.length) html += '<div class="sec-title"><span>친구</span><span class="sec-n">' + rest.length + '</span></div>' + rest.map(friendRow).join('');
     listEl.innerHTML = html;
@@ -1323,6 +1532,7 @@ html[data-theme="dark"] .toast { background: #F1DDE2; color: #2A141A; }
      ============================================================ */
   function renderMore() {
     renderMyAvatars();
+    renderSyncUI();
     var ms = $('#moreStatus');
     if (ms) ms.textContent = state.status;
     var sw = $('#notifySwitch');
@@ -2190,6 +2400,15 @@ html[data-theme="dark"] .toast { background: #F1DDE2; color: #2A141A; }
       case 'notifytoggle':
         toggleNotify();
         break;
+      case 'autofriend-toggle':
+        toggleAutoFriend();
+        break;
+      case 'contacts-load':
+        openContactsSheet();
+        break;
+      case 'contacts-sync':
+        syncContacts();
+        break;
       case 'profile-edit':
         openProfileSheet();
         break;
@@ -2224,6 +2443,13 @@ html[data-theme="dark"] .toast { background: #F1DDE2; color: #2A141A; }
         break;
       case 'pick-friend':
         togglePickFriend(el.getAttribute('data-fid'));
+        break;
+      case 'ad-info':
+        openSheet(
+          '<h2>광고 배너 슬롯</h2>' +
+          '<p class="sub">대화 탭 상단의 스폰서 배너 자리예요. 출시 시 이 위치에 AdMob 또는 자체 배너를 연동할 수 있어요.</p>' +
+          '<div class="sheet-actions"><button class="btn btn-primary" type="button" data-sheet-close>확인</button></div>'
+        );
         break;
       case 'create-room':
         createRoomFromSheet();
@@ -2268,6 +2494,9 @@ html[data-theme="dark"] .toast { background: #F1DDE2; color: #2A141A; }
 
     var ft = target.closest('[data-favtoggle]');
     if (ft) { toggleFriendFav(ft.getAttribute('data-favtoggle')); return; }
+
+    var addRec = target.closest('[data-addfriend]');
+    if (addRec) { addRecommendedFriend(addRec.getAttribute('data-addfriend')); return; }
 
     var act = target.closest('[data-action]');
     if (act) { handleAction(act); return; }
@@ -2419,6 +2648,13 @@ html[data-theme="dark"] .toast { background: #F1DDE2; color: #2A141A; }
     var savedPhoto = load('profile.photo', null);
     state.profilePhoto = (typeof savedPhoto === 'string' && savedPhoto.indexOf('data:image/') === 0) ? savedPhoto : null;
     state.notify = load('notify', true) !== false;
+    state.autoFriend = load('autoFriend', false) === true;
+    var savedAdded = load('addedFriends', []);
+    if (!Array.isArray(savedAdded)) savedAdded = [];
+    state.addedFriends = savedAdded.filter(function (id, idx, arr) {
+      return !!recById(id) && arr.indexOf(id) === idx;
+    });
+    state.addedFriends.forEach(function (id) { ensureAddedInFriends(id); });
     state.favs = {};
     FRIENDS.forEach(function (f) { state.favs[f.id] = load('fav.' + f.id, f.id === 'hajumi') === true; });
     state.phraseFavs = {};
