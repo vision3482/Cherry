@@ -282,3 +282,117 @@ begin
     end if;
   end if;
 end $$;
+
+-- ============================================================
+-- Cherry v1.3 — 메시지 삭제 · 대화방 나가기/이름 변경 · 단체방 · 계정 탈퇴
+--   (이 섹션도 여러 번 실행해도 안전합니다)
+-- ============================================================
+
+-- 1) 내가 보낸 메시지 삭제 (DELETE /rest/v1/messages?id=eq.{id})
+drop policy if exists "messages_delete_own" on public.messages;
+create policy "messages_delete_own" on public.messages
+  for delete to authenticated using (sender_id = auth.uid());
+grant delete on public.messages to authenticated;
+
+-- 2) 대화방 나가기 — 본인 멤버십 행 삭제 (DELETE /rest/v1/room_members)
+drop policy if exists "room_members_delete_own" on public.room_members;
+create policy "room_members_delete_own" on public.room_members
+  for delete to authenticated using (user_id = auth.uid());
+grant delete on public.room_members to authenticated;
+
+-- 3) 단체방 이름 변경 — 방을 만든 사람만 (PATCH /rest/v1/rooms?id=eq.{id})
+drop policy if exists "rooms_update_creator" on public.rooms;
+create policy "rooms_update_creator" on public.rooms
+  for update to authenticated using (created_by = auth.uid()) with check (created_by = auth.uid());
+grant update (name) on public.rooms to authenticated;
+
+-- 4) 계정 탈퇴 — 본인 프로필 행만 삭제 가능 (DELETE /rest/v1/profiles?id=eq.{uid})
+drop policy if exists "profiles_delete_own" on public.profiles;
+create policy "profiles_delete_own" on public.profiles
+  for delete to authenticated using (auth.uid() = id);
+grant delete on public.profiles to authenticated;
+
+-- 5) 단체방 생성 RPC (나를 포함해 3명 이상) — SECURITY DEFINER
+create or replace function public.create_group_room(p_name text, p_member_ids uuid[])
+returns uuid
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  me uuid := auth.uid();
+  new_room uuid;
+  uid uuid;
+  ids uuid[];
+begin
+  if me is null then
+    raise exception 'not authenticated';
+  end if;
+  select array_agg(distinct m) into ids
+  from unnest(coalesce(p_member_ids, array[]::uuid[])) as m
+  where m is not null and m <> me;
+  if ids is null or array_length(ids, 1) < 2 then
+    raise exception '그룹방은 나를 포함해 3명 이상이어야 해요';
+  end if;
+  if (select count(*) from public.profiles p where p.id = any(ids)) <> array_length(ids, 1) then
+    raise exception 'invalid member id';
+  end if;
+
+  insert into public.rooms (name, is_group, created_by)
+  values (nullif(trim(coalesce(p_name, '')), ''), true, me)
+  returning id into new_room;
+
+  insert into public.room_members (room_id, user_id)
+  values (new_room, me);
+  foreach uid in array ids loop
+    insert into public.room_members (room_id, user_id)
+    values (new_room, uid)
+    on conflict do nothing;
+  end loop;
+
+  return new_room;
+end;
+$$;
+
+-- 6) 단체방에 친구 초대 RPC — 방 멤버만 호출 가능
+create or replace function public.add_room_members(p_room uuid, p_member_ids uuid[])
+returns void
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  me uuid := auth.uid();
+  uid uuid;
+  ids uuid[];
+begin
+  if me is null then
+    raise exception 'not authenticated';
+  end if;
+  if not exists (select 1 from public.room_members rm where rm.room_id = p_room and rm.user_id = me) then
+    raise exception 'not a room member';
+  end if;
+  if not exists (select 1 from public.rooms r where r.id = p_room and r.is_group = true) then
+    raise exception 'not a group room';
+  end if;
+  select array_agg(distinct m) into ids
+  from unnest(coalesce(p_member_ids, array[]::uuid[])) as m
+  where m is not null and m <> me;
+  if ids is null then
+    return;
+  end if;
+  if (select count(*) from public.profiles p where p.id = any(ids)) <> array_length(ids, 1) then
+    raise exception 'invalid member id';
+  end if;
+  foreach uid in array ids loop
+    insert into public.room_members (room_id, user_id)
+    values (p_room, uid)
+    on conflict do nothing;
+  end loop;
+end;
+$$;
+
+revoke all on function public.create_group_room(text, uuid[]) from public;
+revoke all on function public.add_room_members(uuid, uuid[]) from public;
+grant execute on function public.create_group_room(text, uuid[]) to authenticated;
+grant execute on function public.add_room_members(uuid, uuid[]) to authenticated;

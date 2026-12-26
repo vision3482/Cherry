@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Cherry 상태 바 알림 아이콘 (단색 흰색 실루엣, 24dp) -->
+<!--
+  Cherry 상태 바 알림 아이콘 (v1.3) — 최종 승인 로고의 단색 실루엣.
+  크림 말풍선 속 쌍체리·잎·줄기를 evenOdd 로 뚫어, Android 가 흰색 단색으로 틴트해도
+  말풍선 + 쌍체리 모양이 그대로 읽히게 한다. (24dp, viewport 24x24)
+-->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp"
     android:height="24dp"
@@ -7,17 +11,6 @@
     android:viewportHeight="24">
     <path
         android:fillColor="#FFFFFFFF"
-        android:pathData="M7.3,15.4m-4.3,0a4.3,4.3 0,1 1,8.6 0a4.3,4.3 0,1 1,-8.6 0" />
-    <path
-        android:fillColor="#FFFFFFFF"
-        android:pathData="M16.1,15.4m-4.3,0a4.3,4.3 0,1 1,8.6 0a4.3,4.3 0,1 1,-8.6 0" />
-    <path
-        android:fillColor="#00000000"
-        android:pathData="M8.4,12.2C9.5,9.6 11.2,7.6 13.3,6.2M15.2,12.2C14.4,9.8 13.3,7.9 12.2,6.6"
-        android:strokeColor="#FFFFFFFF"
-        android:strokeWidth="1.9"
-        android:strokeLineCap="round" />
-    <path
-        android:fillColor="#FFFFFFFF"
-        android:pathData="M12.6,2.2c1.5,0.2 2.9,1.0 4.0,2.4 -1.7,0.5 -3.2,0.1 -4.1,-1.1z" />
+        android:fillType="evenOdd"
+        android:pathData="M7,3.4 H17 A4.5,4.5 0 0 1 21.5,7.9 V14 A4.5,4.5 0 0 1 17,18.5 H11.2 L6.3,22 V18.5 H7 A4.5,4.5 0 0 1 2.5,14 V7.9 A4.5,4.5 0 0 1 7,3.4 Z M6.9,13 a2.5,2.5 0 1 0 5,0 a2.5,2.5 0 1 0 -5,0 Z M12.55,12.4 a2.25,2.25 0 1 0 4.5,0 a2.25,2.25 0 1 0 -4.5,0 Z M12.55,8.05 C13.5,6.75 15.2,6.3 16.75,6.7 C16.2,8.05 14.75,8.85 13.1,8.6 Z M12.55,5.75 C11.5,6.9 10.15,8.65 9.5,10.85 L10.25,11 C10.85,9.05 12.1,7.4 13.05,6.35 Z M12.85,5.75 C13.2,7.15 13.85,8.75 14.75,10.3 L14.0,10.65 C13.2,9.2 12.6,7.6 12.3,6.3 Z" />
 </vector>

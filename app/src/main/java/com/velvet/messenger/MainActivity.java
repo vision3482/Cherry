@@ -13,6 +13,8 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageManager;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
 import android.database.Cursor;
 import android.media.AudioAttributes;
 import android.media.AudioManager;
@@ -649,6 +651,20 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
+    /** 알림창을 펼쳤을 때 보이는 큰 아이콘 — 최종 승인 로고(cherry_icon_full) 비트맵을 한 번만 디코드해 재사용한다. */
+    private Bitmap notificationLargeIcon;
+
+    private Bitmap getNotificationLargeIcon() {
+        if (notificationLargeIcon == null) {
+            try {
+                notificationLargeIcon = BitmapFactory.decodeResource(getResources(), R.drawable.cherry_icon_full);
+            } catch (Throwable t) {
+                notificationLargeIcon = null;
+            }
+        }
+        return notificationLargeIcon;
+    }
+
     /**
      * 새 메시지 상단 알림을 게시한다.
      *
@@ -678,7 +694,7 @@ public class MainActivity extends AppCompatActivity {
 
         NotificationCompat.Builder b = new NotificationCompat.Builder(this, channelId)
                 .setSmallIcon(R.drawable.ic_stat_cherry)
-                .setColor(ContextCompat.getColor(this, R.color.burgundy_primary))
+                .setColor(0xFF8F1032) // v1.3 딥 체리-레드 강조색 (승인 로고 배경과 통일)
                 .setContentTitle(safeTitle)
                 .setContentText(safeBody)
                 .setStyle(new NotificationCompat.BigTextStyle().bigText(safeBody))
@@ -690,6 +706,10 @@ public class MainActivity extends AppCompatActivity {
                 .setWhen(System.currentTimeMillis())
                 .setContentIntent(pi)
                 .setVisibility(NotificationCompat.VISIBILITY_PRIVATE);
+        Bitmap largeIcon = getNotificationLargeIcon();
+        if (largeIcon != null) {
+            b.setLargeIcon(largeIcon); // 알림창 펼침 시 최종 승인 로고 컬러 아이콘
+        }
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
             b.setVibrate(VIBRATION_PATTERN);
             if (!"silent".equals(soundKey)) {
