@@ -224,6 +224,8 @@ mark { background: var(--mark-bg); color: var(--mark-ink); border-radius: 4px; p
 .av-50 { width: 50px; height: 50px; font-size: 18px; border-radius: 37%; }
 .av-56 { width: 56px; height: 56px; font-size: 20px; border-radius: 37%; }
 .av-76 { width: 76px; height: 76px; font-size: 29px; border-radius: 37%; }
+.avatar.has-photo { overflow: hidden; padding: 0; background: var(--surface-2); box-shadow: 0 0 0 1px var(--line), 0 2px 6px rgba(78, 19, 33, .14); }
+.avatar.has-photo img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: inherit; }
 
 /* ---------- chat list ---------- */
 .room {
@@ -699,8 +701,8 @@ html[data-theme="dark"] .toast { background: #F1DDE2; color: #2A141A; }
     <section class="screen" id="screen-friends">
       <header class="topbar"><h1 class="h1">친구</h1></header>
       <div class="scroll">
-        <button class="profile-card" type="button" data-action="profile-edit" aria-label="상태메시지 편집">
-          <span class="avatar av-56" style="background:linear-gradient(135deg,#8F2D44,#4E1321)">정</span>
+        <button class="profile-card" type="button" data-action="profile-edit" aria-label="내 프로필 편집">
+          <span class="avatar av-56" id="friendProfileAvatar" style="background:linear-gradient(135deg,#8F2D44,#4E1321)">정</span>
           <span class="profile-info">
             <span class="profile-name">정창유</span>
             <span class="profile-status" id="friendProfileStatus">오늘도 천천히, 좋은 하루</span>
@@ -739,8 +741,8 @@ html[data-theme="dark"] .toast { background: #F1DDE2; color: #2A141A; }
     <section class="screen" id="screen-more">
       <header class="topbar"><h1 class="h1">더보기</h1></header>
       <div class="scroll">
-        <button class="profile-card" type="button" data-action="profile-edit" aria-label="상태메시지 편집">
-          <span class="avatar av-56" style="background:linear-gradient(135deg,#8F2D44,#4E1321)">정</span>
+        <button class="profile-card" type="button" data-action="profile-edit" aria-label="내 프로필 편집">
+          <span class="avatar av-56" id="moreProfileAvatar" style="background:linear-gradient(135deg,#8F2D44,#4E1321)">정</span>
           <span class="profile-info">
             <span class="profile-name">정창유</span>
             <span class="profile-status" id="moreStatus">오늘도 천천히, 좋은 하루</span>
@@ -824,6 +826,8 @@ html[data-theme="dark"] .toast { background: #F1DDE2; color: #2A141A; }
     <div class="backdrop" data-sheet-close></div>
     <div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
   </div>
+
+  <input type="file" id="profilePhotoInput" accept="image/*" hidden>
 
   <div class="toast" id="toast" role="status"></div>
 </div>
@@ -948,6 +952,28 @@ html[data-theme="dark"] .toast { background: #F1DDE2; color: #2A141A; }
   function avatarHtml(letter, grad, cls, name) {
     return '<span class="avatar ' + (cls || '') + '" style="background:' + grad + '"' +
       (name ? ' aria-label="' + esc(name) + '"' : '') + '>' + esc(letter) + '</span>';
+  }
+  function meAvatarHtml(cls) {
+    if (state.profilePhoto) {
+      return '<span class="avatar has-photo ' + (cls || '') + '" aria-label="정창유"><img src="' + esc(state.profilePhoto) + '" alt="내 프로필 사진"></span>';
+    }
+    return avatarHtml('정', GRADS.me, cls, '정창유');
+  }
+  function renderMyAvatars() {
+    ['friendProfileAvatar', 'moreProfileAvatar'].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      if (state.profilePhoto) {
+        el.className = 'avatar has-photo av-56';
+        el.style.background = '';
+        el.innerHTML = '<img src="' + esc(state.profilePhoto) + '" alt="내 프로필 사진">';
+      } else {
+        el.className = 'avatar av-56';
+        el.style.background = GRADS.me;
+        el.textContent = '정';
+      }
+      el.setAttribute('aria-label', '정창유');
+    });
   }
 
   var PHRASES = [
@@ -1206,6 +1232,7 @@ html[data-theme="dark"] .toast { background: #F1DDE2; color: #2A141A; }
     '</div>';
   }
   function renderFriends() {
+    renderMyAvatars();
     var fp = $('#friendProfileStatus');
     if (fp) fp.textContent = state.status;
     var listEl = $('#friendList');
@@ -1295,6 +1322,7 @@ html[data-theme="dark"] .toast { background: #F1DDE2; color: #2A141A; }
      more tab
      ============================================================ */
   function renderMore() {
+    renderMyAvatars();
     var ms = $('#moreStatus');
     if (ms) ms.textContent = state.status;
     var sw = $('#notifySwitch');
@@ -1971,18 +1999,76 @@ html[data-theme="dark"] .toast { background: #F1DDE2; color: #2A141A; }
     toast(on ? '즐겨찾기에 추가했어요' : '즐겨찾기에서 뺐어요');
   }
 
-  function openStatusSheet() {
+  function openProfileSheet() {
+    var hasPhoto = !!state.profilePhoto;
     openSheet(
-      '<h2>상태메시지</h2>' +
-      '<p class="sub">친구들에게 보여지는 한 줄 소개예요.</p>' +
+      '<h2>내 프로필</h2>' +
+      '<p class="sub">프로필 사진과 상태메시지를 바꿀 수 있어요.</p>' +
+      '<div class="friend-hero">' +
+        meAvatarHtml('av-76') +
+        '<div class="friend-hero-name">정창유</div>' +
+      '</div>' +
+      '<div class="sheet-actions">' +
+        '<button class="btn btn-primary" type="button" data-action="pick-profile-photo"><svg class="ic"><use href="#i-image"/></svg>' + (hasPhoto ? '사진 변경' : '사진 선택') + '</button>' +
+        (hasPhoto ? '<button class="btn btn-ghost" type="button" data-action="clear-profile-photo"><svg class="ic"><use href="#i-trash"/></svg>사진 지우기</button>' : '') +
+      '</div>' +
+      '<div class="pick-label">상태메시지</div>' +
       '<textarea class="field" id="statusInput" rows="2" maxlength="40" placeholder="상태메시지를 입력하세요">' + esc(state.status) + '</textarea>' +
       '<div class="sheet-actions">' +
-        '<button class="btn btn-ghost" type="button" data-sheet-close>취소</button>' +
+        '<button class="btn btn-ghost" type="button" data-sheet-close>닫기</button>' +
         '<button class="btn btn-primary" type="button" data-action="save-status">저장</button>' +
       '</div>'
     );
-    var ta = $('#statusInput');
-    if (ta) { ta.focus(); try { ta.setSelectionRange(ta.value.length, ta.value.length); } catch (e) {} }
+  }
+  function cropProfilePhoto(file) {
+    return new Promise(function (resolve, reject) {
+      var url = URL.createObjectURL(file);
+      var img = new Image();
+      img.onload = function () {
+        try {
+          var w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+          if (!w || !h) { URL.revokeObjectURL(url); reject(new Error('bad image')); return; }
+          var side = Math.min(w, h);
+          var sx = (w - side) / 2, sy = (h - side) / 2;
+          var c = document.createElement('canvas');
+          c.width = 256; c.height = 256;
+          var ctx = c.getContext('2d');
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, 256, 256);
+          ctx.drawImage(img, sx, sy, side, side, 0, 0, 256, 256);
+          var out = c.toDataURL('image/jpeg', 0.82);
+          URL.revokeObjectURL(url);
+          if (!out || out.indexOf('data:image/jpeg') !== 0) { reject(new Error('encode fail')); return; }
+          resolve(out);
+        } catch (err) { URL.revokeObjectURL(url); reject(err); }
+      };
+      img.onerror = function () { URL.revokeObjectURL(url); reject(new Error('load fail')); };
+      img.src = url;
+    });
+  }
+  function onProfilePhotoPick(e) {
+    var f = e.target.files && e.target.files[0];
+    e.target.value = '';
+    if (!f) return;
+    if (f.type && f.type.indexOf('image') !== 0) { toast('이미지 파일만 선택할 수 있어요'); return; }
+    cropProfilePhoto(f).then(function (dataUrl) {
+      if (!save('profile.photo', dataUrl)) return;
+      state.profilePhoto = dataUrl;
+      renderFriends();
+      renderMore();
+      if (sheetOpen) openProfileSheet();
+      toast('프로필 사진을 저장했어요');
+    }, function () {
+      toast('사진을 불러오지 못했어요');
+    });
+  }
+  function clearProfilePhoto() {
+    drop('profile.photo');
+    state.profilePhoto = null;
+    renderFriends();
+    renderMore();
+    if (sheetOpen) openProfileSheet();
+    toast('프로필 사진을 지웠어요');
   }
   function saveStatusFromSheet() {
     var ta = $('#statusInput');
@@ -2018,7 +2104,7 @@ html[data-theme="dark"] .toast { background: #F1DDE2; color: #2A141A; }
   function openResetSheet() {
     openSheet(
       '<h2>대화 초기화</h2>' +
-      '<p class="sub">보낸 메시지, 사진, 스티커, 새로 만든 대화방이 처음 상태로 돌아가요. 테마와 상태메시지, 즐겨찾기는 그대로예요.</p>' +
+      '<p class="sub">보낸 메시지, 사진, 스티커, 새로 만든 대화방이 처음 상태로 돌아가요. 테마와 상태메시지, 프로필 사진, 즐겨찾기는 그대로예요.</p>' +
       '<div class="sheet-actions">' +
         '<button class="btn btn-ghost" type="button" data-sheet-close>취소</button>' +
         '<button class="btn btn-danger" type="button" data-action="reset-do">초기화</button>' +
@@ -2105,7 +2191,15 @@ html[data-theme="dark"] .toast { background: #F1DDE2; color: #2A141A; }
         toggleNotify();
         break;
       case 'profile-edit':
-        openStatusSheet();
+        openProfileSheet();
+        break;
+      case 'pick-profile-photo': {
+        var pfi = $('#profilePhotoInput');
+        if (pfi) pfi.click();
+        break;
+      }
+      case 'clear-profile-photo':
+        clearProfilePhoto();
         break;
       case 'save-status':
         saveStatusFromSheet();
@@ -2289,6 +2383,8 @@ html[data-theme="dark"] .toast { background: #F1DDE2; color: #2A141A; }
     });
     var fi = $('#fileInput');
     if (fi) fi.addEventListener('change', onFilePick);
+    var ppi = $('#profilePhotoInput');
+    if (ppi) ppi.addEventListener('change', onProfilePhotoPick);
 
     var grid = $('#stickerGrid');
     if (grid) {
@@ -2320,6 +2416,8 @@ html[data-theme="dark"] .toast { background: #F1DDE2; color: #2A141A; }
 
     state = makeState();
     state.status = load('profile.status', '오늘도 천천히, 좋은 하루');
+    var savedPhoto = load('profile.photo', null);
+    state.profilePhoto = (typeof savedPhoto === 'string' && savedPhoto.indexOf('data:image/') === 0) ? savedPhoto : null;
     state.notify = load('notify', true) !== false;
     state.favs = {};
     FRIENDS.forEach(function (f) { state.favs[f.id] = load('fav.' + f.id, f.id === 'hajumi') === true; });
