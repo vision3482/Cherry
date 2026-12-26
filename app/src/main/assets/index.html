@@ -804,6 +804,292 @@ html[data-theme="dark"] .toast { background: #F1DDE2; color: #2A141A; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001s !important; transition-duration: .001s !important; }
 }
+
+/* ============================================================
+   CHERRY v1.1 — 프리미엄 리파인 · 알림 권한 · 보안/PIN 잠금
+   (기존 규칙 위에 덧입히는 업그레이드 레이어)
+   ============================================================ */
+:root {
+  --hairline: rgba(107, 29, 47, .085);
+  --grad-brand: linear-gradient(135deg, #8A2A41 0%, #6B1D2F 46%, #4E1321 100%);
+  --shadow-card: 0 1px 2px rgba(78, 19, 33, .05), 0 14px 30px -10px rgba(78, 19, 33, .14);
+  --shadow-float: 0 22px 50px -16px rgba(43, 10, 20, .45);
+  --ok: #1F7A45;
+  --ok-soft: rgba(46, 158, 91, .13);
+}
+html[data-theme="dark"] {
+  --hairline: rgba(255, 255, 255, .07);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, .4), 0 16px 34px -12px rgba(0, 0, 0, .5);
+  --ok: #5FD18F;
+  --ok-soft: rgba(95, 209, 143, .14);
+}
+body { letter-spacing: -.012em; }
+
+/* ---------- topbar ---------- */
+.topbar {
+  height: calc(62px + env(safe-area-inset-top));
+  padding: env(safe-area-inset-top) 8px 0 12px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--hairline);
+}
+.h1 { font-size: 26px; font-weight: 800; letter-spacing: -.035em; }
+.wm-icon { width: 38px; height: 38px; border-radius: 11px; box-shadow: 0 4px 12px -2px rgba(107, 29, 47, .28), 0 0 0 1px rgba(255, 255, 255, .12); }
+
+/* ---------- sponsor slot ---------- */
+.ad-slot {
+  height: 58px; margin: 12px 16px 4px; padding: 0 14px;
+  border-radius: 16px; border: 1px solid var(--hairline);
+  background: linear-gradient(135deg, var(--ad-bg) 0%, var(--tint) 100%);
+  box-shadow: 0 6px 16px -10px rgba(78, 19, 33, .25);
+}
+.ad-tag { padding: 3px 8px; letter-spacing: .1em; }
+.ad-title { font-size: 13px; }
+
+/* ---------- chat list ---------- */
+#chatList .room {
+  border-radius: 0; padding: 11px 4px 11px 6px; min-height: 72px;
+  box-shadow: inset 0 -1px 0 var(--hairline);
+}
+#chatList .room:last-child { box-shadow: none; }
+#chatList .room:active { background: var(--tint); }
+.room-name { font-size: 15.5px; font-weight: 700; letter-spacing: -.02em; }
+.room-time { font-size: 11px; font-weight: 600; }
+.room-prev { font-size: 13px; }
+.badge { box-shadow: 0 3px 10px rgba(107, 29, 47, .3); }
+
+/* ---------- profile & sync cards ---------- */
+.profile-card { border-radius: 24px; padding: 18px 16px; border-color: var(--hairline); }
+.sync-card {
+  border-radius: 22px; border-color: var(--hairline);
+  background: linear-gradient(180deg, var(--tint) 0%, var(--surface) 100%);
+}
+.sync-load-btn { border-radius: 14px; background: var(--grad-brand); box-shadow: 0 8px 18px -8px rgba(78, 19, 33, .5); }
+
+/* ---------- more: setting groups ---------- */
+.sec-title {
+  padding: 20px 10px 8px; font-size: 12px; font-weight: 800;
+  letter-spacing: .07em; color: var(--text-3);
+}
+.card {
+  border-radius: 22px; padding: 4px 8px; margin-bottom: 12px;
+  border-color: var(--hairline); box-shadow: var(--shadow-card);
+}
+.card.list-card { padding: 2px 6px; }
+.setting-row { min-height: 60px; padding: 8px 6px; }
+.setting-row.as-btn { border-radius: 16px; }
+.set-ic {
+  width: 38px; height: 38px; border-radius: 12px;
+  background: var(--tint); color: var(--accent-ink);
+}
+.set-ic .ic { width: 20px; height: 20px; }
+.set-main { gap: 2px; }
+.set-name { font-size: 15px; font-weight: 700; letter-spacing: -.015em; display: flex; align-items: center; flex-wrap: wrap; gap: 4px; }
+.set-desc { font-size: 12px; }
+.card > .setting-row + .setting-row,
+.card > .setting-row + .setting-row.as-btn,
+.card > .setting-row.as-btn + .setting-row { border-top: 1px solid var(--hairline); border-radius: 0; }
+.card > .setting-row + .seg { margin-top: 2px; }
+
+/* ---------- notification permission ---------- */
+.perm-pill {
+  display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px;
+  font-size: 10.5px; font-weight: 800; letter-spacing: 0; line-height: 1.35; white-space: nowrap;
+}
+.perm-pill.on { background: var(--ok-soft); color: var(--ok); }
+.perm-pill.off { background: var(--danger-soft); color: var(--danger); }
+.perm-pill.na { background: var(--surface-2); color: var(--text-3); }
+.mini-btn {
+  flex: none; min-height: 38px; padding: 0 13px; border-radius: 12px;
+  border: 1px solid var(--primary); background: var(--primary); color: #fff;
+  font-size: 12.5px; font-weight: 800; cursor: pointer; white-space: nowrap;
+  transition: transform .12s, background .15s;
+}
+.mini-btn.ghost { background: transparent; color: var(--accent-ink); border-color: var(--line-strong); }
+.mini-btn:active { transform: scale(.96); background: var(--primary-deep); }
+.mini-btn.ghost:active { background: var(--tint); }
+.mini-btn[hidden] { display: none !important; }
+.card-foot {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 10px 6px 4px; border-top: 1px solid var(--hairline);
+}
+.card-foot-note { font-size: 11.5px; font-weight: 600; color: var(--text-3); }
+.note-line {
+  margin: 6px 2px 0; padding: 8px 8px 10px; font-size: 11.5px; line-height: 1.55;
+  color: var(--text-3);
+}
+#notifyCard .note-line { border-top: 1px dashed var(--line); margin-top: 2px; }
+
+/* ---------- chat room refine ---------- */
+.chat-head { background: var(--surface); border-bottom: 1px solid var(--hairline); padding: calc(9px + env(safe-area-inset-top)) 6px 9px 4px; }
+.chat-name { font-size: 16px; letter-spacing: -.025em; }
+.date-chip {
+  margin: 14px 0 10px; padding: 4px 12px; font-size: 11px; font-weight: 700;
+  background: var(--surface); border: 1px solid var(--hairline);
+  box-shadow: 0 2px 6px -3px rgba(78, 19, 33, .18);
+}
+.msg { margin-top: 6px; }
+.msg.me .bubble, .msg.them .bubble { border-radius: 20px; }
+.msg.me .bubble {
+  background: var(--grad-brand); color: var(--me-text);
+  border-bottom-right-radius: 7px;
+  box-shadow: 0 6px 16px -6px rgba(78, 19, 33, .5);
+}
+.msg.me .bubble::after {
+  content: ""; position: absolute; right: -5px; bottom: 0; width: 9px; height: 12px;
+  background: var(--primary-deep); clip-path: polygon(0 0, 100% 100%, 0 100%);
+  border-bottom-right-radius: 2px;
+}
+.msg.them .bubble {
+  border: 1px solid var(--hairline); border-bottom-left-radius: 7px;
+  box-shadow: 0 1px 2px rgba(78, 19, 33, .05), 0 6px 14px -8px rgba(78, 19, 33, .14);
+}
+.msg.them .bubble::after {
+  content: ""; position: absolute; left: -5px; bottom: 0; width: 9px; height: 12px;
+  background: var(--them-bg); clip-path: polygon(100% 0, 100% 100%, 0 100%);
+}
+.msg.me .bubble.sticker::after, .msg.them .bubble.sticker::after,
+.msg.me .bubble.image::after, .msg.them .bubble.image::after { display: none; }
+.meta { font-size: 10px; padding-bottom: 3px; }
+.mread { gap: 2px; }
+.bubble { padding: 9px 14px; line-height: 1.5; }
+.empty-chat { padding: 64px 22px; gap: 12px; }
+.empty-chat .empty-ic { width: 74px; height: 74px; border-radius: 50%; display: grid; place-items: center; background: var(--surface); border: 1px solid var(--hairline); box-shadow: var(--shadow-card); color: var(--line-strong); }
+.empty-chat .empty-ic .ic { width: 32px; height: 32px; }
+.empty-chat p { font-size: 13.5px; font-weight: 600; color: var(--text-2); }
+.empty .empty-ic { width: 62px; height: 62px; border-radius: 50%; display: grid; place-items: center; background: var(--tint); border: 1px solid var(--hairline); color: var(--line-strong); }
+.empty .empty-ic .ic { width: 28px; height: 28px; }
+.empty p { font-size: 13px; line-height: 1.6; max-width: 250px; }
+@media (prefers-reduced-motion: no-preference) {
+  .msg { animation: msgIn .2s ease both; }
+  @keyframes msgIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+}
+
+/* ---------- composer ---------- */
+.composer-wrap { background: var(--surface); border-top: 1px solid var(--hairline); padding: 9px 10px calc(9px + env(safe-area-inset-bottom)); }
+.input-box { border-radius: 24px; background: var(--surface-2); padding: 5px 16px; border: 1px solid var(--hairline); }
+.input-box:focus-within { border-color: var(--line-strong); background: var(--surface); box-shadow: 0 0 0 3px rgba(143, 45, 68, .09); }
+.btn-send { width: 44px; height: 44px; background: var(--grad-brand); box-shadow: 0 8px 18px -6px rgba(78, 19, 33, .55); }
+.btn-send:not(:disabled):active { background: var(--primary-deep); }
+.btn-send:disabled { box-shadow: none; }
+
+/* ---------- tab bar ---------- */
+.tabbar { border-top: 1px solid var(--hairline); padding: 6px 8px calc(6px + env(safe-area-inset-bottom)); }
+.tab { min-height: 52px; gap: 3px; font-size: 10.5px; font-weight: 700; }
+.tab.active { color: var(--accent-ink); }
+.tab.active .ic { stroke-width: 2.2; }
+.tab.active::before {
+  content: ""; position: absolute; top: -6px; width: 26px; height: 3px; border-radius: 0 0 3px 3px;
+  background: var(--accent);
+}
+
+/* ---------- sheets ---------- */
+.sheet { border-radius: 28px 28px 0 0; box-shadow: 0 -18px 50px -10px rgba(0, 0, 0, .3); }
+.sheet h2 { font-size: 18.5px; letter-spacing: -.025em; }
+.grip { width: 42px; height: 4px; margin-bottom: 14px; }
+.btn { border-radius: 16px; }
+.btn-primary { background: var(--grad-brand); box-shadow: 0 8px 18px -8px rgba(78, 19, 33, .5); }
+.btn-danger-soft { background: var(--danger-soft); color: var(--danger); }
+.sheet-item.picked { background: var(--tint); }
+
+/* ---------- auth screen refine ---------- */
+.auth-screen {
+  background: radial-gradient(130% 62% at 50% 0%, #F4E3E8 0%, var(--bg) 60%);
+}
+html[data-theme="dark"] .auth-screen {
+  background: radial-gradient(130% 62% at 50% 0%, #2C121B 0%, var(--bg) 60%);
+}
+.auth-hero {
+  padding: calc(46px + env(safe-area-inset-top)) 26px 34px;
+  gap: 13px; border-radius: 0 0 36px 36px;
+  background: radial-gradient(130% 130% at 100% 0%, #8C2B43 0%, #6B1D2F 42%, #4E1321 74%, #320C17 100%);
+  box-shadow: 0 22px 44px -20px rgba(58, 15, 26, .65);
+}
+html[data-theme="dark"] .auth-hero {
+  background: radial-gradient(130% 130% at 100% 0%, #5E182B 0%, #4E1321 44%, #2A0E17 76%, #17080D 100%);
+}
+.auth-hero::before {
+  content: ""; position: absolute; left: -80px; bottom: -110px; width: 240px; height: 240px;
+  border-radius: 50%; background: radial-gradient(circle, rgba(182, 147, 91, .24), transparent 66%);
+}
+.auth-hero::after { right: -70px; top: -80px; width: 240px; height: 240px; background: radial-gradient(circle, rgba(255, 255, 255, .10), transparent 68%); border-radius: 50%; }
+.auth-icon { width: 60px; height: 60px; border-radius: 18px; box-shadow: 0 14px 30px rgba(0, 0, 0, .32), 0 0 0 1px rgba(255, 255, 255, .16); }
+.auth-wordmark { font-size: 36px; letter-spacing: .1em; margin-right: -.1em; }
+.auth-tagline { font-size: 13.5px; color: rgba(255, 255, 255, .86); }
+.auth-body { padding: 24px 20px calc(30px + env(safe-area-inset-bottom)); gap: 12px; }
+.auth-title { font-size: 22px; letter-spacing: -.03em; }
+.auth-sub { font-size: 13px; }
+.auth-seg { margin: 2px 0 2px; }
+.auth-form {
+  background: var(--surface); border: 1px solid var(--hairline); border-radius: 24px;
+  padding: 14px; gap: 10px; box-shadow: var(--shadow-card);
+}
+.auth-form .field { border-radius: 15px; background: var(--surface-2); border-color: transparent; }
+.auth-form .field:focus { background: var(--surface); border-color: var(--accent); box-shadow: 0 0 0 3px rgba(143, 45, 68, .09); }
+.auth-submit { min-height: 52px; border-radius: 16px; background: var(--grad-brand); box-shadow: 0 12px 24px -10px rgba(78, 19, 33, .6); }
+.auth-note { padding: 0 4px; }
+
+/* ---------- PIN sheet ---------- */
+.pin-fields { display: flex; flex-direction: column; gap: 6px; }
+.pin-field-label { font-size: 12px; font-weight: 700; color: var(--text-3); margin: 6px 2px 0; }
+.field.pin-input {
+  text-align: center; letter-spacing: .55em; font-size: 21px; font-weight: 800;
+  padding-left: calc(14px + .55em); min-height: 52px;
+}
+
+/* ---------- PIN lock screen ---------- */
+.lock-screen {
+  position: absolute; inset: 0; z-index: 90;
+  display: flex; flex-direction: column; align-items: center;
+  padding: calc(34px + env(safe-area-inset-top)) 24px calc(20px + env(safe-area-inset-bottom));
+  background: radial-gradient(125% 72% at 50% 0%, #6B1D2F 0%, #3F0F1C 48%, #1F0810 100%);
+  color: #fff; overflow: hidden;
+}
+html[data-theme="dark"] .lock-screen {
+  background: radial-gradient(125% 72% at 50% 0%, #522033 0%, #220A12 52%, #100509 100%);
+}
+.lock-screen[hidden] { display: none !important; }
+.lock-screen::before {
+  content: ""; position: absolute; top: -130px; right: -120px; width: 330px; height: 330px;
+  border-radius: 50%; background: radial-gradient(circle, rgba(255, 255, 255, .11), transparent 64%); pointer-events: none;
+}
+.lock-screen::after {
+  content: ""; position: absolute; bottom: -150px; left: -130px; width: 340px; height: 340px;
+  border-radius: 50%; background: radial-gradient(circle, rgba(182, 147, 91, .20), transparent 66%); pointer-events: none;
+}
+.lock-head { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 8px; position: relative; z-index: 1; }
+.lock-icon { width: 58px; height: 58px; border-radius: 17px; box-shadow: 0 14px 30px rgba(0, 0, 0, .38), 0 0 0 1px rgba(255, 255, 255, .18); object-fit: cover; }
+.lock-wordmark { font-family: "Bodoni Moda", "Didot", "Times New Roman", Georgia, serif; font-weight: 700; font-size: 30px; letter-spacing: .12em; margin-right: -.12em; }
+.lock-body { flex: 1; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center; position: relative; z-index: 1; }
+.lock-title { font-size: 12px; font-weight: 800; letter-spacing: .2em; color: rgba(255, 255, 255, .62); }
+.lock-sub { font-size: 19px; font-weight: 800; letter-spacing: -.02em; }
+.pin-dots { display: flex; gap: 16px; margin: 6px 0 2px; }
+.pin-dots i {
+  width: 14px; height: 14px; border-radius: 50%;
+  border: 1.6px solid rgba(255, 255, 255, .5); background: transparent;
+  transition: background .12s, transform .12s, border-color .12s;
+}
+.pin-dots i.on { background: #fff; border-color: #fff; transform: scale(1.1); }
+.pin-dots.shake { animation: pinShake .32s ease; }
+@keyframes pinShake { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-8px); } 40% { transform: translateX(7px); } 60% { transform: translateX(-5px); } 80% { transform: translateX(3px); } }
+.lock-msg { min-height: 18px; font-size: 12.5px; font-weight: 600; color: #F6C1CD; }
+.keypad {
+  position: relative; z-index: 1; width: 100%; max-width: 300px;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px 4px; padding: 4px 0;
+}
+.key-btn {
+  width: 66px; height: 66px; justify-self: center; border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, .16); background: rgba(255, 255, 255, .09);
+  color: #fff; font-size: 24px; font-weight: 700; cursor: pointer;
+  display: grid; place-items: center; padding: 0;
+  transition: transform .1s, background .12s;
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+}
+.key-btn:active { transform: scale(.92); background: rgba(255, 255, 255, .2); }
+.key-btn.blank { visibility: hidden; pointer-events: none; }
+.key-btn.del .ic { width: 24px; height: 24px; }
+.keypad.disabled { opacity: .38; pointer-events: none; }
+.lock-foot { position: relative; z-index: 1; margin-top: 6px; font-size: 11px; color: rgba(255, 255, 255, .45); }
+body.pin-locked .toast { z-index: 95; }
 </style>
 </head>
 <body>
@@ -835,6 +1121,10 @@ html[data-theme="dark"] .toast { background: #F1DDE2; color: #2A141A; }
   <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0013.5 4h-7A2.5 2.5 0 004 6.5v7A2.5 2.5 0 006.5 16H8"/></symbol>
   <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 12a8 8 0 108-8 8 8 0 00-6.4 3.2"/><path d="M4 4v4.5h4.5"/></symbol>
   <symbol id="i-flag" viewBox="0 0 24 24"><path d="M6 21V4M6 5h11l-2 4 2 4H6"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 2.8v5.6c0 4.4-2.9 7.8-7 9.6-4.1-1.8-7-5.2-7-9.6V5.8z"/><path d="M8.8 12l2.3 2.3 4-4.3"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2.5"/><path d="M8 10.5V8a4 4 0 018 0v2.5"/><circle cx="12" cy="15.2" r="1.3" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-lock-f" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 10.5h14A2.5 2.5 0 0121.5 13v4.5A2.5 2.5 0 0119 20H5a2.5 2.5 0 01-2.5-2.5V13A2.5 2.5 0 015 10.5zm3-2.5a4 4 0 018 0v2.5H8z"/></symbol>
+  <symbol id="i-keypad-del" viewBox="0 0 24 24"><path d="M9 5h10v14H9L3 12z"/><path d="M12.5 9.5l4 5M16.5 9.5l-4 5"/></symbol>
 </svg>
 
 <div class="app" id="app">
@@ -927,15 +1217,49 @@ html[data-theme="dark"] .toast { background: #F1DDE2; color: #2A141A; }
             <button class="seg-btn" type="button" data-theme-set="dark" role="tab">와인 다크</button>
           </div>
         </div>
-        <div class="card">
+
+        <div class="sec-title"><span>알림</span></div>
+        <div class="card" id="notifyCard">
           <div class="setting-row">
             <span class="set-ic"><svg class="ic"><use href="#i-bell"/></svg></span>
-            <span class="set-main"><span class="set-name">알림</span><span class="set-desc">새 메시지 알림 받기</span></span>
+            <span class="set-main"><span class="set-name">새 메시지 알림</span><span class="set-desc">새 메시지가 오면 알림·소리로 알려드려요</span></span>
             <button class="switch" id="notifySwitch" type="button" role="switch" aria-checked="true" aria-label="알림" data-action="notifytoggle"><span></span></button>
           </div>
           <button class="setting-row as-btn" type="button" data-action="sound-pick">
             <span class="set-ic"><svg class="ic"><use href="#i-sound"/></svg></span>
             <span class="set-main"><span class="set-name">알림음</span><span class="set-desc" id="moreSoundDesc">벨벳 팝</span></span>
+            <svg class="ic chev"><use href="#i-chevron-right"/></svg>
+          </button>
+          <div class="setting-row" id="notifyPermRow">
+            <span class="set-ic"><svg class="ic"><use href="#i-bell"/></svg></span>
+            <span class="set-main">
+              <span class="set-name">상단 알림 권한 <span class="perm-pill na" id="notifyPermPill">확인 중</span></span>
+              <span class="set-desc" id="notifyPermDesc">Android Cherry 앱에서 상단 알림 권한을 확인해요</span>
+            </span>
+            <button class="mini-btn" id="btnNotifPerm" type="button" data-action="notif-perm">권한 허용</button>
+          </div>
+          <div class="card-foot">
+            <button class="mini-btn ghost" type="button" data-action="notif-test">테스트 알림 보내기</button>
+            <span class="card-foot-note">상단 알림 미리보기</span>
+          </div>
+          <p class="note-line" id="notifyGuide">앱 실행·백그라운드 알림 즉시 작동 · 완전 강제 종료 푸시는 추후 Firebase(FCM) 연동 필요</p>
+        </div>
+
+        <div class="sec-title"><span>보안 및 잠금</span></div>
+        <div class="card" id="securityCard">
+          <div class="setting-row">
+            <span class="set-ic"><svg class="ic"><use href="#i-shield"/></svg></span>
+            <span class="set-main"><span class="set-name">화면 캡처·미리보기 방지</span><span class="set-desc" id="secureScreenDesc">최근 앱 미리보기와 화면 캡처를 가려요</span></span>
+            <button class="switch" id="secureScreenSwitch" type="button" role="switch" aria-checked="false" aria-label="화면 캡처·미리보기 방지" data-action="secure-screen-toggle"><span></span></button>
+          </div>
+          <button class="setting-row as-btn" type="button" data-action="pin-manage">
+            <span class="set-ic"><svg class="ic"><use href="#i-lock"/></svg></span>
+            <span class="set-main"><span class="set-name">4자리 PIN 잠금</span><span class="set-desc" id="pinStateDesc">꺼짐 · 앱을 열 때 PIN으로 잠가요</span></span>
+            <svg class="ic chev"><use href="#i-chevron-right"/></svg>
+          </button>
+          <button class="setting-row as-btn" type="button" data-action="lock-now">
+            <span class="set-ic"><svg class="ic"><use href="#i-lock-f"/></svg></span>
+            <span class="set-main"><span class="set-name">지금 잠그기</span><span class="set-desc" id="lockNowDesc">PIN을 설정하면 바로 잠글 수 있어요</span></span>
             <svg class="ic chev"><use href="#i-chevron-right"/></svg>
           </button>
         </div>
@@ -957,7 +1281,7 @@ html[data-theme="dark"] .toast { background: #F1DDE2; color: #2A141A; }
             <svg class="ic chev"><use href="#i-chevron-right"/></svg>
           </button>
         </div>
-        <p class="footnote"><span class="foot-brand">Cherry</span> v0.1<br>만든 사람 몽이</p>
+        <p class="footnote"><span class="foot-brand">Cherry</span> v1.1<br>만든 사람 몽이</p>
       </div>
     </section>
 
@@ -1028,6 +1352,35 @@ html[data-theme="dark"] .toast { background: #F1DDE2; color: #2A141A; }
   </div>
 
   <input type="file" id="profilePhotoInput" accept="image/*" hidden>
+
+  <!-- ===== PIN 잠금 화면 (오버레이) ===== -->
+  <section class="lock-screen" id="lockScreen" hidden aria-label="PIN 잠금 화면">
+    <div class="lock-head">
+      <img class="lock-icon" id="lockIcon" alt="Cherry">
+      <div class="lock-wordmark">Cherry</div>
+    </div>
+    <div class="lock-body">
+      <div class="lock-title">잠금</div>
+      <div class="lock-sub" id="lockSub">PIN 4자리를 입력해 주세요</div>
+      <div class="pin-dots" id="pinDots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="lock-msg" id="lockMsg" role="alert"></div>
+    </div>
+    <div class="keypad" id="lockKeypad">
+      <button class="key-btn" type="button" data-key="1">1</button>
+      <button class="key-btn" type="button" data-key="2">2</button>
+      <button class="key-btn" type="button" data-key="3">3</button>
+      <button class="key-btn" type="button" data-key="4">4</button>
+      <button class="key-btn" type="button" data-key="5">5</button>
+      <button class="key-btn" type="button" data-key="6">6</button>
+      <button class="key-btn" type="button" data-key="7">7</button>
+      <button class="key-btn" type="button" data-key="8">8</button>
+      <button class="key-btn" type="button" data-key="9">9</button>
+      <button class="key-btn blank" type="button" tabindex="-1" aria-hidden="true"></button>
+      <button class="key-btn" type="button" data-key="0">0</button>
+      <button class="key-btn del" type="button" data-key="del" aria-label="지우기"><svg class="ic"><use href="#i-keypad-del"/></svg></button>
+    </div>
+    <div class="lock-foot">Cherry · PIN은 기기 안에 salt + SHA-256 해시로만 저장돼요</div>
+  </section>
 
   <div class="toast" id="toast" role="status"></div>
 </div>
@@ -1484,6 +1837,24 @@ html[data-theme="dark"] .toast { background: #F1DDE2; color: #2A141A; }
       b.classList.toggle('on', on);
       b.setAttribute('aria-selected', on ? 'true' : 'false');
     });
+    renderNotifyUi();
+    var sss = $('#secureScreenSwitch');
+    if (sss) {
+      var secOn = getSecureScreen();
+      sss.classList.toggle('on', secOn);
+      sss.setAttribute('aria-checked', secOn ? 'true' : 'false');
+    }
+    var ssd = $('#secureScreenDesc');
+    if (ssd) {
+      ssd.textContent = secBridge()
+        ? (getSecureScreen() ? '켜짐 · 최근 앱 미리보기와 화면 캡처를 가려요' : '꺼짐 · 최근 앱 미리보기와 화면 캡처를 허용해요')
+        : (getSecureScreen() ? '켜짐 · Android 앱에서 화면 캡처와 최근 앱 미리보기를 가려요' : '꺼짐 · Android 앱에서 켜면 캡처와 미리보기를 가려요');
+    }
+    var psd = $('#pinStateDesc');
+    var pinOn = pinIsSet();
+    if (psd) psd.textContent = pinOn ? '켜짐 · 앱을 열거나 돌아오면 PIN으로 잠가요' : '꺼짐 · 앱을 열 때 PIN으로 잠가요';
+    var lnd = $('#lockNowDesc');
+    if (lnd) lnd.textContent = pinOn ? '누르면 지금 바로 잠금 화면으로 전환해요' : 'PIN을 설정하면 바로 잠글 수 있어요';
   }
   function setTheme(t, skipSave) {
     t = t === 'dark' ? 'dark' : 'light';
@@ -1496,6 +1867,16 @@ html[data-theme="dark"] .toast { background: #F1DDE2; color: #2A141A; }
   function toggleNotify() {
     state.notify = !state.notify;
     save('notify', state.notify);
+    if (state.notify) {
+      try {
+        var nb = window.CherryNative;
+        if (nb && typeof nb.hasNotificationPermission === 'function'
+            && !nb.hasNotificationPermission()
+            && typeof nb.requestNotificationPermission === 'function') {
+          nb.requestNotificationPermission();
+        }
+      } catch (e) {}
+    }
     renderMore();
     toast(state.notify ? '알림을 켰어요' : '알림을 껐어요');
   }
@@ -2664,13 +3045,13 @@ html[data-theme="dark"] .toast { background: #F1DDE2; color: #2A141A; }
     function noteIncoming(prevMsgs, newMsgs) {
       var prevIds = {};
       (prevMsgs || []).forEach(function (x) { prevIds[x.id] = true; });
-      var fresh = false;
+      var fresh = [];
       (newMsgs || []).forEach(function (x) {
         if (x.from !== 'them') return;
         if (prevIds[x.id]) { m.soundSeen[x.id] = true; return; }
         if (m.soundSeen[x.id]) return;
         m.soundSeen[x.id] = true;
-        fresh = true;
+        fresh.push(x);
       });
       return fresh;
     }
@@ -2735,6 +3116,7 @@ html[data-theme="dark"] .toast { background: #F1DDE2; color: #2A141A; }
         }
       });
       var freshIncoming = false;
+      var notifiedCount = 0;
       models.forEach(function (rm) {
         var rid = 'cl:' + rm.id;
         var prev = state.rooms[rid];
@@ -2759,8 +3141,12 @@ html[data-theme="dark"] .toast { background: #F1DDE2; color: #2A141A; }
         }
         if (!prevMsgs) {
           markSoundSeen(room.messages);
-        } else if (noteIncoming(prevMsgs, room.messages)) {
-          freshIncoming = true;
+        } else {
+          var freshHere = noteIncoming(prevMsgs, room.messages);
+          if (freshHere.length) {
+            freshIncoming = true;
+            if (notifyIncomingForRoom(room, freshHere)) notifiedCount++;
+          }
         }
         var seenTs = m.seen[rm.id];
         if (seenTs === undefined) {
@@ -2775,9 +3161,13 @@ html[data-theme="dark"] .toast { background: #F1DDE2; color: #2A141A; }
           room.unread = u;
         }
         state.rooms[rid] = room;
+        // 열린 대화방이면 목록 폴링이 가져온 새 메시지도 즉시 화면에 반영한다.
+        if (isOpen && sigOf(prevMsgs || []) !== sigOf(room.messages)) {
+          renderMessages({ bottom: false });
+        }
       });
       lsSet(cf.seenKey, m.seen);
-      if (freshIncoming) playIncomingSound();
+      if (freshIncoming && notifiedCount === 0) playIncomingSound();
       renderChats();
       updateBadges();
     }
@@ -2835,7 +3225,10 @@ html[data-theme="dark"] .toast { background: #F1DDE2; color: #2A141A; }
           if (!cur) return;
           var mapped = (rows || []).map(function (mm) { return mapServerMessage(mm, m.profCache, me); });
           if (sigOf(cur.messages) !== sigOf(mapped)) {
-            if (noteIncoming(cur.messages, mapped)) playIncomingSound();
+            var freshOpen = noteIncoming(cur.messages, mapped);
+            if (freshOpen.length) {
+              if (!notifyIncomingForRoom(cur, freshOpen)) playIncomingSound();
+            }
             cur.messages = mapped;
             if (ui.openRoom === 'cl:' + serverId) renderMessages({ bottom: !!bottom });
             renderChats();
@@ -2856,8 +3249,16 @@ html[data-theme="dark"] .toast { background: #F1DDE2; color: #2A141A; }
     }
 
     /* ---------- polling (로그인 + 화면에 보일 때만) ---------- */
+    function nativeNotifyAvailable() {
+      try {
+        return !!(window.CherryNative && typeof window.CherryNative.notifyMessage === 'function');
+      } catch (e) { return false; }
+    }
     function canPoll() {
-      if (!signedIn() || !m.appVisible) return false;
+      if (!signedIn()) return false;
+      // Android 앱: 화면이 꺼져 있거나 백그라운드여도 상단 알림을 받기 위해 폴링을 유지한다.
+      if (nativeNotifyAvailable()) return true;
+      if (!m.appVisible) return false;
       if (typeof document !== 'undefined' && document.visibilityState && document.visibilityState !== 'visible') return false;
       return true;
     }
@@ -2893,6 +3294,12 @@ html[data-theme="dark"] .toast { background: #F1DDE2; color: #2A141A; }
           refreshOpenRoom(false);
         }
         refreshRooms().catch(function () {});
+      } else if (nativeNotifyAvailable()) {
+        // 백그라운드에서도 폴링 유지 → 새 메시지는 Android 상단 알림으로 알린다.
+        startRoomsPolling();
+        if (ui.openRoom && state.rooms[ui.openRoom] && state.rooms[ui.openRoom].cloud) {
+          startOpenPolling(state.rooms[ui.openRoom].serverId);
+        }
       } else {
         stopAllPolling();
       }
@@ -3264,7 +3671,395 @@ html[data-theme="dark"] .toast { background: #F1DDE2; color: #2A141A; }
   window.__onCherryAppVisibility = function (visible) {
     CLOUD.setAppVisible(visible);
   };
+  window.__onCherryNotificationPermission = function (granted) {
+    renderMore();
+    if (granted) toast('알림 권한이 허용됐어요');
+    else toast('알림 권한이 필요해요 · 설정에서 알림을 허용해 주세요');
+  };
+  window.__onCherryRequireUnlock = function () {
+    showLockScreen();
+  };
+  window.__onCherryOpenRoom = function (serverRoomId) {
+    var sid = String(serverRoomId || '');
+    if (!sid || !CLOUD.signedIn()) return;
+    setTab('chats');
+    var rid = 'cl:' + sid;
+    if (state.rooms[rid]) { openRoom(rid); return; }
+    openCloudRoomWhenReady(sid, 0);
+  };
 
+
+  /* ============================================================
+     알림 — Android 상단 알림 브리지 (window.CherryNative.notifyMessage)
+     ============================================================ */
+  function nativeNotifyBridge() {
+    try {
+      if (window.CherryNative && typeof window.CherryNative.notifyMessage === 'function') {
+        return window.CherryNative;
+      }
+    } catch (e) {}
+    return null;
+  }
+  function notifPreviewOf(m) {
+    if (!m) return '';
+    if (m.kind === 'sticker') return '스티커를 보냈어요';
+    if (m.kind === 'image') return '사진을 보냈어요';
+    return String(m.text || '');
+  }
+  function postNativeNotification(serverRoomId, title, body, soundKey) {
+    var nb = nativeNotifyBridge();
+    if (!nb) return false;
+    if (!state || !state.notify) return false;
+    try {
+      return !!nb.notifyMessage(
+        String(serverRoomId || ''),
+        String(title || 'Cherry'),
+        String(body || ''),
+        String(soundKey || state.sound || 'velvet-pop'));
+    } catch (e) { return false; }
+  }
+  /** 새 메시지 수신: 백그라운드이거나 그 대화방을 보고 있지 않으면 상단 알림을 게시한다. */
+  function notifyIncomingForRoom(room, freshMsgs) {
+    if (!room || !freshMsgs || !freshMsgs.length) return false;
+    if (!state || !state.notify) return false;
+    if (!nativeNotifyBridge()) return false;
+    var fg = (CLOUD.data.appVisible !== false) && !document.hidden;
+    if (fg && ui.openRoom === room.id) return false; // 그 대화방을 바로 보고 있으면 알림 없이 읽음 처리
+    var m = freshMsgs[freshMsgs.length - 1];
+    var title = (room.type === 'group' && m.who) ? (m.who + ' · ' + room.name) : room.name;
+    var body = notifPreviewOf(m);
+    return postNativeNotification(room.serverId, title, body, state.sound || 'velvet-pop');
+  }
+  function hasNotifyPermission() {
+    var nb = null;
+    try { nb = window.CherryNative; } catch (e) {}
+    if (!nb || typeof nb.hasNotificationPermission !== 'function') return null;
+    try { return !!nb.hasNotificationPermission(); } catch (e) { return false; }
+  }
+  function renderNotifyUi() {
+    var pill = $('#notifyPermPill');
+    var desc = $('#notifyPermDesc');
+    var btn = $('#btnNotifPerm');
+    if (!pill) return;
+    var granted = hasNotifyPermission();
+    pill.classList.remove('on', 'off', 'na');
+    if (granted === null) {
+      pill.classList.add('na');
+      pill.textContent = '앱 전용';
+      if (desc) desc.textContent = 'Android Cherry 앱에서 상단 알림 권한을 확인하고 허용할 수 있어요';
+      if (btn) btn.hidden = true;
+      return;
+    }
+    if (granted) {
+      pill.classList.add('on');
+      pill.textContent = '허용됨';
+      if (desc) desc.textContent = '새 메시지가 오면 상단 알림으로 알려드려요';
+      if (btn) { btn.hidden = false; btn.textContent = '권한 확인'; }
+    } else {
+      pill.classList.add('off');
+      pill.textContent = '권한 필요';
+      if (desc) desc.textContent = '알림 권한을 허용해야 새 메시지 상단 알림이 표시돼요';
+      if (btn) { btn.hidden = false; btn.textContent = '권한 허용'; }
+    }
+  }
+
+  /* ============================================================
+     보안 — 화면 캡처 방지 · 4자리 PIN 잠금 · 잠금 화면
+     ============================================================ */
+  function secBridge() {
+    try {
+      if (window.CherryNative && typeof window.CherryNative.setSecureScreen === 'function'
+          && typeof window.CherryNative.isSecureScreen === 'function') {
+        return window.CherryNative;
+      }
+    } catch (e) {}
+    return null;
+  }
+  function pinBridge() {
+    try {
+      if (window.CherryNative && typeof window.CherryNative.setPin === 'function'
+          && typeof window.CherryNative.verifyPin === 'function'
+          && typeof window.CherryNative.hasPin === 'function'
+          && typeof window.CherryNative.clearPin === 'function') {
+        return window.CherryNative;
+      }
+    } catch (e) {}
+    return null;
+  }
+  function getSecureScreen() {
+    var sb = secBridge();
+    if (sb) { try { return !!sb.isSecureScreen(); } catch (e) {} }
+    return load('secureScreen', false) === true;
+  }
+  function setSecureScreen(on) {
+    on = !!on;
+    var sb = secBridge();
+    if (sb) { try { sb.setSecureScreen(on); } catch (e) {} }
+    save('secureScreen', on);
+    renderMore();
+    toast(on ? '화면 캡처·미리보기 방지를 켰어요' : '화면 캡처·미리보기 방지를 껐어요');
+  }
+  function webRandSaltHex() {
+    var b = new Uint8Array(16);
+    try {
+      if (window.crypto && window.crypto.getRandomValues) window.crypto.getRandomValues(b);
+      else for (var i = 0; i < 16; i++) b[i] = Math.floor(Math.random() * 256);
+    } catch (e) { for (var j = 0; j < 16; j++) b[j] = Math.floor(Math.random() * 256); }
+    var out = '';
+    for (var k = 0; k < b.length; k++) out += ('0' + b[k].toString(16)).slice(-2);
+    return out;
+  }
+  function webPinHash(saltHex, pin) { return sha256PureHex(String(saltHex) + ':' + String(pin)); }
+  var PIN_MAX_FAILS = 5;
+  var PIN_COOLDOWN_MS = 30000;
+  function pinIsSet() {
+    var pb = pinBridge();
+    if (pb) { try { return !!pb.hasPin(); } catch (e) {} }
+    try {
+      return !!(localStorage.getItem(KEY + 'pinSalt') && localStorage.getItem(KEY + 'pinHash'));
+    } catch (e) { return false; }
+  }
+  function pinSet(pin) {
+    if (!/^[0-9]{4}$/.test(String(pin || ''))) return false;
+    var pb = pinBridge();
+    if (pb) { try { return !!pb.setPin(String(pin)); } catch (e) { return false; } }
+    // 웹 미리보기 fallback: 평문 저장 없이 랜덤 salt + SHA-256 해시만 저장
+    try {
+      var salt = webRandSaltHex();
+      localStorage.setItem(KEY + 'pinSalt', salt);
+      localStorage.setItem(KEY + 'pinHash', webPinHash(salt, pin));
+      localStorage.setItem(KEY + 'pinFails', '0');
+      localStorage.removeItem(KEY + 'pinLockUntil');
+      return true;
+    } catch (e) { return false; }
+  }
+  function pinVerify(pin) {
+    var pb = pinBridge();
+    if (pb) {
+      try {
+        var res = pb.verifyPin(String(pin || ''));
+        if (typeof res === 'string') return JSON.parse(res || '{}');
+        return res || { ok: false };
+      } catch (e) { return { ok: false, error: 'verify_failed' }; }
+    }
+    try {
+      var now = Date.now();
+      var lockUntil = Number(localStorage.getItem(KEY + 'pinLockUntil') || 0);
+      if (lockUntil > now) return { ok: false, cooldownMs: lockUntil - now, remaining: 0 };
+      var salt = localStorage.getItem(KEY + 'pinSalt') || '';
+      var expected = localStorage.getItem(KEY + 'pinHash') || '';
+      var actual = webPinHash(salt, String(pin || ''));
+      if (actual && actual === expected) {
+        localStorage.setItem(KEY + 'pinFails', '0');
+        localStorage.removeItem(KEY + 'pinLockUntil');
+        return { ok: true };
+      }
+      var fails = Number(localStorage.getItem(KEY + 'pinFails') || 0) + 1;
+      if (fails >= PIN_MAX_FAILS) {
+        localStorage.setItem(KEY + 'pinFails', '0');
+        localStorage.setItem(KEY + 'pinLockUntil', String(now + PIN_COOLDOWN_MS));
+        return { ok: false, cooldownMs: PIN_COOLDOWN_MS, remaining: 0 };
+      }
+      localStorage.setItem(KEY + 'pinFails', String(fails));
+      return { ok: false, remaining: PIN_MAX_FAILS - fails };
+    } catch (e) { return { ok: false, error: 'verify_failed' }; }
+  }
+  function pinClear() {
+    var pb = pinBridge();
+    if (pb) { try { pb.clearPin(); } catch (e) {} }
+    try {
+      localStorage.removeItem(KEY + 'pinSalt');
+      localStorage.removeItem(KEY + 'pinHash');
+      localStorage.removeItem(KEY + 'pinFails');
+      localStorage.removeItem(KEY + 'pinLockUntil');
+    } catch (e) {}
+  }
+  function showPinCooldownToast(ms) {
+    var sec = Math.max(1, Math.ceil((ms || PIN_COOLDOWN_MS) / 1000));
+    toast(sec + '초 후에 다시 시도할 수 있어요');
+  }
+  function openPinSheet() {
+    var set = pinIsSet();
+    var curField = set
+      ? '<div class="pin-field-label">현재 PIN</div>' +
+        '<input class="field pin-input" id="pinCurrent" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="••••">'
+      : '';
+    openSheet(
+      '<h2>' + (set ? 'PIN 잠금 변경 · 해제' : '4자리 PIN 잠금 설정') + '</h2>' +
+      '<p class="sub">' +
+        (set
+          ? 'PIN을 바꾸거나 잠금을 해제할 수 있어요. 현재 PIN이 필요해요.'
+          : '앱을 열 때마다 4자리 PIN으로 잠가요. PIN은 평문이 아니라 랜덤 salt + SHA-256 해시로만 저장돼요.') +
+      '</p>' +
+      '<div class="pin-fields">' +
+        curField +
+        '<div class="pin-field-label">' + (set ? '새 PIN (4자리)' : '새 PIN (4자리)') + '</div>' +
+        '<input class="field pin-input" id="pinNew" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="••••">' +
+        '<div class="pin-field-label">새 PIN 확인</div>' +
+        '<input class="field pin-input" id="pinConfirm" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="••••">' +
+      '</div>' +
+      (set
+        ? '<div class="sheet-actions">' +
+            '<button class="btn btn-danger-soft" type="button" data-action="pin-clear">잠금 해제</button>' +
+            '<button class="btn btn-primary" type="button" data-action="pin-save">PIN 변경</button>' +
+          '</div>'
+        : '<div class="sheet-actions">' +
+            '<button class="btn btn-ghost" type="button" data-sheet-close>취소</button>' +
+            '<button class="btn btn-primary" type="button" data-action="pin-save">PIN 설정</button>' +
+          '</div>')
+    );
+    var f = $('#pinCurrent') || $('#pinNew');
+    if (f) setTimeout(function () { try { f.focus(); } catch (e) {} }, 60);
+  }
+  function pinSheetInputs() {
+    var cur = $('#pinCurrent'), nw = $('#pinNew'), cf = $('#pinConfirm');
+    return {
+      cur: cur ? cur.value.replace(/[^0-9]/g, '') : '',
+      nw: nw ? nw.value.replace(/[^0-9]/g, '') : '',
+      cf: cf ? cf.value.replace(/[^0-9]/g, '') : ''
+    };
+  }
+  function pinSaveFromSheet() {
+    var v = pinSheetInputs();
+    var set = pinIsSet();
+    if (set) {
+      if (!/^[0-9]{4}$/.test(v.cur)) { toast('현재 PIN 4자리를 입력해 주세요'); return; }
+      var chk = pinVerify(v.cur);
+      if (!chk.ok) {
+        if (chk.cooldownMs) showPinCooldownToast(chk.cooldownMs);
+        else toast('현재 PIN이 올바르지 않아요');
+        return;
+      }
+    }
+    if (!/^[0-9]{4}$/.test(v.nw)) { toast('새 PIN은 숫자 4자리로 정해 주세요'); return; }
+    if (v.nw !== v.cf) { toast('새 PIN 확인이 일치하지 않아요'); return; }
+    if (!pinSet(v.nw)) { toast('PIN을 저장하지 못했어요'); return; }
+    closeSheet();
+    renderMore();
+    toast(set ? 'PIN을 변경했어요' : 'PIN 잠금을 설정했어요');
+  }
+  function pinClearFromSheet() {
+    var v = pinSheetInputs();
+    if (!/^[0-9]{4}$/.test(v.cur)) { toast('현재 PIN 4자리를 입력해 주세요'); return; }
+    var chk = pinVerify(v.cur);
+    if (!chk.ok) {
+      if (chk.cooldownMs) showPinCooldownToast(chk.cooldownMs);
+      else toast('현재 PIN이 올바르지 않아요');
+      return;
+    }
+    pinClear();
+    hideLockScreen();
+    closeSheet();
+    renderMore();
+    toast('PIN 잠금을 해제했어요');
+  }
+
+  /* ---------- 잠금 화면 오버레이 ---------- */
+  var lock = { buf: '', busy: false, cooldownTimer: null, active: false };
+  function renderLockDots(on) {
+    $$('#pinDots i').forEach(function (d, i) { d.classList.toggle('on', i < on); });
+  }
+  function setLockMsg(msg) { var el = $('#lockMsg'); if (el) el.textContent = msg || ''; }
+  function lockKeypadDisabled(dis) {
+    var kp = $('#lockKeypad');
+    if (kp) kp.classList.toggle('disabled', !!dis);
+  }
+  function clearLockCooldownTimer() {
+    if (lock.cooldownTimer) { clearInterval(lock.cooldownTimer); lock.cooldownTimer = null; }
+  }
+  function startLockCooldown(endsAt) {
+    clearLockCooldownTimer();
+    lock.buf = '';
+    renderLockDots(0);
+    lockKeypadDisabled(true);
+    var tick = function () {
+      var left = endsAt - Date.now();
+      if (left <= 0) {
+        clearLockCooldownTimer();
+        lockKeypadDisabled(false);
+        setLockMsg('다시 시도할 수 있어요');
+        return;
+      }
+      setLockMsg('너무 많이 틀렸어요 · ' + Math.ceil(left / 1000) + '초 후에 다시 시도하세요');
+    };
+    tick();
+    lock.cooldownTimer = setInterval(tick, 250);
+  }
+  function showLockScreen() {
+    if (!pinIsSet()) { toast('먼저 4자리 PIN을 설정해 주세요'); return; }
+    var el = $('#lockScreen');
+    if (!el) return;
+    clearLockCooldownTimer();
+    lock.buf = '';
+    lock.active = true;
+    lockKeypadDisabled(false);
+    renderLockDots(0);
+    setLockMsg('');
+    var ic = $('#lockIcon');
+    var wm = $('#screen-chats .wm-icon');
+    if (ic && wm && !ic.getAttribute('src')) ic.src = wm.src;
+    el.hidden = false;
+    el.classList.add('open');
+    document.body.classList.add('pin-locked');
+  }
+  function hideLockScreen() {
+    var el = $('#lockScreen');
+    if (!el) return;
+    clearLockCooldownTimer();
+    lock.active = false;
+    lock.buf = '';
+    renderLockDots(0);
+    el.classList.remove('open');
+    el.hidden = true;
+    document.body.classList.remove('pin-locked');
+  }
+  function lockShake() {
+    var d = $('#pinDots');
+    if (!d) return;
+    d.classList.remove('shake');
+    void d.offsetWidth;
+    d.classList.add('shake');
+  }
+  function lockPressKey(key) {
+    if (!lock.active || lock.busy) return;
+    var kp = $('#lockKeypad');
+    if (kp && kp.classList.contains('disabled')) return;
+    if (key === 'del') {
+      lock.buf = lock.buf.slice(0, -1);
+      renderLockDots(lock.buf.length);
+      setLockMsg('');
+      return;
+    }
+    if (!/^[0-9]$/.test(String(key))) return;
+    if (lock.buf.length >= 4) return;
+    lock.buf += String(key);
+    renderLockDots(lock.buf.length);
+    setLockMsg('');
+    if (lock.buf.length === 4) submitLockPin();
+  }
+  function submitLockPin() {
+    lock.busy = true;
+    var pin = lock.buf;
+    setTimeout(function () {
+      var res = pinVerify(pin);
+      lock.busy = false;
+      if (res && res.ok) {
+        hideLockScreen();
+        toast('잠금을 풀었어요');
+        return;
+      }
+      if (res && res.cooldownMs) {
+        startLockCooldown(Date.now() + res.cooldownMs);
+        lockShake();
+        return;
+      }
+      lock.buf = '';
+      renderLockDots(0);
+      lockShake();
+      if (res && res.remaining > 0) setLockMsg('PIN이 올바르지 않아요 · ' + res.remaining + '번 남았어요');
+      else setLockMsg('PIN이 올바르지 않아요');
+    }, 60);
+  }
 
   /* ============================================================
      actions
@@ -3373,12 +4168,54 @@ html[data-theme="dark"] .toast { background: #F1DDE2; color: #2A141A; }
       case 'sound-pick':
         openSoundSheet();
         break;
+      case 'notif-perm': {
+        var nb = null;
+        try { nb = window.CherryNative; } catch (e) {}
+        if (nb && typeof nb.requestNotificationPermission === 'function') {
+          try {
+            nb.requestNotificationPermission();
+            toast('알림 권한을 요청하고 있어요');
+          } catch (e) { toast('알림 권한을 요청하지 못했어요'); }
+        } else {
+          toast('Android Cherry 앱에서 상단 알림 권한을 요청할 수 있어요');
+        }
+        break;
+      }
+      case 'notif-test': {
+        if (!state.notify) { toast('새 메시지 알림이 꺼져 있어요'); break; }
+        if (!nativeNotifyBridge()) { toast('Android Cherry 앱에서 상단 알림을 확인할 수 있어요'); break; }
+        var okTest = postNativeNotification('', 'Cherry', '알림 테스트 · 새 메시지는 이렇게 알려드려요', state.sound || 'velvet-pop');
+        if (okTest) toast('테스트 알림을 보냈어요');
+        else if (hasNotifyPermission() === false) toast('알림 권한을 먼저 허용해 주세요');
+        else toast('알림을 표시하지 못했어요 · 기기 알림 설정을 확인해 주세요');
+        break;
+      }
+      case 'secure-screen-toggle':
+        setSecureScreen(!getSecureScreen());
+        break;
+      case 'pin-manage':
+        openPinSheet();
+        break;
+      case 'pin-save':
+        pinSaveFromSheet();
+        break;
+      case 'pin-clear':
+        pinClearFromSheet();
+        break;
+      case 'lock-now':
+        if (!pinIsSet()) { toast('먼저 4자리 PIN을 설정해 주세요'); openPinSheet(); break; }
+        showLockScreen();
+        break;
     }
   }
 
   function onClick(e) {
     var target = e.target instanceof Element ? e.target : null;
     if (!target) return;
+
+    var keyBtn = target.closest('#lockScreen [data-key]');
+    if (keyBtn) { lockPressKey(keyBtn.getAttribute('data-key')); return; }
+    if (lock.active) return;
 
     var menuBtn = target.closest('[data-roommenu]');
     if (menuBtn) { openRoomMenu(menuBtn.getAttribute('data-roommenu')); return; }
@@ -3512,6 +4349,11 @@ html[data-theme="dark"] .toast { background: #F1DDE2; color: #2A141A; }
     }
 
     document.addEventListener('keydown', function (e) {
+      if (lock.active) {
+        if (/^[0-9]$/.test(e.key)) { e.preventDefault(); lockPressKey(e.key); return; }
+        if (e.key === 'Backspace') { e.preventDefault(); lockPressKey('del'); return; }
+        if (e.key === 'Escape') { e.preventDefault(); return; }
+      }
       if (e.key === 'Escape') {
         if (sheetOpen) { closeSheet(); return; }
         if (ui.openRoom) closeChat();
@@ -3548,10 +4390,23 @@ html[data-theme="dark"] .toast { background: #F1DDE2; color: #2A141A; }
     var authIcon = $('#authIcon');
     var wmIcon = $('#screen-chats .wm-icon');
     if (authIcon && wmIcon) authIcon.src = wmIcon.src;
+    var lockIcon = $('#lockIcon');
+    if (lockIcon && wmIcon) lockIcon.src = wmIcon.src;
 
     bindStatic();
     renderAll();
     CLOUD.init();
+
+    // 앱 최초 진입: PIN이 설정돼 있으면 잠금 화면 오버레이로 시작한다.
+    if (pinIsSet()) showLockScreen();
+
+    // 웹 미리보기에서도 onResume 처럼 동작: 탭으로 돌아오면 PIN 잠금을 띄운다.
+    // (Android 앱은 MainActivity.onResume 이 __onCherryRequireUnlock 을 직접 호출)
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState === 'visible' && !pinBridge() && pinIsSet() && !lock.active) {
+        showLockScreen();
+      }
+    });
   }
 
   boot();

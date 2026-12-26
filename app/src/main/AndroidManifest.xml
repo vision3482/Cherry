@@ -3,19 +3,25 @@
 
     <!--
       Cherry — 버건디 메신저 WebView 앱
-      · 앱 화면은 assets/index.html 에서만 불러온다(setAllowFileAccess=false 유지).
+      · 앱 화면은 assets/index.html 만 https://appassets.androidplatform.net/assets/ 로 불러온다
+        (파일 접근·content 접근 가능 플래그 모두 false 유지).
       · INTERNET: Supabase(HTTPS) 로그인 · 친구 매칭 · 실시간 채팅 통신에 사용.
+      · POST_NOTIFICATIONS: Android 13+ 런타임 알림 권한 — 새 메시지 상단 알림 표시.
+      · VIBRATE: 알림 진동 패턴.
       · READ_CONTACTS: '연락처 불러오기' 시 런타임 권한을 받아, 전화번호를
         휴대폰 안에서 SHA-256 해시로만 변환해 매칭에 사용한다(평문 번호는 전송·저장 안 함).
       · 사진 첨부는 시스템 파일 선택기(ACTION_GET_CONTENT, SAF)를 쓰므로 별도 권한 불필요.
-      · 평문(HTTP) 통신 불허.
+      · 백업 불허(allowBackup=false) · 평문(HTTP) 통신 불허(usesCleartextTraffic=false).
     -->
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.VIBRATE" />
     <uses-permission android:name="android.permission.READ_CONTACTS" />
 
     <application
-        android:allowBackup="true"
+        android:allowBackup="false"
+        android:fullBackupContent="false"
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:label="@string/app_name"
@@ -26,6 +32,7 @@
         <activity
             android:name=".MainActivity"
             android:exported="true"
+            android:launchMode="singleTop"
             android:configChanges="orientation|screenSize|keyboardHidden|screenLayout|smallestScreenSize"
             android:theme="@style/Theme.WMessenger"
             android:windowSoftInputMode="adjustResize">
